@@ -1,0 +1,394 @@
+/* 인쇄 전용 스타일 — A4 1~2장, 흑백 가독성, 버튼·입력 UI 숨김 */
+
+.only-print {
+  display: none !important;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html {
+    font-size: 10.5pt !important;
+    scroll-behavior: auto !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    background-image: none !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .app-header,
+  .app-footer,
+  .skip-link,
+  .toast-region,
+  .modal-backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-main {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .only-screen {
+    display: none !important;
+  }
+
+  .report-memo-text.only-print {
+    display: block !important;
+  }
+
+  .report-memo-more.only-print {
+    display: inline !important;
+  }
+
+  .report-goals-list.only-print {
+    display: flex !important;
+  }
+
+  p.report-empty.only-print {
+    display: block !important;
+    margin: 0;
+    font-size: 9.5pt !important;
+    color: #444444 !important;
+  }
+
+  /* ---------- 연습 리포트 ---------- */
+  .report-page {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .report-paper {
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .report-header {
+    border-bottom: 1.5pt solid #111111 !important;
+    padding-bottom: 5pt !important;
+    margin-bottom: 7pt !important;
+  }
+
+  .report-kicker {
+    display: none !important;
+  }
+
+  .report-title {
+    font-size: 17pt !important;
+    margin: 0 0 3pt !important;
+    color: #111111 !important;
+  }
+
+  .report-meta {
+    font-size: 9.5pt !important;
+    margin: 0 0 5pt !important;
+    color: #222222 !important;
+  }
+
+  .report-totals {
+    background: #f2f2f2 !important;
+    border: 0.6pt solid #888888 !important;
+    color: #111111 !important;
+    padding: 4pt 7pt !important;
+    font-size: 9pt !important;
+    border-radius: 4pt !important;
+    gap: 2pt 6pt !important;
+  }
+
+  .report-totals strong {
+    color: #111111 !important;
+  }
+
+  .report-cards {
+    gap: 5pt !important;
+    margin-top: 7pt !important;
+  }
+
+  .report-card {
+    border: 0.6pt solid #777777 !important;
+    border-radius: 4pt !important;
+    padding: 5pt 7pt !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-card.is-unanswered {
+    background: #fafafa !important;
+  }
+
+  .report-card-head {
+    margin-bottom: 1pt !important;
+    gap: 2pt 5pt !important;
+  }
+
+  .report-card-meta {
+    gap: 2pt 4pt !important;
+  }
+
+  .report-question {
+    font-size: 10.5pt !important;
+    margin: 1pt 0 2.5pt !important;
+    line-height: 1.35 !important;
+    color: #111111 !important;
+  }
+
+  .report-time {
+    font-size: 8.5pt !important;
+    color: #111111 !important;
+  }
+
+  .report-memo-text {
+    font-size: 8.8pt !important;
+    line-height: 1.4 !important;
+    margin-top: 1.5pt !important;
+    color: #111111 !important;
+  }
+
+  .report-review,
+  .report-ai {
+    font-size: 8.8pt !important;
+    line-height: 1.4 !important;
+    margin-top: 2pt !important;
+    color: #111111 !important;
+  }
+
+  .report-ai-list {
+    gap: 0.5pt !important;
+    margin-top: 1pt !important;
+  }
+
+  .report-unanswered {
+    font-size: 8.8pt !important;
+    padding: 3pt 5pt !important;
+    background: #f2f2f2 !important;
+    color: #222222 !important;
+  }
+
+  .report-empty {
+    color: #444444 !important;
+  }
+
+  .report-label {
+    background: #eeeeee !important;
+    color: #111111 !important;
+    border: 0.5pt solid #999999 !important;
+    font-size: 7.5pt !important;
+    padding: 0 3pt !important;
+  }
+
+  .report-ai-tag {
+    background: #f2f2f2 !important;
+    color: #111111 !important;
+    border: 0.5pt solid #999999 !important;
+    font-size: 7.5pt !important;
+  }
+
+  .report-num {
+    background: #111111 !important;
+    color: #ffffff !important;
+    width: 15pt !important;
+    height: 15pt !important;
+    font-size: 8pt !important;
+  }
+
+  .report-paper .badge {
+    background: #f2f2f2 !important;
+    color: #111111 !important;
+    border: 0.5pt solid #888888 !important;
+    font-size: 7.5pt !important;
+    padding: 0 3pt !important;
+  }
+
+  .report-paper .badge-ai {
+    background: #eeeeee !important;
+  }
+
+  .report-paper .star-badge {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 0.5pt solid #555555 !important;
+    font-size: 7.5pt !important;
+    padding: 0 3pt !important;
+  }
+
+  .report-paper .star-badge.is-on {
+    background: #f0f0f0 !important;
+  }
+
+  .report-goals-section {
+    margin-top: 8pt !important;
+    padding-top: 6pt !important;
+    border-top: 1.5pt solid #111111 !important;
+  }
+
+  .report-section-title {
+    font-size: 11.5pt !important;
+    margin-bottom: 3pt !important;
+    color: #111111 !important;
+  }
+
+  .report-goals-list {
+    gap: 2pt !important;
+    padding-left: 14pt !important;
+  }
+
+  .report-goal {
+    font-size: 9.5pt !important;
+    line-height: 1.4 !important;
+    color: #111111 !important;
+  }
+
+  .report-disclaimer {
+    margin-top: 7pt !important;
+    padding-top: 5pt !important;
+    border-top: 0.6pt solid #999999 !important;
+    color: #333333 !important;
+    font-size: 8.2pt !important;
+    line-height: 1.4 !important;
+  }
+
+  /* ---------- 질문 카드 ---------- */
+  .cards-page .page-head,
+  .cards-page .cards-controls,
+  .cards-page .cards-footer,
+  .cards-page .preview-title,
+  .cards-page .empty-note {
+    display: none !important;
+  }
+
+  .cards-page {
+    max-width: none !important;
+  }
+
+  .cards-preview {
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    border: 1.2pt solid #222222 !important;
+    border-radius: 5pt !important;
+    padding: 8mm 9mm !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: hidden;
+    display: flex !important;
+    flex-direction: column;
+    gap: 3pt !important;
+    min-height: 0 !important;
+  }
+
+  .print-card.card-a5 {
+    height: 128mm !important;
+    margin: 0 0 4mm !important;
+  }
+
+  .print-card.card-a5:nth-child(2n) {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-card.card-a5:last-child {
+    break-after: auto;
+    page-break-after: auto;
+    margin-bottom: 0 !important;
+  }
+
+  .print-card.card-a4 {
+    height: 270mm !important;
+    margin: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-card.card-a4:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .print-card-brand {
+    color: #111111 !important;
+    font-size: 9pt !important;
+  }
+
+  .print-card-cat {
+    background: #f2f2f2 !important;
+    color: #111111 !important;
+    border: 0.5pt solid #888888 !important;
+    font-size: 8pt !important;
+  }
+
+  .print-card-num {
+    color: #333333 !important;
+    font-size: 8.5pt !important;
+  }
+
+  .print-card-q {
+    font-size: 17pt !important;
+    line-height: 1.35 !important;
+    color: #111111 !important;
+    margin: 2pt 0 4pt !important;
+  }
+
+  .print-card.card-a4 .print-card-q {
+    font-size: 21pt !important;
+  }
+
+  .print-card-meta {
+    color: #222222 !important;
+    font-size: 10pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .print-card-meta strong {
+    color: #111111 !important;
+  }
+
+  .print-card-tags {
+    color: #333333 !important;
+    font-size: 9pt !important;
+  }
+
+  .print-card-memo {
+    border-top: 0.6pt dashed #666666 !important;
+    margin-top: 4pt !important;
+    padding-top: 4pt !important;
+  }
+
+  .print-card-memo-label {
+    color: #222222 !important;
+    font-size: 9pt !important;
+  }
+
+  .memo-lines {
+    gap: 7mm !important;
+  }
+
+  .memo-line {
+    border-bottom: 0.6pt solid #888888 !important;
+  }
+}

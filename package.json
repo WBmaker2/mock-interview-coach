@@ -1,0 +1,33 @@
+{
+  "name": "mock-interview-coach",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "관심 직업·면접 유형·공개 공고를 바탕으로 예상 질문 세트를 만들고, 60초 답변 타이머·STAR 자기점검·선택적 AI 피드백으로 면접 연습을 정리하는 코치 앱",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4325 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "validate:questions": "node scripts/validate-questions.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && playwright test",
+    "test:e2e:fast": "playwright test",
+    "check:budget": "node scripts/check-budget.mjs",
+    "verify": "npm run validate:questions && npm test && npm run build && npm run check:budget"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}
