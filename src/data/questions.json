@@ -6,8 +6,17 @@
     "template": "{직업}에 지원한 이유는 무엇인가요?",
     "intent": "지원 동기와 직무 이해",
     "starHint": "지원 계기와 나의 경험을 연결해 보세요",
-    "competencies": ["전문성", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "전문성",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-02",
@@ -16,8 +25,16 @@
     "template": "{직업} 관련 일 중 가장 중요하다고 생각하는 것은 무엇인가요?",
     "intent": "직무에 대한 기본 이해",
     "starHint": "핵심 역할을 구체적으로 설명해 보세요",
-    "competencies": ["전문성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-03",
@@ -26,8 +43,17 @@
     "template": "{직업}에 필요한 역량은 무엇이라고 생각하나요?",
     "intent": "직무 분석과 자기 이해",
     "starHint": "필요한 역량과 내 경험을 연결해 보세요",
-    "competencies": ["전문성", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "전문성",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-04",
@@ -36,8 +62,17 @@
     "template": "이 분야에 관심을 갖게 된 계기는 무엇인가요?",
     "intent": "관심의 시작과 진로 동기",
     "starHint": "구체적인 사건이나 경험을 말해 보세요",
-    "competencies": ["도전정신", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-05",
@@ -46,8 +81,17 @@
     "template": "나의 강점이 {직업}에 어떻게 도움이 될까요?",
     "intent": "나의 강점과 직무 적합성",
     "starHint": "강점을 보여 주는 경험을 함께 말해 보세요",
-    "competencies": ["전문성", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "전문성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-06",
@@ -56,8 +100,17 @@
     "template": "{직업} 일을 할 때 가장 보람 있을 순간은 언제일 것 같나요?",
     "intent": "일의 의미와 가치관",
     "starHint": "내가 중요하게 생각하는 가치를 담아 보세요",
-    "competencies": ["배려", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "배려",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-07",
@@ -66,8 +119,16 @@
     "template": "이 일을 오래 계속하고 싶은 이유는 무엇인가요?",
     "intent": "직업관과 지속 가능성",
     "starHint": "장기적인 목표와 각오를 말해 보세요",
-    "competencies": ["성실성", "책임감"],
-    "fitTypes": ["career", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-08",
@@ -76,8 +137,16 @@
     "template": "{직업}에 대해 평소 어떤 자료를 찾아보며 준비했나요?",
     "intent": "준비 과정과 관심도",
     "starHint": "찾아본 자료와 깨달은 점을 말해 보세요",
-    "competencies": ["성실성", "도전정신"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "성실성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-09",
@@ -86,8 +155,16 @@
     "template": "같은 직업을 가진 롤모델이 있다면 누구이고 왜인가요?",
     "intent": "가치관과 성장 방향",
     "starHint": "그 사람에게 배우고 싶은 점을 말해 보세요",
-    "competencies": ["도전정신", "성실성"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-10",
@@ -96,8 +173,17 @@
     "template": "{직업} 일에서 지켜야 할 가장 중요한 책임은 무엇이라고 생각하나요?",
     "intent": "직업 윤리와 책임감",
     "starHint": "책임을 다한 경험이나 이유를 말해 보세요",
-    "competencies": ["책임감", "전문성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-11",
@@ -106,8 +192,16 @@
     "template": "지원한 곳의 어떤 점이 나와 잘 맞는다고 생각하나요?",
     "intent": "조직 이해와 지원 동기",
     "starHint": "조직의 특징과 나의 강점을 연결해 보세요",
-    "competencies": ["성실성", "협업"],
-    "fitTypes": ["career", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-12",
@@ -116,8 +210,17 @@
     "template": "이 일을 통해 이루고 싶은 목표는 무엇인가요?",
     "intent": "목표 의식과 방향성",
     "starHint": "단기·장기 목표를 구체적으로 말해 보세요",
-    "competencies": ["도전정신", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-13",
@@ -126,8 +229,17 @@
     "template": "진로를 {직업} 쪽으로 정하게 된 결정적인 경험이 있나요?",
     "intent": "진로 결정의 근거",
     "starHint": "경험의 상황과 배운 점을 담아 보세요",
-    "competencies": ["도전정신", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-14",
@@ -136,8 +248,17 @@
     "template": "{직업}의 매력은 무엇이라고 생각하나요?",
     "intent": "직업에 대한 긍정적 이해",
     "starHint": "매력을 느낀 구체적인 이유를 말해 보세요",
-    "competencies": ["전문성", "도전정신"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "전문성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-15",
@@ -146,8 +267,17 @@
     "template": "관련 활동이나 동아리, 자격증 등 어떤 준비를 해 왔나요?",
     "intent": "준비 과정과 실행력",
     "starHint": "준비한 내용과 결과를 구체적으로 말해 보세요",
-    "competencies": ["성실성", "전문성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-16",
@@ -156,8 +286,17 @@
     "template": "면접에 임하는 각오나 다짐을 한 문장으로 말해 주세요.",
     "intent": "태도와 의지",
     "starHint": "나만의 다짐을 솔직하게 표현해 보세요",
-    "competencies": ["책임감", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-17",
@@ -166,8 +305,17 @@
     "template": "이 역할에서 가장 어려울 것 같은 점은 무엇이며 어떻게 준비할 계획인가요?",
     "intent": "자기 이해와 대비",
     "starHint": "어려움을 극복할 구체적인 방법을 말해 보세요",
-    "competencies": ["문제해결", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "문제해결",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-18",
@@ -176,8 +324,17 @@
     "template": "팀이나 조직에 내가 보탬이 될 수 있는 점은 무엇인가요?",
     "intent": "기여 방식과 협업 태도",
     "starHint": "내가 잘하는 일과 예시를 함께 말해 보세요",
-    "competencies": ["협업", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "협업",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-19",
@@ -186,8 +343,17 @@
     "template": "존경하는 인물은 누구이며 어떤 점을 본받고 싶나요?",
     "intent": "가치관과 태도",
     "starHint": "인물의 구체적인 행동과 배울 점을 말해 보세요",
-    "competencies": ["성실성", "배려"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-mot-20",
@@ -196,10 +362,18 @@
     "template": "10년 뒤 {직업} 일을 하며 어떤 모습이 되어 있고 싶나요?",
     "intent": "미래 계획과 성장 의지",
     "starHint": "목표를 이루기 위한 단계를 함께 말해 보세요",
-    "competencies": ["도전정신", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
-
   {
     "id": "common-exp-01",
     "scope": "common",
@@ -207,8 +381,17 @@
     "template": "최근 1년 동안 스스로 목표를 세우고 끝까지 해낸 경험을 말해 주세요.",
     "intent": "목표 의식과 실행력",
     "starHint": "상황·행동·결과를 순서대로 말해 보세요",
-    "competencies": ["성실성", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-02",
@@ -217,8 +400,17 @@
     "template": "어려운 문제를 발견하고 해결한 경험을 말해 주세요.",
     "intent": "문제해결 과정과 행동",
     "starHint": "문제의 원인과 내가 한 행동을 구체적으로 말해 보세요",
-    "competencies": ["문제해결", "도전정신"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "문제해결",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-03",
@@ -227,8 +419,17 @@
     "template": "팀 활동에서 의견이 달라 갈등이 생겼을 때 어떻게 해결했나요?",
     "intent": "갈등 해결과 협업 태도",
     "starHint": "갈등의 원인과 내가 한 행동을 말해 보세요",
-    "competencies": ["협업", "소통"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "협업",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-04",
@@ -237,8 +438,17 @@
     "template": "실패했던 경험과 거기서 배운 점을 말해 주세요.",
     "intent": "실패 대처와 배움",
     "starHint": "무엇을 바꿨는지 구체적으로 말해 보세요",
-    "competencies": ["도전정신", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-05",
@@ -247,8 +457,17 @@
     "template": "처음 해 보는 일에 도전했던 경험을 말해 주세요.",
     "intent": "도전 정신과 실행력",
     "starHint": "두려웠던 점과 극복 과정을 말해 보세요",
-    "competencies": ["도전정신", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "도전정신",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-06",
@@ -257,8 +476,17 @@
     "template": "내가 맡은 역할을 끝까지 책임진 경험은 무엇인가요?",
     "intent": "책임감과 완수력",
     "starHint": "맡은 일과 결과를 숫자로 말해 보세요",
-    "competencies": ["책임감", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-07",
@@ -267,8 +495,17 @@
     "template": "친구나 동료가 어려움을 겪을 때 도와준 경험이 있나요?",
     "intent": "배려와 관계 형성",
     "starHint": "도와준 방법과 달라진 점을 말해 보세요",
-    "competencies": ["배려", "소통"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "배려",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-08",
@@ -277,8 +514,17 @@
     "template": "새로운 아이디어를 내고 직접 시도해 본 경험을 말해 주세요.",
     "intent": "창의성과 실행력",
     "starHint": "아이디어의 계기와 결과를 말해 보세요",
-    "competencies": ["창의성", "도전정신"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "창의성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-09",
@@ -287,8 +533,17 @@
     "template": "짧은 시간 안에 여러 일을 처리해야 했던 경험은 무엇인가요?",
     "intent": "시간 관리와 우선순위",
     "starHint": "어떻게 순서를 정했는지 말해 보세요",
-    "competencies": ["성실성", "문제해결"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-10",
@@ -298,7 +553,13 @@
     "intent": "역량의 실제 적용",
     "starHint": "구체적인 행동과 결과를 함께 말해 보세요",
     "competencies": [],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-11",
@@ -307,8 +568,17 @@
     "template": "예상하지 못한 변화에 적응해야 했던 경험을 말해 주세요.",
     "intent": "적응력과 대처 방식",
     "starHint": "변화를 받아들이고 한 행동을 말해 보세요",
-    "competencies": ["도전정신", "문제해결"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "도전정신",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-12",
@@ -317,8 +587,17 @@
     "template": "다른 사람을 설득하거나 의견을 조율해 본 경험이 있나요?",
     "intent": "소통 능력과 설득",
     "starHint": "상대의 입장과 나의 제안을 말해 보세요",
-    "competencies": ["소통", "협업"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-13",
@@ -327,8 +606,17 @@
     "template": "실수를 깨닫고 바로 고친 경험을 말해 주세요.",
     "intent": "책임감과 개선 태도",
     "starHint": "실수를 인정하고 어떻게 고쳤는지 말해 보세요",
-    "competencies": ["책임감", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-14",
@@ -337,8 +625,17 @@
     "template": "꼼꼼함이 중요했던 일을 잘 해낸 경험을 말해 주세요.",
     "intent": "세심함과 일 처리",
     "starHint": "확인한 방법과 결과를 말해 보세요",
-    "competencies": ["성실성", "전문성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-15",
@@ -347,8 +644,17 @@
     "template": "모르는 것을 스스로 공부해 이해하게 된 경험을 말해 주세요.",
     "intent": "자기주도 학습",
     "starHint": "공부 방법과 달라진 점을 말해 보세요",
-    "competencies": ["성실성", "전문성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-16",
@@ -357,8 +663,15 @@
     "template": "공고에서 요구한 '{키워드}' 항목을 잘 해낸 경험을 말해 주세요.",
     "intent": "공고 요구 역량의 실제 경험",
     "starHint": "요구 역량과 내 경험을 직결해 말해 보세요",
-    "competencies": ["전문성", "성실성"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "전문성",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-17",
@@ -367,8 +680,15 @@
     "template": "공고에서 요구한 '{키워드}' 항목과 관련해 나의 강점은 무엇인가요?",
     "intent": "공고 요구 역량과 자기 이해",
     "starHint": "강점을 보여 준 사례를 함께 말해 보세요",
-    "competencies": ["전문성", "책임감"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "전문성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-18",
@@ -377,8 +697,15 @@
     "template": "공고에서 요구한 '{키워드}' 항목을 어려움 속에서도 지키려 노력한 경험이 있나요?",
     "intent": "공고 역량과 책임감",
     "starHint": "어려움 속에서 지킨 행동과 결과를 말해 보세요",
-    "competencies": ["책임감", "전문성"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-19",
@@ -387,8 +714,17 @@
     "template": "{직업} 관련 활동이나 프로젝트에 참여한 경험이 있나요?",
     "intent": "직무 관련 경험과 관심",
     "starHint": "맡은 역할과 배운 점을 구체적으로 말해 보세요",
-    "competencies": ["전문성", "도전정신"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "전문성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-exp-20",
@@ -397,10 +733,18 @@
     "template": "주변에서 칭찬받았던 일과 그 이유를 말해 주세요.",
     "intent": "강점의 객관적 근거",
     "starHint": "어떤 행동이 칭찬으로 이어졌는지 말해 보세요",
-    "competencies": ["성실성", "배려"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
-
   {
     "id": "common-col-01",
     "scope": "common",
@@ -408,8 +752,17 @@
     "template": "팀에서 의견이 충돌했을 때 어떻게 행동하나요?",
     "intent": "협업 태도와 소통 방식",
     "starHint": "상대 의견을 듣고 조율한 경험을 말해 보세요",
-    "competencies": ["협업", "소통"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "협업",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-02",
@@ -418,8 +771,17 @@
     "template": "모둠 활동에서 맡은 역할을 잘 마무리한 경험을 말해 주세요.",
     "intent": "역할 수행과 책임감",
     "starHint": "내 역할과 팀에 기여한 점을 말해 보세요",
-    "competencies": ["책임감", "협업"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-03",
@@ -428,8 +790,17 @@
     "template": "팀원이 맡은 일을 하지 않을 때 어떻게 대처하겠습니까?",
     "intent": "갈등 대처와 배려",
     "starHint": "감정보다 해결 방법에 초점을 맞춰 보세요",
-    "competencies": ["소통", "협업"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-04",
@@ -438,8 +809,17 @@
     "template": "내 의견이 받아들여지지 않았을 때 어떻게 하나요?",
     "intent": "수용 태도와 유연성",
     "starHint": "경험을 바탕으로 내 태도를 말해 보세요",
-    "competencies": ["소통", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-05",
@@ -448,8 +828,17 @@
     "template": "좋은 팀워크를 위해 가장 중요한 것은 무엇이라고 생각하나요?",
     "intent": "협업 가치관",
     "starHint": "내 경험에서 나온 생각을 말해 보세요",
-    "competencies": ["협업", "배려"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "협업",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-06",
@@ -458,8 +847,17 @@
     "template": "리더십을 발휘해 본 경험이 있다면 말해 주세요.",
     "intent": "리더십과 조직 기여",
     "starHint": "내린 결정과 결과를 구체적으로 말해 보세요",
-    "competencies": ["리더십", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "리더십",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-07",
@@ -468,8 +866,17 @@
     "template": "팀의 목표와 내 의견이 다를 때 어떻게 행동하나요?",
     "intent": "공동 목표 이해와 협력",
     "starHint": "팀 목표를 우선한 경험을 말해 보세요",
-    "competencies": ["협업", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "협업",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-08",
@@ -478,8 +885,17 @@
     "template": "나와 성격이 다른 사람과 협력한 경험을 말해 주세요.",
     "intent": "다양성 존중과 소통",
     "starHint": "서로의 차이를 어떻게 맞췄는지 말해 보세요",
-    "competencies": ["소통", "배려"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-09",
@@ -488,8 +904,17 @@
     "template": "다른 사람의 발표나 의견을 듣고 피드백을 준 경험이 있나요?",
     "intent": "경청과 피드백",
     "starHint": "구체적이고 도움이 되는 말을 했는지 보여 주세요",
-    "competencies": ["소통", "배려"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-10",
@@ -498,8 +923,17 @@
     "template": "모둠에서 갈등이 생겼을 때 중재자 역할을 해 본 적이 있나요?",
     "intent": "중재와 문제해결",
     "starHint": "양쪽 의견을 어떻게 정리했는지 말해 보세요",
-    "competencies": ["소통", "문제해결"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-11",
@@ -508,8 +942,15 @@
     "template": "동아리나 학생회에서 행사를 준비하며 협력한 경험을 말해 주세요.",
     "intent": "기획과 협업 실행력",
     "starHint": "역할 분담과 결과를 구체적으로 말해 보세요",
-    "competencies": ["협업", "리더십"],
-    "fitTypes": ["club", "career", "custom"]
+    "competencies": [
+      "협업",
+      "리더십"
+    ],
+    "fitTypes": [
+      "club",
+      "career",
+      "custom"
+    ]
   },
   {
     "id": "common-col-12",
@@ -518,8 +959,16 @@
     "template": "후배나 친구에게 일을 맡기고 함께 해낸 경험이 있나요?",
     "intent": "위임과 조율",
     "starHint": "어떻게 설명하고 함께 했는지 말해 보세요",
-    "competencies": ["리더십", "소통"],
-    "fitTypes": ["club", "college", "career", "custom"]
+    "competencies": [
+      "리더십",
+      "소통"
+    ],
+    "fitTypes": [
+      "club",
+      "college",
+      "career",
+      "custom"
+    ]
   },
   {
     "id": "common-col-13",
@@ -528,8 +977,17 @@
     "template": "팀 안에서 내가 주로 맡는 역할은 무엇인가요?",
     "intent": "자기 역할 인식",
     "starHint": "실제 활동 예시를 들어 말해 보세요",
-    "competencies": ["협업", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "협업",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-14",
@@ -538,8 +996,17 @@
     "template": "팀원의 사기를 높이기 위해 어떤 노력을 할 수 있나요?",
     "intent": "배려와 분위기 조성",
     "starHint": "해 본 경험이나 구체적인 방법을 말해 보세요",
-    "competencies": ["배려", "리더십"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "배려",
+      "리더십"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-15",
@@ -548,8 +1015,17 @@
     "template": "내가 틀렸다는 것을 알았을 때 팀에게 어떻게 말하나요?",
     "intent": "솔직함과 책임감",
     "starHint": "인정하고 수습한 경험을 말해 보세요",
-    "competencies": ["책임감", "소통"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-16",
@@ -558,8 +1034,17 @@
     "template": "여러 사람의 의견을 하나로 모은 경험이 있나요?",
     "intent": "의사결정과 조율",
     "starHint": "기준을 어떻게 세웠는지 말해 보세요",
-    "competencies": ["소통", "리더십"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "리더십"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-17",
@@ -568,8 +1053,17 @@
     "template": "협력이 잘 되었던 팀과 그렇지 않았던 팀의 차이는 무엇이라고 생각하나요?",
     "intent": "협업 분석력",
     "starHint": "경험을 바탕으로 이유를 설명해 보세요",
-    "competencies": ["협업", "문제해결"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "협업",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-18",
@@ -578,8 +1072,17 @@
     "template": "다른 사람의 도움을 요청해야 했던 경험을 말해 주세요.",
     "intent": "도움 요청과 소통",
     "starHint": "언제, 어떻게 요청했는지 말해 보세요",
-    "competencies": ["소통", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-19",
@@ -588,8 +1091,17 @@
     "template": "팀 프로젝트에서 힘든 점을 서로 나누고 해결한 경험이 있나요?",
     "intent": "팀 내 신뢰와 소통",
     "starHint": "어려움을 공유한 방식과 결과를 말해 보세요",
-    "competencies": ["협업", "배려"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "협업",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-col-20",
@@ -598,11 +1110,17 @@
     "template": "업무 조건 확인: 장시간 서서 일하거나 무거운 물건을 드는 업무가 가능한가요?",
     "intent": "업무 조건 확인 (정형 문항)",
     "starHint": "가능 여부와 이유를 솔직하게 말해 보세요",
-    "competencies": ["성실성", "책임감"],
-    "fitTypes": ["career", "parttime", "custom"],
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ],
     "conditionCheck": true
   },
-
   {
     "id": "common-gro-01",
     "scope": "common",
@@ -610,8 +1128,17 @@
     "template": "최근에 스스로 부족하다고 느낀 점과 보완 노력을 말해 주세요.",
     "intent": "자기 성찰과 개선 의지",
     "starHint": "부족한 점과 실천한 노력을 함께 말해 보세요",
-    "competencies": ["성실성", "도전정신"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-02",
@@ -620,8 +1147,17 @@
     "template": "앞으로 더 키우고 싶은 역량은 무엇인가요?",
     "intent": "성장 계획",
     "starHint": "구체적인 실천 방법을 말해 보세요",
-    "competencies": ["도전정신", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-03",
@@ -630,8 +1166,17 @@
     "template": "스트레스를 받을 때 어떻게 관리하나요?",
     "intent": "감정 조절과 자기 관리",
     "starHint": "실제로 효과가 있었던 방법을 말해 보세요",
-    "competencies": ["성실성", "문제해결"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-04",
@@ -640,8 +1185,17 @@
     "template": "지금의 나를 만든 가장 큰 경험은 무엇인가요?",
     "intent": "자기 이해와 성장 과정",
     "starHint": "그 경험이 나를 어떻게 바꿨는지 말해 보세요",
-    "competencies": ["성실성", "도전정신"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-05",
@@ -650,8 +1204,17 @@
     "template": "마지막으로 하고 싶은 말이 있나요?",
     "intent": "의지와 진심",
     "starHint": "핵심 메시지 한 가지를 분명하게 말해 보세요",
-    "competencies": ["성실성", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-06",
@@ -660,8 +1223,17 @@
     "template": "면접을 준비하며 새롭게 알게 된 점이 있나요?",
     "intent": "준비 과정의 배움",
     "starHint": "구체적으로 무엇을 알게 됐는지 말해 보세요",
-    "competencies": ["성실성", "전문성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-07",
@@ -670,8 +1242,17 @@
     "template": "5년 뒤의 나는 어떤 모습일까요?",
     "intent": "미래 설계",
     "starHint": "목표와 준비 계획을 구체적으로 말해 보세요",
-    "competencies": ["도전정신", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-08",
@@ -680,8 +1261,17 @@
     "template": "주변 사람들이 말하는 나의 장점과 단점은 무엇인가요?",
     "intent": "자기 인식과 피드백 수용",
     "starHint": "실제 예시를 들어 설명해 보세요",
-    "competencies": ["성실성", "배려"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-09",
@@ -690,8 +1280,17 @@
     "template": "실패나 실수에서 무엇을 배웠나요?",
     "intent": "반성과 개선",
     "starHint": "다음에 바꾼 행동을 말해 보세요",
-    "competencies": ["성실성", "도전정신"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-10",
@@ -700,8 +1299,17 @@
     "template": "새로운 습관을 만들기 위해 노력한 경험이 있나요?",
     "intent": "자기 관리와 지속성",
     "starHint": "얼마나 오래, 어떻게 실천했는지 말해 보세요",
-    "competencies": ["성실성", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-11",
@@ -710,8 +1318,17 @@
     "template": "칭찬보다 비판이 더 도움이 되었던 경험을 말해 주세요.",
     "intent": "피드백 수용 태도",
     "starHint": "비판을 듣고 어떻게 바꿨는지 말해 보세요",
-    "competencies": ["성실성", "소통"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-12",
@@ -720,8 +1337,17 @@
     "template": "지원한 분야에서 앞으로 어떤 사람으로 성장하고 싶나요?",
     "intent": "성장 방향과 가치관",
     "starHint": "되고 싶은 모습과 이유를 말해 보세요",
-    "competencies": ["도전정신", "전문성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "도전정신",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-13",
@@ -730,8 +1356,17 @@
     "template": "공부나 연습을 꾸준히 이어 가는 나만의 방법이 있나요?",
     "intent": "자기주도 학습과 지속성",
     "starHint": "방법과 그 결과를 구체적으로 말해 보세요",
-    "competencies": ["성실성", "전문성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-14",
@@ -740,8 +1375,17 @@
     "template": "다른 사람의 조언을 받아들여 바뀐 경험이 있나요?",
     "intent": "개방성과 성장",
     "starHint": "조언의 내용과 바뀐 점을 말해 보세요",
-    "competencies": ["소통", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-15",
@@ -750,8 +1394,17 @@
     "template": "이번 면접을 준비하며 아쉬웠던 점이 있나요?",
     "intent": "자기 성찰",
     "starHint": "아쉬운 점과 다음에 할 일을 말해 보세요",
-    "competencies": ["성실성", "문제해결"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-16",
@@ -760,8 +1413,17 @@
     "template": "앞으로의 계획을 한 문장으로 말해 주세요.",
     "intent": "목표 의식",
     "starHint": "구체적인 목표와 기한을 담아 보세요",
-    "competencies": ["도전정신", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "도전정신",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-17",
@@ -770,8 +1432,17 @@
     "template": "팀이나 기관에 합류한 뒤 가장 먼저 배우고 싶은 것은 무엇인가요?",
     "intent": "배움의 태도",
     "starHint": "왜 그것을 먼저 배우고 싶은지 말해 보세요",
-    "competencies": ["성실성", "전문성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-18",
@@ -780,8 +1451,15 @@
     "template": "공고에서 요구한 '{키워드}' 항목을 더 키우기 위해 어떤 노력을 해 왔나요?",
     "intent": "공고 역량과 성장 노력",
     "starHint": "노력의 과정과 달라진 점을 말해 보세요",
-    "competencies": ["성실성", "도전정신"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-19",
@@ -790,8 +1468,15 @@
     "template": "공고에서 요구한 '{키워드}' 항목을 앞으로 어떻게 실천하고 싶나요?",
     "intent": "공고 역량과 실천 계획",
     "starHint": "구체적인 행동 계획을 말해 보세요",
-    "competencies": ["책임감", "전문성"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "common-gro-20",
@@ -800,11 +1485,17 @@
     "template": "업무 조건 확인: 주말·야간 근무와 교대 근무가 가능한가요?",
     "intent": "업무 조건 확인 (정형 문항)",
     "starHint": "가능 여부와 이유를 솔직하게 말해 보세요",
-    "competencies": ["성실성", "책임감"],
-    "fitTypes": ["career", "parttime", "custom"],
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ],
     "conditionCheck": true
   },
-
   {
     "id": "education-mot-01",
     "scope": "education",
@@ -812,8 +1503,15 @@
     "template": "{직무군} 분야에서 학생을 가르칠 때 가장 중요한 것은 무엇이라고 생각하나요?",
     "intent": "교육관과 학생 이해",
     "starHint": "학생을 이해한 경험을 함께 말해 보세요",
-    "competencies": ["배려", "전문성"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "배려",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
   {
     "id": "education-exp-01",
@@ -822,8 +1520,17 @@
     "template": "누군가를 가르치거나 이해하도록 도와준 경험을 말해 주세요.",
     "intent": "설명 능력과 배려",
     "starHint": "상대가 어떻게 달라졌는지 말해 보세요",
-    "competencies": ["소통", "배려"],
-    "fitTypes": ["career", "college", "club", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "education-exp-02",
@@ -832,8 +1539,16 @@
     "template": "수업이나 활동을 기획해 진행해 본 경험이 있나요?",
     "intent": "기획력과 실행력",
     "starHint": "준비 과정과 진행 결과를 말해 보세요",
-    "competencies": ["전문성", "리더십"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "전문성",
+      "리더십"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "education-col-01",
@@ -842,8 +1557,15 @@
     "template": "학생이나 동료와 신뢰를 쌓기 위해 어떻게 소통하나요?",
     "intent": "관계 형성과 소통",
     "starHint": "경청한 경험을 구체적으로 말해 보세요",
-    "competencies": ["소통", "배려"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "소통",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
   {
     "id": "education-gro-01",
@@ -852,10 +1574,16 @@
     "template": "{직무군} 분야에서 앞으로 어떤 교사나 강사가 되고 싶나요?",
     "intent": "교육자로서의 성장 목표",
     "starHint": "학생에게 어떤 영향을 주고 싶은지 말해 보세요",
-    "competencies": ["전문성", "책임감"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "전문성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
-
   {
     "id": "healthcare-mot-01",
     "scope": "healthcare",
@@ -863,8 +1591,16 @@
     "template": "{직무군} 분야에서 일할 때 가장 중요하게 생각해야 할 가치는 무엇인가요?",
     "intent": "의료인으로서의 가치관",
     "starHint": "환자 입장에서 생각한 경험을 말해 보세요",
-    "competencies": ["배려", "책임감", "전문성"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "배려",
+      "책임감",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
   {
     "id": "healthcare-exp-01",
@@ -873,8 +1609,16 @@
     "template": "아픈 사람이나 힘든 사람을 돌보거나 도와준 경험을 말해 주세요.",
     "intent": "돌봄 경험과 배려",
     "starHint": "상황과 내가 한 행동을 구체적으로 말해 보세요",
-    "competencies": ["배려", "책임감"],
-    "fitTypes": ["career", "college", "parttime", "custom"]
+    "competencies": [
+      "배려",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "healthcare-exp-02",
@@ -883,8 +1627,16 @@
     "template": "위생이나 안전 수칙을 철저히 지켜 본 경험이 있나요?",
     "intent": "안전 의식과 성실성",
     "starHint": "지킨 기준과 결과를 말해 보세요",
-    "competencies": ["성실성", "책임감", "전문성"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "책임감",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "healthcare-col-01",
@@ -893,8 +1645,15 @@
     "template": "의료 현장에서 동료와 협력이 왜 중요하다고 생각하나요?",
     "intent": "팀 협력과 역할 이해",
     "starHint": "협력 경험과 연결해 말해 보세요",
-    "competencies": ["협업", "소통"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "협업",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
   {
     "id": "healthcare-gro-01",
@@ -903,10 +1662,17 @@
     "template": "환자에게 신뢰를 주는 의료인이 되려면 무엇이 필요할까요?",
     "intent": "신뢰 형성과 성장 의지",
     "starHint": "부족한 점과 노력 계획을 말해 보세요",
-    "competencies": ["전문성", "배려", "성실성"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "전문성",
+      "배려",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
-
   {
     "id": "it-mot-01",
     "scope": "it",
@@ -914,8 +1680,16 @@
     "template": "{직무군} 분야에서 만들어 보고 싶은 서비스나 프로그램이 있나요?",
     "intent": "관심 기술과 목표",
     "starHint": "왜 그것을 만들고 싶은지 말해 보세요",
-    "competencies": ["도전정신", "창의성"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "도전정신",
+      "창의성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "it-exp-01",
@@ -924,8 +1698,16 @@
     "template": "직접 프로그램이나 앱, 웹페이지를 만들어 본 경험을 말해 주세요.",
     "intent": "개발 경험과 실행력",
     "starHint": "맡은 기능과 어려움을 해결한 과정을 말해 보세요",
-    "competencies": ["문제해결", "전문성"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "문제해결",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "it-exp-02",
@@ -934,8 +1716,15 @@
     "template": "오류나 문제의 원인을 차근차근 찾아 해결한 경험이 있나요?",
     "intent": "디버깅과 문제해결",
     "starHint": "원인을 찾은 방법과 결과를 말해 보세요",
-    "competencies": ["문제해결", "성실성"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "문제해결",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
   {
     "id": "it-col-01",
@@ -944,8 +1733,15 @@
     "template": "개발자와 다른 직무가 협업할 때 무엇이 중요할까요?",
     "intent": "협업과 의사소통",
     "starHint": "경험을 바탕으로 구체적으로 말해 보세요",
-    "competencies": ["협업", "소통"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "협업",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
   {
     "id": "it-gro-01",
@@ -954,10 +1750,16 @@
     "template": "빠르게 변하는 {직무군} 분야에서 어떻게 꾸준히 배우고 싶나요?",
     "intent": "자기주도 학습",
     "starHint": "최근 배운 기술과 방법을 말해 보세요",
-    "competencies": ["성실성", "도전정신"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "성실성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
-
   {
     "id": "engineering-mot-01",
     "scope": "engineering",
@@ -965,8 +1767,15 @@
     "template": "{직무군} 분야에서 안전과 품질이 왜 중요하다고 생각하나요?",
     "intent": "안전·품질 의식",
     "starHint": "실제 경험이나 사례를 들어 말해 보세요",
-    "competencies": ["책임감", "전문성"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "engineering-exp-01",
@@ -975,8 +1784,16 @@
     "template": "무언가를 직접 만들거나 고쳐 본 경험을 말해 주세요.",
     "intent": "제작·수리 경험과 실행력",
     "starHint": "사용한 도구와 과정, 결과를 말해 보세요",
-    "competencies": ["문제해결", "도전정신"],
-    "fitTypes": ["career", "college", "parttime", "custom"]
+    "competencies": [
+      "문제해결",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "engineering-exp-02",
@@ -985,8 +1802,15 @@
     "template": "정해진 절차나 안전 수칙을 지키며 일한 경험이 있나요?",
     "intent": "절차 준수와 책임감",
     "starHint": "절차를 지킨 이유와 결과를 말해 보세요",
-    "competencies": ["책임감", "성실성"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "engineering-col-01",
@@ -995,8 +1819,15 @@
     "template": "여러 직무가 함께하는 작업에서 어떻게 소통해야 할까요?",
     "intent": "협업과 소통",
     "starHint": "보고와 확인의 경험을 말해 보세요",
-    "competencies": ["소통", "협업"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "engineering-gro-01",
@@ -1005,10 +1836,15 @@
     "template": "{직무군} 분야의 기술 변화에 맞춰 어떤 자격이나 기술을 갖추고 싶나요?",
     "intent": "성장 계획과 전문성",
     "starHint": "구체적인 자격증이나 학습 계획을 말해 보세요",
-    "competencies": ["전문성", "성실성"],
-    "fitTypes": ["career", "custom"]
+    "competencies": [
+      "전문성",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "custom"
+    ]
   },
-
   {
     "id": "business-mot-01",
     "scope": "business",
@@ -1016,8 +1852,15 @@
     "template": "{직무군} 분야에서 꼼꼼함과 책임감이 왜 중요하다고 생각하나요?",
     "intent": "업무 정확성과 책임감",
     "starHint": "실수 없이 처리한 경험을 말해 보세요",
-    "competencies": ["책임감", "성실성"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "business-exp-01",
@@ -1026,8 +1869,16 @@
     "template": "문서를 작성하거나 자료를 정리해 본 경험을 말해 주세요.",
     "intent": "문서화 능력과 성실성",
     "starHint": "어떤 자료를 어떻게 정리했는지 말해 보세요",
-    "competencies": ["성실성", "전문성"],
-    "fitTypes": ["career", "parttime", "club", "custom"]
+    "competencies": [
+      "성실성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "business-exp-02",
@@ -1036,8 +1887,15 @@
     "template": "숫자나 표를 다뤄 결과를 정리해 본 경험이 있나요?",
     "intent": "수리·데이터 감각",
     "starHint": "계산이나 정리 방법, 결과를 말해 보세요",
-    "competencies": ["전문성", "문제해결"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "전문성",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
   {
     "id": "business-col-01",
@@ -1046,8 +1904,15 @@
     "template": "부탁받은 업무를 동료나 손님에게 어떻게 전달하면 좋을까요?",
     "intent": "보고와 소통",
     "starHint": "정확하게 전달한 경험을 말해 보세요",
-    "competencies": ["소통", "책임감"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "business-gro-01",
@@ -1056,10 +1921,16 @@
     "template": "{직무군} 분야에서 전문성을 키우기 위해 어떤 계획을 세웠나요?",
     "intent": "커리어 계획",
     "starHint": "자격증이나 교육 계획을 구체적으로 말해 보세요",
-    "competencies": ["전문성", "성실성"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "전문성",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
-
   {
     "id": "service-mot-01",
     "scope": "service",
@@ -1067,8 +1938,15 @@
     "template": "{직무군} 분야에서 손님에게 가장 중요한 것은 무엇이라고 생각하나요?",
     "intent": "고객 관점과 서비스 마인드",
     "starHint": "친절을 실천한 경험을 말해 보세요",
-    "competencies": ["배려", "소통"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "배려",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "service-exp-01",
@@ -1077,8 +1955,15 @@
     "template": "손님이나 주변 사람을 기분 좋게 응대한 경험이 있나요?",
     "intent": "응대 태도와 배려",
     "starHint": "상대의 반응과 내가 한 행동을 말해 보세요",
-    "competencies": ["배려", "소통"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "배려",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "service-exp-02",
@@ -1087,8 +1972,15 @@
     "template": "바쁜 상황에서 여러 일을 동시에 처리한 경험을 말해 주세요.",
     "intent": "업무 우선순위와 침착함",
     "starHint": "순서를 정한 방법과 결과를 말해 보세요",
-    "competencies": ["문제해결", "성실성"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "문제해결",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "service-col-01",
@@ -1097,8 +1989,15 @@
     "template": "동료와 교대 근무를 할 때 무엇을 가장 중요하게 생각하나요?",
     "intent": "인수인계와 협업",
     "starHint": "인수인계 경험이나 계획을 말해 보세요",
-    "competencies": ["협업", "책임감"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "협업",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "service-gro-01",
@@ -1107,10 +2006,17 @@
     "template": "서비스 현장에서 고객의 불만에 어떻게 응대하고 싶나요?",
     "intent": "갈등 응대와 성장",
     "starHint": "경청과 해결 순서를 말해 보세요",
-    "competencies": ["소통", "문제해결", "배려"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "소통",
+      "문제해결",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
-
   {
     "id": "media-mot-01",
     "scope": "media",
@@ -1118,8 +2024,16 @@
     "template": "{직무군} 분야에서 어떤 이야기를 사람들에게 전하고 싶나요?",
     "intent": "기획 의도와 관심",
     "starHint": "왜 그 이야기가 중요한지 말해 보세요",
-    "competencies": ["창의성", "전문성"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "창의성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "media-exp-01",
@@ -1128,8 +2042,16 @@
     "template": "영상, 글, 사진 등 콘텐츠를 직접 만들어 본 경험이 있나요?",
     "intent": "제작 경험과 표현력",
     "starHint": "기획 의도와 만든 결과를 말해 보세요",
-    "competencies": ["창의성", "성실성"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "창의성",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "media-exp-02",
@@ -1138,8 +2060,16 @@
     "template": "사람들에게 내 생각을 설득력 있게 전달한 경험이 있나요?",
     "intent": "전달력과 소통",
     "starHint": "듣는 사람을 고려한 방법을 말해 보세요",
-    "competencies": ["소통", "창의성"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "소통",
+      "창의성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "media-col-01",
@@ -1148,8 +2078,16 @@
     "template": "취재나 제작 과정에서 여러 사람과 협력한 경험이 있나요?",
     "intent": "협업과 역할 분담",
     "starHint": "역할과 마감을 지킨 경험을 말해 보세요",
-    "competencies": ["협업", "책임감"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "협업",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "media-gro-01",
@@ -1158,10 +2096,16 @@
     "template": "{직무군} 분야에서 표현의 책임을 어떻게 생각하나요?",
     "intent": "표현 윤리와 책임감",
     "starHint": "사실 확인이나 예절에 대한 생각을 말해 보세요",
-    "competencies": ["책임감", "전문성"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "책임감",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
-
   {
     "id": "art-mot-01",
     "scope": "art",
@@ -1169,8 +2113,16 @@
     "template": "{직무군} 분야에서 나만의 스타일이나 강점은 무엇인가요?",
     "intent": "자기 표현과 강점",
     "starHint": "작품이나 활동 예시를 함께 말해 보세요",
-    "competencies": ["창의성", "전문성"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "창의성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "art-exp-01",
@@ -1179,8 +2131,16 @@
     "template": "가장 공을 들여 만든 작품이나 결과물을 소개해 주세요.",
     "intent": "작업 과정과 완성도",
     "starHint": "기획부터 완성까지의 과정을 말해 보세요",
-    "competencies": ["창의성", "성실성"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "창의성",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "art-exp-02",
@@ -1189,8 +2149,16 @@
     "template": "작업물에 대한 피드백을 받아 고쳐 본 경험이 있나요?",
     "intent": "피드백 수용과 개선",
     "starHint": "어떤 부분을 바꿨는지 구체적으로 말해 보세요",
-    "competencies": ["소통", "문제해결"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "소통",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "art-col-01",
@@ -1199,8 +2167,16 @@
     "template": "여러 사람과 공동 작업을 할 때 어떤 점을 중요하게 생각하나요?",
     "intent": "협업과 조율",
     "starHint": "역할 분담과 조율 경험을 말해 보세요",
-    "competencies": ["협업", "소통"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "협업",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "art-gro-01",
@@ -1209,10 +2185,16 @@
     "template": "{직무군} 분야에서 앞으로 어떤 방향으로 성장하고 싶나요?",
     "intent": "성장 목표와 계획",
     "starHint": "배우고 싶은 기술과 계획을 말해 보세요",
-    "competencies": ["도전정신", "창의성"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "도전정신",
+      "창의성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
-
   {
     "id": "public-mot-01",
     "scope": "public",
@@ -1220,8 +2202,15 @@
     "template": "{직무군} 분야에서 공공성이 왜 중요하다고 생각하나요?",
     "intent": "공직 가치관과 책임감",
     "starHint": "구체적인 사례를 들어 말해 보세요",
-    "competencies": ["책임감", "배려"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "책임감",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
   {
     "id": "public-exp-01",
@@ -1230,8 +2219,17 @@
     "template": "규칙이나 약속을 지키며 신뢰를 얻은 경험을 말해 주세요.",
     "intent": "규칙 준수와 신뢰",
     "starHint": "상황과 지킨 행동을 구체적으로 말해 보세요",
-    "competencies": ["책임감", "성실성"],
-    "fitTypes": ["career", "college", "club", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "public-exp-02",
@@ -1240,8 +2238,16 @@
     "template": "사람들의 의견을 듣고 정리해 본 경험이 있나요?",
     "intent": "의견 수렴과 소통",
     "starHint": "다양한 의견을 정리한 방법을 말해 보세요",
-    "competencies": ["소통", "협업"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "소통",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "public-col-01",
@@ -1250,8 +2256,15 @@
     "template": "민원이나 불편을 겪는 사람을 응대할 때 어떻게 해야 할까요?",
     "intent": "배려와 문제해결",
     "starHint": "경청과 해결 순서를 말해 보세요",
-    "competencies": ["배려", "소통"],
-    "fitTypes": ["career", "parttime", "custom"]
+    "competencies": [
+      "배려",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "public-gro-01",
@@ -1260,10 +2273,15 @@
     "template": "공공의 일을 하며 가장 지키고 싶은 원칙은 무엇인가요?",
     "intent": "공직 윤리와 성장",
     "starHint": "나의 경험과 연결해 말해 보세요",
-    "competencies": ["책임감", "전문성"],
-    "fitTypes": ["career", "custom"]
+    "competencies": [
+      "책임감",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "custom"
+    ]
   },
-
   {
     "id": "environment-mot-01",
     "scope": "environment",
@@ -1271,8 +2289,16 @@
     "template": "{직무군} 분야에서 우리 생활과 가장 가까운 환경 문제는 무엇이라고 생각하나요?",
     "intent": "환경 감수성과 관심",
     "starHint": "해결 아이디어를 함께 말해 보세요",
-    "competencies": ["문제해결", "책임감"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "문제해결",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "environment-exp-01",
@@ -1281,8 +2307,17 @@
     "template": "환경 보호나 자원 절약을 실천한 경험이 있나요?",
     "intent": "실천 의식과 지속성",
     "starHint": "실천한 행동과 결과를 말해 보세요",
-    "competencies": ["책임감", "성실성"],
-    "fitTypes": ["career", "college", "club", "parttime", "custom"]
+    "competencies": [
+      "책임감",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "environment-exp-02",
@@ -1291,8 +2326,16 @@
     "template": "자연이나 생물을 관찰하고 기록해 본 경험이 있나요?",
     "intent": "관찰력과 탐구심",
     "starHint": "발견한 점과 기록 방법을 말해 보세요",
-    "competencies": ["전문성", "도전정신"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "전문성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "environment-col-01",
@@ -1301,8 +2344,16 @@
     "template": "환경 캠페인을 함께 준비할 때 어떻게 협력하겠습니까?",
     "intent": "협업과 기획",
     "starHint": "역할 나눔과 홍보 방법을 말해 보세요",
-    "competencies": ["협업", "리더십"],
-    "fitTypes": ["career", "club", "college", "custom"]
+    "competencies": [
+      "협업",
+      "리더십"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "custom"
+    ]
   },
   {
     "id": "environment-gro-01",
@@ -1311,10 +2362,16 @@
     "template": "{직무군} 분야에서 어떤 환경 문제를 해결하는 데 기여하고 싶나요?",
     "intent": "목표 의식과 실천 계획",
     "starHint": "해결하고 싶은 문제와 준비를 말해 보세요",
-    "competencies": ["문제해결", "도전정신"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "문제해결",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
-
   {
     "id": "research-mot-01",
     "scope": "research",
@@ -1322,8 +2379,15 @@
     "template": "{직무군} 분야에서 탐구하고 싶은 주제가 있다면 무엇인가요?",
     "intent": "탐구심과 관심 분야",
     "starHint": "주제를 고른 이유를 말해 보세요",
-    "competencies": ["전문성", "도전정신"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "전문성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
   {
     "id": "research-exp-01",
@@ -1332,8 +2396,16 @@
     "template": "궁금한 점을 스스로 조사하고 정리해 본 경험이 있나요?",
     "intent": "탐구 과정과 정리 능력",
     "starHint": "질문을 세우고 조사한 방법을 말해 보세요",
-    "competencies": ["문제해결", "성실성"],
-    "fitTypes": ["career", "college", "club", "custom"]
+    "competencies": [
+      "문제해결",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
   },
   {
     "id": "research-exp-02",
@@ -1342,8 +2414,15 @@
     "template": "자료나 실험 결과에서 새로운 사실을 발견한 경험이 있나요?",
     "intent": "분석력과 관찰력",
     "starHint": "결과를 어떻게 해석했는지 말해 보세요",
-    "competencies": ["전문성", "창의성"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "전문성",
+      "창의성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
   {
     "id": "research-col-01",
@@ -1352,8 +2431,15 @@
     "template": "연구나 프로젝트에서 역할을 나눌 때 무엇이 중요할까요?",
     "intent": "협업과 역할 분담",
     "starHint": "기록과 공유 경험을 말해 보세요",
-    "competencies": ["협업", "소통"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "협업",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
   {
     "id": "research-gro-01",
@@ -1362,10 +2448,16 @@
     "template": "{직무군} 분야에서 실패한 실험을 어떻게 받아들이면 좋을까요?",
     "intent": "실패 대처와 연구 태도",
     "starHint": "원인을 분석하고 다시 시도한 경험을 말해 보세요",
-    "competencies": ["도전정신", "문제해결"],
-    "fitTypes": ["career", "college", "custom"]
+    "competencies": [
+      "도전정신",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
   },
-
   {
     "id": "other-mot-01",
     "scope": "other",
@@ -1373,8 +2465,17 @@
     "template": "{직업} 일에서 가장 필요한 태도는 무엇일까요?",
     "intent": "직업관과 기본 태도",
     "starHint": "중요한 태도와 이유를 말해 보세요",
-    "competencies": ["성실성", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "other-exp-01",
@@ -1383,8 +2484,17 @@
     "template": "{직업} 업무와 비슷한 어려움을 겪고 해결한 경험을 말해 주세요.",
     "intent": "문제해결과 직무 연결",
     "starHint": "어려움의 원인과 해결 과정을 말해 보세요",
-    "competencies": ["문제해결", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "문제해결",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "other-exp-02",
@@ -1393,8 +2503,17 @@
     "template": "주어진 일을 스스로 계획하고 끝까지 해낸 경험을 말해 주세요.",
     "intent": "계획성과 완수력",
     "starHint": "계획과 결과를 구체적으로 말해 보세요",
-    "competencies": ["성실성", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "other-col-01",
@@ -1403,8 +2522,17 @@
     "template": "함께 일하는 사람에게 신뢰를 주기 위해 어떻게 행동하나요?",
     "intent": "신뢰 형성과 협업",
     "starHint": "약속을 지킨 경험을 말해 보세요",
-    "competencies": ["협업", "책임감"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "협업",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   },
   {
     "id": "other-gro-01",
@@ -1413,7 +2541,1489 @@
     "template": "{직업} 분야에서 성장하기 위해 지금부터 준비하고 싶은 것은 무엇인가요?",
     "intent": "성장 계획",
     "starHint": "구체적인 준비 방법을 말해 보세요",
-    "competencies": ["도전정신", "성실성"],
-    "fitTypes": ["career", "club", "college", "parttime", "custom"]
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "education-mot-02",
+    "scope": "education",
+    "category": "motivation",
+    "template": "{직무군} 분야에서 학생의 잠재력을 끌어내는 교사가 되려면 무엇이 필요할까요?",
+    "intent": "학생 이해와 교사 역량",
+    "starHint": "내 경험과 연결해 구체적으로 말해 보세요",
+    "competencies": [
+      "배려",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "education-exp-03",
+    "scope": "education",
+    "category": "experience",
+    "template": "친구나 후배의 공부를 도와 성적이나 자신감이 오른 경험이 있나요?",
+    "intent": "학습 도움 경험과 소통",
+    "starHint": "도와준 방법과 달라진 점을 말해 보세요",
+    "competencies": [
+      "배려",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "education-exp-04",
+    "scope": "education",
+    "category": "experience",
+    "template": "수업이나 모임에서 갈등이 생겼을 때 어떻게 풀어 봤나요?",
+    "intent": "생활 지도와 갈등 해결",
+    "starHint": "학생 입장을 이해한 행동을 말해 보세요",
+    "competencies": [
+      "소통",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "education-exp-05",
+    "scope": "education",
+    "category": "experience",
+    "template": "배운 내용을 남에게 쉽게 설명해 본 경험이 있나요?",
+    "intent": "설명 능력과 이해도",
+    "starHint": "어떻게 쉽게 바꿨는지 말해 보세요",
+    "competencies": [
+      "소통",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "education-col-02",
+    "scope": "education",
+    "category": "collaboration",
+    "template": "동료 교사나 보호자와 의견이 다를 때 어떻게 소통하겠습니까?",
+    "intent": "협력적 소통과 존중",
+    "starHint": "상대 입장을 존중한 경험을 말해 보세요",
+    "competencies": [
+      "소통",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "education-gro-02",
+    "scope": "education",
+    "category": "growth",
+    "template": "좋은 수업을 만들기 위해 교사가 꾸준히 해야 할 노력은 무엇일까요?",
+    "intent": "교사 성장과 수업 연구",
+    "starHint": "내가 꾸준히 해 온 노력과 연결해 보세요",
+    "competencies": [
+      "성실성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "education-gro-03",
+    "scope": "education",
+    "category": "growth",
+    "template": "가르치는 일에서 가장 보람을 느낄 것 같은 순간은 언제인가요?",
+    "intent": "교육관과 동기",
+    "starHint": "그렇게 생각하는 이유를 경험으로 말해 보세요",
+    "competencies": [
+      "배려",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "healthcare-mot-02",
+    "scope": "healthcare",
+    "category": "motivation",
+    "template": "환자와 보호자의 마음을 이해하는 의료인이 되려면 무엇이 필요할까요?",
+    "intent": "환자 중심 돌봄과 공감",
+    "starHint": "공감을 실천한 경험을 말해 보세요",
+    "competencies": [
+      "배려",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "healthcare-exp-03",
+    "scope": "healthcare",
+    "category": "experience",
+    "template": "규칙이나 절차를 지키느라 불편했지만 끝까지 지킨 경험이 있나요?",
+    "intent": "절차 준수와 책임감",
+    "starHint": "지킨 이유와 결과를 말해 보세요",
+    "competencies": [
+      "책임감",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "healthcare-exp-04",
+    "scope": "healthcare",
+    "category": "experience",
+    "template": "응급 상황이나 급한 일에서 침착하게 대처한 경험이 있나요?",
+    "intent": "침착성과 대처 능력",
+    "starHint": "상황 판단과 행동 순서를 말해 보세요",
+    "competencies": [
+      "문제해결",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "healthcare-exp-05",
+    "scope": "healthcare",
+    "category": "experience",
+    "template": "건강이나 위생의 중요성을 몸소 실천한 경험이 있나요?",
+    "intent": "건강 의식과 생활 습관",
+    "starHint": "실천한 습관과 결과를 말해 보세요",
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "healthcare-col-02",
+    "scope": "healthcare",
+    "category": "collaboration",
+    "template": "환자와 보호자가 화가 났을 때 어떻게 응대하겠습니까?",
+    "intent": "갈등 응대와 배려",
+    "starHint": "경청과 설명 순서를 말해 보세요",
+    "competencies": [
+      "소통",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "healthcare-gro-02",
+    "scope": "healthcare",
+    "category": "growth",
+    "template": "의료 현장에서 힘든 일을 겪었을 때 어떻게 마음을 돌볼 것 같나요?",
+    "intent": "자기 관리와 회복탄력성",
+    "starHint": "스트레스를 다룬 방법을 말해 보세요",
+    "competencies": [
+      "성실성",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "healthcare-gro-03",
+    "scope": "healthcare",
+    "category": "growth",
+    "template": "환자에게 정확하게 설명하는 의료인이 되려면 어떤 노력이 필요할까요?",
+    "intent": "설명 능력과 전문성",
+    "starHint": "배움과 연습 계획을 말해 보세요",
+    "competencies": [
+      "전문성",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "it-mot-02",
+    "scope": "it",
+    "category": "motivation",
+    "template": "좋은 소프트웨어란 무엇이라고 생각하며, 왜 그렇게 생각하나요?",
+    "intent": "품질 관점과 사용자 이해",
+    "starHint": "내가 써 본 서비스 경험을 연결해 보세요",
+    "competencies": [
+      "문제해결",
+      "창의성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "it-exp-03",
+    "scope": "it",
+    "category": "experience",
+    "template": "데이터나 숫자에서 의미 있는 패턴을 찾아 본 경험이 있나요?",
+    "intent": "데이터 감각과 분석력",
+    "starHint": "어떤 데이터를 어떻게 봤는지 말해 보세요",
+    "competencies": [
+      "문제해결",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "it-exp-04",
+    "scope": "it",
+    "category": "experience",
+    "template": "팀 프로젝트에서 코드나 결과물을 다른 사람이 이해하기 쉽게 정리한 경험이 있나요?",
+    "intent": "문서화와 협업 태도",
+    "starHint": "정리한 방법과 달라진 점을 말해 보세요",
+    "competencies": [
+      "소통",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "it-exp-05",
+    "scope": "it",
+    "category": "experience",
+    "template": "새로운 기술이나 도구를 스스로 익혀 결과물을 만든 경험이 있나요?",
+    "intent": "자기주도 학습과 실행력",
+    "starHint": "무엇을 어떻게 익혔는지 말해 보세요",
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "it-col-02",
+    "scope": "it",
+    "category": "collaboration",
+    "template": "기획자·디자이너와 의견이 다를 때 어떻게 조율하겠습니까?",
+    "intent": "협업과 의사소통",
+    "starHint": "상대 관점을 이해한 경험을 말해 보세요",
+    "competencies": [
+      "소통",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "it-gro-02",
+    "scope": "it",
+    "category": "growth",
+    "template": "내가 만든 결과물의 문제점을 발견했을 때 어떻게 개선하고 싶나요?",
+    "intent": "개선 의지와 품질 의식",
+    "starHint": "피드백을 반영한 경험을 말해 보세요",
+    "competencies": [
+      "문제해결",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "it-gro-03",
+    "scope": "it",
+    "category": "growth",
+    "template": "개발자로서 사용자의 의견을 꾸준히 듣는 태도가 왜 중요할까요?",
+    "intent": "사용자 중심 사고",
+    "starHint": "이용자 입장을 고려한 예를 말해 보세요",
+    "competencies": [
+      "배려",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "engineering-mot-02",
+    "scope": "engineering",
+    "category": "motivation",
+    "template": "안전사고를 막기 위해 현장에서 가장 중요한 습관은 무엇이라고 생각하나요?",
+    "intent": "안전 의식과 습관",
+    "starHint": "작업 전 점검 경험을 연결해 보세요",
+    "competencies": [
+      "책임감",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "engineering-exp-03",
+    "scope": "engineering",
+    "category": "experience",
+    "template": "공구나 장비를 안전하게 사용해 본 경험이 있나요?",
+    "intent": "장비 사용과 안전 수칙",
+    "starHint": "점검 방법과 결과를 말해 보세요",
+    "competencies": [
+      "책임감",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "engineering-exp-04",
+    "scope": "engineering",
+    "category": "experience",
+    "template": "작업 과정에서 불량이나 오류를 발견해 고친 경험이 있나요?",
+    "intent": "품질 점검과 문제해결",
+    "starHint": "원인을 찾은 방법과 결과를 말해 보세요",
+    "competencies": [
+      "문제해결",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "engineering-exp-05",
+    "scope": "engineering",
+    "category": "experience",
+    "template": "정해진 시간 안에 맡은 작업을 끝내기 위해 계획을 세운 경험이 있나요?",
+    "intent": "일정 관리와 실행력",
+    "starHint": "순서를 정한 방법과 결과를 말해 보세요",
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "engineering-col-02",
+    "scope": "engineering",
+    "category": "collaboration",
+    "template": "동료가 안전 수칙을 지키지 않을 때 어떻게 말하겠습니까?",
+    "intent": "안전한 소통과 책임감",
+    "starHint": "돌려 말하지 않고 분명하게 말하는 방법을 보여 주세요",
+    "competencies": [
+      "소통",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "engineering-gro-02",
+    "scope": "engineering",
+    "category": "growth",
+    "template": "작업 중 실수했을 때 즉시 보고하는 태도가 왜 중요할까요?",
+    "intent": "보고 의식과 책임감",
+    "starHint": "실수를 수습한 경험을 말해 보세요",
+    "competencies": [
+      "책임감",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "engineering-gro-03",
+    "scope": "engineering",
+    "category": "growth",
+    "template": "안전과 효율이 충돌할 때 어떤 기준으로 판단하겠습니까?",
+    "intent": "우선순위와 안전 의식",
+    "starHint": "나의 판단 기준을 구체적으로 말해 보세요",
+    "competencies": [
+      "책임감",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "business-mot-02",
+    "scope": "business",
+    "category": "motivation",
+    "template": "손님과 회사의 신뢰를 지키는 일이 왜 중요하다고 생각하나요?",
+    "intent": "신뢰와 직업 윤리",
+    "starHint": "신뢰를 지킨 경험을 연결해 보세요",
+    "competencies": [
+      "책임감",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "business-exp-03",
+    "scope": "business",
+    "category": "experience",
+    "template": "용돈이나 동아리 예산을 계획적으로 관리해 본 경험이 있나요?",
+    "intent": "예산 감각과 계획성",
+    "starHint": "계획과 결과를 숫자로 말해 보세요",
+    "competencies": [
+      "성실성",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "parttime",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "business-exp-04",
+    "scope": "business",
+    "category": "experience",
+    "template": "여러 사람에게 일정이나 내용을 정확히 전달한 경험이 있나요?",
+    "intent": "전달력과 책임감",
+    "starHint": "어떻게 확인했는지 말해 보세요",
+    "competencies": [
+      "소통",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "business-exp-05",
+    "scope": "business",
+    "category": "experience",
+    "template": "실수가 발생했을 때 원인을 찾아 다시는 반복하지 않도록 정리한 경험이 있나요?",
+    "intent": "재발 방지와 성실성",
+    "starHint": "원인과 개선 방법을 말해 보세요",
+    "competencies": [
+      "문제해결",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "business-col-02",
+    "scope": "business",
+    "category": "collaboration",
+    "template": "거래처나 동료와 약속을 지키지 못할 상황이 생기면 어떻게 하겠습니까?",
+    "intent": "약속 이행과 소통",
+    "starHint": "미리 알리고 대안을 제시한 경험을 말해 보세요",
+    "competencies": [
+      "책임감",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "business-gro-02",
+    "scope": "business",
+    "category": "growth",
+    "template": "회계·사무 업무에서 실수를 줄이기 위해 어떤 습관을 기르고 싶나요?",
+    "intent": "정확성과 자기 관리",
+    "starHint": "확인 습관을 구체적으로 말해 보세요",
+    "competencies": [
+      "성실성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "business-gro-03",
+    "scope": "business",
+    "category": "growth",
+    "template": "업무 효율을 높이기 위해 스스로 도구나 방법을 바꿔 본 경험이 있나요?",
+    "intent": "개선 의지와 효율",
+    "starHint": "무엇을 바꿨고 결과가 어땠는지 말해 보세요",
+    "competencies": [
+      "문제해결",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "service-mot-02",
+    "scope": "service",
+    "category": "motivation",
+    "template": "손님이 불편을 느끼지 않도록 작은 것부터 살피는 태도가 왜 중요할까요?",
+    "intent": "세심함과 고객 관점",
+    "starHint": "작은 배려를 실천한 경험을 말해 보세요",
+    "competencies": [
+      "배려",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "service-exp-03",
+    "scope": "service",
+    "category": "experience",
+    "template": "손님의 요청을 끝까지 해결해 만족시킨 경험이 있나요?",
+    "intent": "문제 해결과 응대",
+    "starHint": "요청 내용과 해결 과정을 말해 보세요",
+    "competencies": [
+      "소통",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "service-exp-04",
+    "scope": "service",
+    "category": "experience",
+    "template": "청결이나 위생 관리를 꾸준히 실천한 경험이 있나요?",
+    "intent": "위생 의식과 성실성",
+    "starHint": "어떤 기준을 지켰는지 말해 보세요",
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "service-exp-05",
+    "scope": "service",
+    "category": "experience",
+    "template": "갑자기 일이 몰렸을 때 우선순위를 정해 처리한 경험이 있나요?",
+    "intent": "상황 대처와 우선순위",
+    "starHint": "무엇을 먼저 했는지 말해 보세요",
+    "competencies": [
+      "문제해결",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "service-col-02",
+    "scope": "service",
+    "category": "collaboration",
+    "template": "함께 일하는 동료가 실수했을 때 어떻게 도와주겠습니까?",
+    "intent": "동료 배려와 팀워크",
+    "starHint": "도와준 경험이나 방법을 말해 보세요",
+    "competencies": [
+      "협업",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "service-gro-02",
+    "scope": "service",
+    "category": "growth",
+    "template": "손님의 부정적인 말에 감정이 상했을 때 어떻게 다스릴 수 있을까요?",
+    "intent": "감정 조절과 서비스 마인드",
+    "starHint": "마음을 다스린 경험을 말해 보세요",
+    "competencies": [
+      "성실성",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "service-gro-03",
+    "scope": "service",
+    "category": "growth",
+    "template": "더 나은 서비스를 위해 앞으로 어떤 자격이나 기술을 배우고 싶나요?",
+    "intent": "성장 계획과 전문성",
+    "starHint": "배우고 싶은 이유를 함께 말해 보세요",
+    "competencies": [
+      "도전정신",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "media-mot-02",
+    "scope": "media",
+    "category": "motivation",
+    "template": "사람들에게 정확하고 책임 있게 정보를 전하는 것이 왜 중요할까요?",
+    "intent": "매체 윤리와 책임감",
+    "starHint": "정보를 검증한 경험을 연결해 보세요",
+    "competencies": [
+      "책임감",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "media-exp-03",
+    "scope": "media",
+    "category": "experience",
+    "template": "촬영·편집·기사 작성 등 제작 과정에서 역할을 맡아 본 경험이 있나요?",
+    "intent": "제작 실무 경험과 협업",
+    "starHint": "맡은 역할과 결과물을 말해 보세요",
+    "competencies": [
+      "성실성",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "media-exp-04",
+    "scope": "media",
+    "category": "experience",
+    "template": "사람들의 반응을 살피며 콘텐츠를 개선한 경험이 있나요?",
+    "intent": "피드백 반영과 기획력",
+    "starHint": "어떤 반응을 어떻게 반영했는지 말해 보세요",
+    "competencies": [
+      "소통",
+      "창의성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "media-exp-05",
+    "scope": "media",
+    "category": "experience",
+    "template": "하나의 주제를 여러 매체나 형식으로 표현해 본 경험이 있나요?",
+    "intent": "표현력과 기획력",
+    "starHint": "형식을 바꾼 이유와 결과를 말해 보세요",
+    "competencies": [
+      "창의성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "media-col-02",
+    "scope": "media",
+    "category": "collaboration",
+    "template": "마감 직전에 결과물에 문제가 생기면 팀과 어떻게 해결하겠습니까?",
+    "intent": "위기 대처와 협업",
+    "starHint": "우선순위와 역할 분담을 말해 보세요",
+    "competencies": [
+      "협업",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "media-gro-02",
+    "scope": "media",
+    "category": "growth",
+    "template": "인터넷에서 본 정보가 사실인지 확인하는 습관이 왜 필요할까요?",
+    "intent": "비판적 사고와 책임감",
+    "starHint": "직접 확인한 경험을 말해 보세요",
+    "competencies": [
+      "전문성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "media-gro-03",
+    "scope": "media",
+    "category": "growth",
+    "template": "미디어 분야에서 꾸준히 공부해야 할 것은 무엇이라고 생각하나요?",
+    "intent": "성장 의지와 전문성",
+    "starHint": "어떤 계획으로 공부할지 말해 보세요",
+    "competencies": [
+      "성실성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "art-mot-02",
+    "scope": "art",
+    "category": "motivation",
+    "template": "사람들에게 감동을 주는 작품에 가장 필요한 것은 무엇이라고 생각하나요?",
+    "intent": "예술관과 표현력",
+    "starHint": "감동받은 작품 경험을 연결해 보세요",
+    "competencies": [
+      "창의성",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "art-exp-03",
+    "scope": "art",
+    "category": "experience",
+    "template": "작품을 완성하기 위해 오랜 시간 꾸준히 연습한 경험이 있나요?",
+    "intent": "지속성과 노력",
+    "starHint": "얼마나 어떻게 연습했는지 말해 보세요",
+    "competencies": [
+      "성실성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "art-exp-04",
+    "scope": "art",
+    "category": "experience",
+    "template": "다양한 재료나 도구를 시도해 새로운 표현을 찾아 본 경험이 있나요?",
+    "intent": "실험 정신과 창의성",
+    "starHint": "시도한 과정과 결과를 말해 보세요",
+    "competencies": [
+      "창의성",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "art-exp-05",
+    "scope": "art",
+    "category": "experience",
+    "template": "관객이나 사용자의 반응을 보고 작품을 수정한 경험이 있나요?",
+    "intent": "피드백 수용과 개선",
+    "starHint": "무엇을 바꿨는지 구체적으로 말해 보세요",
+    "competencies": [
+      "소통",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "art-col-02",
+    "scope": "art",
+    "category": "collaboration",
+    "template": "공동 작업에서 내 표현과 친구의 의견이 충돌하면 어떻게 하겠습니까?",
+    "intent": "조율과 협업",
+    "starHint": "작품의 목적을 기준으로 조율한 경험을 말해 보세요",
+    "competencies": [
+      "소통",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "art-gro-02",
+    "scope": "art",
+    "category": "growth",
+    "template": "작품이 생각대로 나오지 않을 때 어떻게 마음을 다스리고 다시 시작하나요?",
+    "intent": "회복탄력성과 태도",
+    "starHint": "다시 도전한 경험을 말해 보세요",
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "art-gro-03",
+    "scope": "art",
+    "category": "growth",
+    "template": "예술가로서 꾸준히 성장하려면 어떤 습관이 필요할까요?",
+    "intent": "성장 계획과 자기 관리",
+    "starHint": "실천하고 싶은 습관을 구체적으로 말해 보세요",
+    "competencies": [
+      "성실성",
+      "창의성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "public-mot-02",
+    "scope": "public",
+    "category": "motivation",
+    "template": "공무원이 지켜야 할 중립과 공정은 왜 중요하다고 생각하나요?",
+    "intent": "공정성과 공직관",
+    "starHint": "공정하게 행동한 경험을 연결해 보세요",
+    "competencies": [
+      "책임감",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "public-exp-03",
+    "scope": "public",
+    "category": "experience",
+    "template": "여러 사람이 함께 쓰는 규칙이나 시설을 아껴 쓴 경험이 있나요?",
+    "intent": "공공시설 의식과 성실성",
+    "starHint": "구체적인 실천을 말해 보세요",
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "parttime",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "public-exp-04",
+    "scope": "public",
+    "category": "experience",
+    "template": "불편을 겪는 사람의 이야기를 끝까지 듣고 도운 경험이 있나요?",
+    "intent": "경청과 배려",
+    "starHint": "들은 내용과 도운 방법을 말해 보세요",
+    "competencies": [
+      "배려",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "public-exp-05",
+    "scope": "public",
+    "category": "experience",
+    "template": "여러 사람의 의견을 정리해 공동의 결론을 만든 경험이 있나요?",
+    "intent": "의견 조율과 절차 이해",
+    "starHint": "절차를 어떻게 지켰는지 말해 보세요",
+    "competencies": [
+      "협업",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "public-col-02",
+    "scope": "public",
+    "category": "collaboration",
+    "template": "동료가 규정과 다르게 처리하려 할 때 어떻게 하겠습니까?",
+    "intent": "원칙 준수와 소통",
+    "starHint": "원칙을 지키며 설명하는 방법을 말해 보세요",
+    "competencies": [
+      "책임감",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "custom"
+    ]
+  },
+  {
+    "id": "public-gro-02",
+    "scope": "public",
+    "category": "growth",
+    "template": "민원을 처리할 때 감정에 휩쓸리지 않으려면 어떻게 해야 할까요?",
+    "intent": "감정 조절과 공정성",
+    "starHint": "감정을 가라앉힌 경험을 말해 보세요",
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "custom"
+    ]
+  },
+  {
+    "id": "public-gro-03",
+    "scope": "public",
+    "category": "growth",
+    "template": "공공기관의 디지털 전환에 맞춰 어떤 능력을 기르고 싶나요?",
+    "intent": "변화 대응과 성장 계획",
+    "starHint": "배우고 싶은 도구나 능력을 말해 보세요",
+    "competencies": [
+      "도전정신",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "custom"
+    ]
+  },
+  {
+    "id": "environment-mot-02",
+    "scope": "environment",
+    "category": "motivation",
+    "template": "환경 문제를 해결하려면 개인의 실천과 제도의 변화 중 무엇이 더 중요할까요?",
+    "intent": "환경관과 균형 잡힌 사고",
+    "starHint": "두 입장을 비교해 나의 생각을 말해 보세요",
+    "competencies": [
+      "문제해결",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "environment-exp-03",
+    "scope": "environment",
+    "category": "experience",
+    "template": "분리수거나 에너지 절약을 꾸준히 실천한 경험이 있나요?",
+    "intent": "지속 가능한 실천",
+    "starHint": "얼마나 꾸준히 했는지 숫자로 말해 보세요",
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "environment-exp-04",
+    "scope": "environment",
+    "category": "experience",
+    "template": "지역의 환경 문제를 조사하거나 캠페인으로 알린 경험이 있나요?",
+    "intent": "조사력과 실천력",
+    "starHint": "조사한 내용과 결과를 말해 보세요",
+    "competencies": [
+      "문제해결",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "environment-exp-05",
+    "scope": "environment",
+    "category": "experience",
+    "template": "식물이나 동물을 기르며 책임감을 배운 경험이 있나요?",
+    "intent": "생명 존중과 책임감",
+    "starHint": "돌본 방법과 배운 점을 말해 보세요",
+    "competencies": [
+      "책임감",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "environment-col-02",
+    "scope": "environment",
+    "category": "collaboration",
+    "template": "환경 보호 활동에 참여를 꺼리는 친구를 어떻게 설득하겠습니까?",
+    "intent": "설득과 협력",
+    "starHint": "부담을 줄이면서 함께한 경험을 말해 보세요",
+    "competencies": [
+      "소통",
+      "협업"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "environment-gro-02",
+    "scope": "environment",
+    "category": "growth",
+    "template": "환경 데이터를 읽고 해석하는 능력을 기르려면 무엇이 필요할까요?",
+    "intent": "데이터 이해와 성장",
+    "starHint": "통계나 그래프를 해석한 경험을 말해 보세요",
+    "competencies": [
+      "전문성",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "environment-gro-03",
+    "scope": "environment",
+    "category": "growth",
+    "template": "환경 분야에서 일하며 가장 지키고 싶은 윤리는 무엇인가요?",
+    "intent": "직업 윤리와 책임감",
+    "starHint": "사실에 근거해 말하는 태도를 연결해 보세요",
+    "competencies": [
+      "책임감",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "research-mot-02",
+    "scope": "research",
+    "category": "motivation",
+    "template": "연구자가 갖춰야 할 가장 중요한 태도는 무엇이라고 생각하나요?",
+    "intent": "연구 태도와 진실성",
+    "starHint": "정직하게 기록한 경험을 연결해 보세요",
+    "competencies": [
+      "성실성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "research-exp-03",
+    "scope": "research",
+    "category": "experience",
+    "template": "가설을 세우고 실험이나 조사로 확인해 본 경험이 있나요?",
+    "intent": "탐구 과정과 검증",
+    "starHint": "가설과 결과가 어땠는지 말해 보세요",
+    "competencies": [
+      "문제해결",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "research-exp-04",
+    "scope": "research",
+    "category": "experience",
+    "template": "보고서나 탐구 일지를 꾸준히 작성해 본 경험이 있나요?",
+    "intent": "기록 습관과 성실성",
+    "starHint": "어떻게 기록했고 무엇을 배웠는지 말해 보세요",
+    "competencies": [
+      "성실성",
+      "전문성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "club",
+      "custom"
+    ]
+  },
+  {
+    "id": "research-exp-05",
+    "scope": "research",
+    "category": "experience",
+    "template": "예상과 다른 결과가 나왔을 때 원인을 다시 살펴본 경험이 있나요?",
+    "intent": "실패 분석과 탐구심",
+    "starHint": "원인을 추론한 과정을 말해 보세요",
+    "competencies": [
+      "문제해결",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "research-col-02",
+    "scope": "research",
+    "category": "collaboration",
+    "template": "공동 연구에서 의견이 갈릴 때 어떻게 해결하겠습니까?",
+    "intent": "협업과 근거 중심 소통",
+    "starHint": "근거를 들어 조율한 경험을 말해 보세요",
+    "competencies": [
+      "협업",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "research-gro-02",
+    "scope": "research",
+    "category": "growth",
+    "template": "연구 결과를 발표하거나 다른 사람에게 설명할 때 무엇을 조심해야 할까요?",
+    "intent": "과학 커뮤니케이션과 책임감",
+    "starHint": "쉽게 설명하려는 노력을 말해 보세요",
+    "competencies": [
+      "소통",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "research-gro-03",
+    "scope": "research",
+    "category": "growth",
+    "template": "연구자로서 계속 질문을 잃지 않으려면 어떤 습관이 필요할까요?",
+    "intent": "호기심과 자기주도 학습",
+    "starHint": "궁금증을 기록한 경험을 말해 보세요",
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "college",
+      "custom"
+    ]
+  },
+  {
+    "id": "other-mot-02",
+    "scope": "other",
+    "category": "motivation",
+    "template": "일을 할 때 가장 중요하게 생각하는 가치는 무엇인가요?",
+    "intent": "직업 가치관",
+    "starHint": "그 가치를 지키려 한 경험을 말해 보세요",
+    "competencies": [
+      "책임감",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "other-exp-03",
+    "scope": "other",
+    "category": "experience",
+    "template": "주변의 불편한 점을 발견하고 직접 고쳐 본 경험이 있나요?",
+    "intent": "관찰력과 실행력",
+    "starHint": "불편함과 해결 과정을 말해 보세요",
+    "competencies": [
+      "문제해결",
+      "도전정신"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "other-exp-04",
+    "scope": "other",
+    "category": "experience",
+    "template": "처음 만난 사람과 원만하게 협력한 경험이 있나요?",
+    "intent": "관계 형성과 소통",
+    "starHint": "먼저 다가간 행동을 말해 보세요",
+    "competencies": [
+      "소통",
+      "배려"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "other-exp-05",
+    "scope": "other",
+    "category": "experience",
+    "template": "하나의 목표를 위해 꾸준히 시간을 들인 경험이 있나요?",
+    "intent": "지속성과 자기 관리",
+    "starHint": "얼마 동안 어떻게 노력했는지 말해 보세요",
+    "competencies": [
+      "성실성",
+      "책임감"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "other-col-02",
+    "scope": "other",
+    "category": "collaboration",
+    "template": "함께 일하는 사람과 역할을 나눌 때 무엇을 중요하게 생각하나요?",
+    "intent": "역할 분담과 협업",
+    "starHint": "역할을 나눠 본 경험을 말해 보세요",
+    "competencies": [
+      "협업",
+      "소통"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "other-gro-02",
+    "scope": "other",
+    "category": "growth",
+    "template": "미래의 직장에서 가장 먼저 배우고 싶은 것은 무엇인가요?",
+    "intent": "배움의 태도와 적응력",
+    "starHint": "왜 그것을 먼저 배우고 싶은지 말해 보세요",
+    "competencies": [
+      "도전정신",
+      "성실성"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
+  },
+  {
+    "id": "other-gro-03",
+    "scope": "other",
+    "category": "growth",
+    "template": "힘든 일을 겪었을 때 다시 일어서는 나만의 방법이 있나요?",
+    "intent": "회복탄력성과 자기 관리",
+    "starHint": "실제로 도움이 된 방법을 말해 보세요",
+    "competencies": [
+      "성실성",
+      "문제해결"
+    ],
+    "fitTypes": [
+      "career",
+      "club",
+      "college",
+      "parttime",
+      "custom"
+    ]
   }
 ]

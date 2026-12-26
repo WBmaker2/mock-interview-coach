@@ -14,8 +14,18 @@ export function categoryBadge(category: QuestionCategory): HTMLElement {
 }
 
 export function sourceBadge(source: SessionQuestion["source"]): HTMLElement {
-  const label = source === "posting" ? "공고" : source === "custom" ? "직접" : "은행";
+  const label = source === "posting" ? "공고" : source === "custom" ? "직접 추가" : "은행";
   return h("span", { class: `badge badge-source badge-source-${source}` }, label);
+}
+
+export function packBadge(q: Pick<SessionQuestion, "packLabel">): HTMLElement | null {
+  if (!q.packLabel) return null;
+  return h("span", { class: "badge badge-pack" }, `팩 · ${q.packLabel}`);
+}
+
+export function aiSuggestedBadge(q: Pick<SessionQuestion, "aiSuggested">): HTMLElement | null {
+  if (!q.aiSuggested) return null;
+  return h("span", { class: "badge badge-ai" }, "AI 제안");
 }
 
 export function tagChips(tags: CompetencyTag[]): HTMLElement | null {

@@ -7,6 +7,11 @@ import {
 } from "../data/keywords";
 import { isForbiddenQuestion } from "../data/forbidden-questions";
 import {
+  QUESTION_PACKS,
+  matchVocationalPacks,
+  packQuestionToBankQuestion,
+} from "../data/packs";
+import {
   CATEGORY_QUOTA,
   KEYWORD_FALLBACK,
   QUESTION_BANK,
@@ -25,6 +30,7 @@ import type {
   InterviewConfig,
   JobFamily,
   QuestionCategory,
+  QuestionPack,
   SessionQuestion,
 } from "./types";
 
@@ -161,6 +167,28 @@ function isEligible(q: BankQuestion, family: JobFamily): boolean {
   return q.scope === "common" || (family !== "other" && q.scope === family);
 }
 
+/**
+ * 질문 세트 생성 후보 풀: 기본 질문 은행 + 직업에 맞는 특성화고 질문 팩 + (대입 유형이면) 대입 전형 질문 팩.
+ * 교사가 가져온 사용자 질문 팩도 packs로 넘기면 같은 규칙으로 포함된다.
+ */
+export function buildPool(
+  config: Pick<InterviewConfig, "job" | "interviewType">,
+  bank: BankQuestion[] = QUESTION_BANK,
+  packs: QuestionPack[] = QUESTION_PACKS,
+): BankQuestion[] {
+  const pool: BankQuestion[] = [...bank];
+  for (const pack of matchVocationalPacks(config.job, packs)) {
+    for (const q of pack.questions) pool.push(packQuestionToBankQuestion(pack, q));
+  }
+  if (config.interviewType === "college") {
+    for (const pack of packs) {
+      if (pack.kind !== "college") continue;
+      for (const q of pack.questions) pool.push(packQuestionToBankQuestion(pack, q));
+    }
+  }
+  return pool;
+}
+
 function baseScore(
   q: BankQuestion,
   config: InterviewConfig,
@@ -171,6 +199,8 @@ function baseScore(
   if (q.competencies.some((c) => config.competencies.includes(c))) score += 3;
   if (q.fitTypes.includes(config.interviewType)) score += 2;
   if (family !== "other" && q.scope === family) score += 4;
+  // 질문 팩 문항: 직업 매칭 특성화고 팩 +4, 대입 전형 팩 +2
+  if (q.packId) score += q.packKind === "vocational" ? 4 : 2;
   return score;
 }
 
@@ -189,6 +219,7 @@ export function generateQuestionSet(
   config: InterviewConfig,
   bank: BankQuestion[] = QUESTION_BANK,
   seedVariant = 0,
+  packs: QuestionPack[] = QUESTION_PACKS,
 ): SessionQuestion[] {
   const variant = Math.max(0, Math.trunc((config.variant ?? 0) + seedVariant));
   const job = sanitizeJob(config.job);
@@ -196,6 +227,7 @@ export function generateQuestionSet(
   const keywords = config.postingPublicConfirmed
     ? extractPostingKeywords(config.postingText ?? "", 2)
     : [];
+  const pool = buildPool(config, bank, packs);
   const seedKey = JSON.stringify({
     t: config.interviewType,
     j: job,
@@ -207,7 +239,7 @@ export function generateQuestionSet(
   });
   const rng = seededRng(fnv1a(seedKey));
   const rand = new Map<string, number>();
-  for (const q of bank) rand.set(q.id, rng());
+  for (const q of pool) rand.set(q.id, rng());
   const scoreOf = (q: BankQuestion) => baseScore(q, config, family, rand.get(q.id) ?? 0);
 
   const quota: Record<QuestionCategory, number> = { ...CATEGORY_QUOTA[config.questionCount] };
@@ -237,7 +269,7 @@ export function generateQuestionSet(
   keywords.forEach((keyword, i) => {
     const target: QuestionCategory = i === 0 ? "experience" : "growth";
     if (quota[target] <= 0) return;
-    const candidates = bank
+    const candidates = pool
       .filter(
         (q) =>
           isEligible(q, family) &&
@@ -259,7 +291,7 @@ export function generateQuestionSet(
   for (const category of CATEGORY_ORDER) {
     let need = quota[category];
     if (need <= 0) continue;
-    const candidates = bank
+    const candidates = pool
       .filter(
         (q) =>
           isEligible(q, family) &&
@@ -277,7 +309,7 @@ export function generateQuestionSet(
   // 3) 부족분은 같은 직무군 → 공통 순으로 보충
   const wanted = config.questionCount;
   if (selected.length < wanted) {
-    const leftovers = bank
+    const leftovers = pool
       .filter(
         (q) =>
           isEligible(q, family) &&
@@ -305,6 +337,8 @@ export function generateQuestionSet(
     starHint: s.bank.starHint,
     tags: [...s.bank.competencies],
     jobFamily: family,
+    packId: s.bank.packId ?? null,
+    packLabel: s.bank.packLabel ?? null,
   }));
 }
 
@@ -316,6 +350,7 @@ export function getReplacementCandidates(
   usedTexts: string[] = [],
   seedVariant = 0,
   count = 5,
+  packs: QuestionPack[] = QUESTION_PACKS,
 ): SessionQuestion[] {
   const job = sanitizeJob(config.job);
   const family = matchJobFamily(job);
@@ -323,12 +358,13 @@ export function getReplacementCandidates(
   const keywords = config.postingPublicConfirmed
     ? extractPostingKeywords(config.postingText ?? "", 2)
     : [];
+  const pool = buildPool(config, bank, packs);
   const used = new Set(usedTexts.map(normalizeForDedupe));
   used.add(normalizeForDedupe(current.text));
   const rng = seededRng(fnv1a(JSON.stringify({ r: current.id, t: current.text, v: variant })));
 
   const candidates: { sq: SessionQuestion; score: number }[] = [];
-  for (const q of bank) {
+  for (const q of pool) {
     if (!isEligible(q, family) || q.category !== current.category) continue;
     if (q.id === current.bankQuestionId) continue;
     const keywordTemplate = hasKeywordPlaceholder(q.template);
@@ -352,6 +388,8 @@ export function getReplacementCandidates(
         starHint: q.starHint,
         tags: [...q.competencies],
         jobFamily: family,
+        packId: q.packId ?? null,
+        packLabel: q.packLabel ?? null,
       },
     });
   }
@@ -363,7 +401,12 @@ export function getReplacementCandidates(
 export function createSessionQuestionFromBank(
   q: BankQuestion,
   config: InterviewConfig,
-  options: { source?: SessionQuestion["source"]; keyword?: string; suffix?: string } = {},
+  options: {
+    source?: SessionQuestion["source"];
+    keyword?: string;
+    suffix?: string;
+    aiSuggested?: boolean;
+  } = {},
 ): SessionQuestion {
   const suffix =
     options.suffix ?? Math.random().toString(36).slice(2, 8).padEnd(4, "0");
@@ -380,6 +423,9 @@ export function createSessionQuestionFromBank(
     starHint: q.starHint,
     tags: [...q.competencies],
     jobFamily: matchJobFamily(config.job),
+    packId: q.packId ?? null,
+    packLabel: q.packLabel ?? null,
+    aiSuggested: options.aiSuggested === true,
   };
 }
 

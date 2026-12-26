@@ -6,6 +6,7 @@ import {
 } from "../domain/report";
 import { randomId, sanitizeJob } from "../domain/text";
 import type {
+  FocusGoal,
   InterviewConfig,
   NextGoal,
   PracticeSession,
@@ -23,9 +24,15 @@ import { openConfirm } from "../ui/modal";
 export function createSession(
   config: InterviewConfig,
   questions: SessionQuestion[],
+  focusGoals: NextGoal[] = [],
 ): PracticeSession {
   const now = Date.now();
-  return {
+  const carried: FocusGoal[] = normalizeGoals(focusGoals).map((g) => ({
+    text: g.text,
+    fromAi: g.fromAi,
+    selfCheck: null,
+  }));
+  const session: PracticeSession = {
     id: randomId(),
     createdAt: now,
     updatedAt: now,
@@ -35,6 +42,7 @@ export function createSession(
       postingText: "",
       postingPublicConfirmed: false,
       variant: 0,
+      pairMode: config.pairMode === true,
       competencies: config.competencies.slice(0, 3),
     },
     questions: questions.map((q) => ({ ...q, tags: [...q.tags] })),
@@ -44,6 +52,8 @@ export function createSession(
     contentVersion: 1,
     currentIndex: 0,
   };
+  if (carried.length > 0) session.focusGoals = carried;
+  return session;
 }
 
 export type SaveCompletedResult =

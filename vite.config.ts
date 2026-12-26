@@ -26,7 +26,8 @@ export default defineConfig({
   plugins: [
     cspMetaPlugin(),
     VitePWA({
-      registerType: "autoUpdate",
+      // 새 버전은 대기 상태로 두고, 사용자가 업데이트 배너에서 '새로고침'을 누를 때 활성화한다.
+      registerType: "prompt",
       injectRegister: null,
       manifest: false,
       includeAssets: [
@@ -41,7 +42,7 @@ export default defineConfig({
         runtimeCaching: [],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
-        skipWaiting: true,
+        skipWaiting: false,
       },
       devOptions: {
         enabled: false,

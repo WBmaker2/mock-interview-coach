@@ -1,5 +1,6 @@
 import type {
   InterviewConfig,
+  NextGoal,
   PracticeSession,
   SessionQuestion,
   Settings,
@@ -25,6 +26,12 @@ export type AppState = {
   activeSession: PracticeSession | null;
   /** 질문 은행에서 카드 인쇄로 넘길 때 미리 선택할 질문 ID (1회용) */
   cardsInitialIds: string[] | null;
+  /** 질문 세트 미리보기에서 카드 인쇄로 넘어갈 때 현재 세트를 자동으로 불러오기 (1회용) */
+  cardsAutoLoadSet: boolean;
+  /** 설정 화면에서 고른, 이번 연습에서 확인할 지난 목표 (미리보기 → 세션 생성으로 전달) */
+  pendingFocusGoals: NextGoal[];
+  /** 설정 화면에서 학생이 확인·편집해 세트에 더하기로 한 AI 맞춤 질문 (1회용) */
+  pendingAiQuestions: SessionQuestion[] | null;
 };
 
 let state: AppState = {
@@ -34,6 +41,9 @@ let state: AppState = {
   questionSetConfig: null,
   activeSession: null,
   cardsInitialIds: null,
+  cardsAutoLoadSet: false,
+  pendingFocusGoals: [],
+  pendingAiQuestions: null,
 };
 
 const listeners = new Set<(s: AppState) => void>();

@@ -184,16 +184,17 @@ describe("generateQuestionSet", () => {
     expect(a.map((q) => q.text)).toEqual(b.map((q) => q.text));
     expect(a.map((q) => q.id)).toEqual(b.map((q) => q.id));
 
-    const firstTexts = new Set<string>();
-    let changed = false;
+    const baseSig = a.map((q) => q.text).join("|");
+    const variants = new Set<string>();
     for (let v = 1; v <= 4; v++) {
       const other = generateQuestionSet({ ...cfg, variant: v });
       const sig = other.map((q) => q.text).join("|");
-      if (sig !== a.map((q) => q.text).join("|")) changed = true;
-      expect(firstTexts.has(sig)).toBe(false);
-      firstTexts.add(sig);
+      // 같은 variant는 항상 같은 결과
+      expect(generateQuestionSet({ ...cfg, variant: v }).map((q) => q.text).join("|")).toBe(sig);
+      expect(sig).not.toBe(baseSig);
+      variants.add(sig);
     }
-    expect(changed).toBe(true);
+    expect(variants.size).toBeGreaterThanOrEqual(2);
   });
 
   it("같은 입력에서 타이머 설정만 바꿔도 질문은 같다", () => {

@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// 질문 은행(src/data/questions.json) 검증 스크립트 — 설계 문서 §4.9
+// 질문 은행(src/data/questions.json) + 질문 팩(src/data/packs.json) 검증 스크립트 — 설계 문서 §4.9 / v2 확장
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const bankPath = join(here, "..", "src", "data", "questions.json");
-const bank = JSON.parse(readFileSync(bankPath, "utf8"));
+const root = join(here, "..");
+const bank = JSON.parse(readFileSync(join(root, "src", "data", "questions.json"), "utf8"));
+const packs = JSON.parse(readFileSync(join(root, "src", "data", "packs.json"), "utf8"));
 
 const CATEGORIES = ["motivation", "experience", "collaboration", "growth"];
 const FAMILIES = [
@@ -43,14 +44,70 @@ function bump(key) {
   counts[key] = (counts[key] ?? 0) + 1;
 }
 
-if (!Array.isArray(bank)) {
-  errors.push("질문 은행은 배열이어야 합니다");
+function checkTemplate(template, where, err, { conditionCheck = false } = {}) {
+  if (typeof template !== "string") {
+    err("template 없음");
+    return;
+  }
+  if (template.length < 12 || template.length > 120) err(`template 길이 ${template.length}`);
+  for (const m of template.matchAll(/\{([^{}]*)\}/g)) {
+    if (!PLACEHOLDERS.includes(m[1])) err(`허용되지 않은 플레이스홀더 {${m[1]}}`);
+  }
+  const leftover = template.replace(/\{[^{}]*\}/g, "");
+  if (/[{}]/.test(leftover)) err("중괄호 불일치");
+  let target = template;
+  if (conditionCheck !== true && target.trim().startsWith(CONDITION_PREFIX)) {
+    err("업무 조건 확인 문항은 conditionCheck: true 표시가 필요합니다");
+  }
+  if (conditionCheck === true) {
+    if (!target.startsWith(CONDITION_PREFIX)) err("conditionCheck 접두사 없음");
+    target = target.replace(CONDITION_PREFIX, "");
+    let matchedPhrase = false;
+    for (const phrase of ALLOWED_CONDITION_PHRASES) {
+      if (target.includes(phrase)) {
+        matchedPhrase = true;
+        target = target.replace(phrase, " ");
+      }
+    }
+    if (!matchedPhrase) err("conditionCheck 허용 문구 없음");
+  }
+  for (const [label, re] of FORBIDDEN) {
+    const m = target.match(re);
+    if (m) err(`금지 질문 패턴(${label}): ${m[0]}`);
+  }
 }
 
+function checkTexts(q, err, { fitRequired }) {
+  if (typeof q.intent !== "string") err("intent 없음");
+  else if (q.intent.length < 5 || q.intent.length > 60) err(`intent 길이 ${q.intent.length}`);
+  if (typeof q.starHint !== "string") err("starHint 없음");
+  else if (q.starHint.length < 5 || q.starHint.length > 60) err(`starHint 길이 ${q.starHint.length}`);
+  if (q.competencies !== undefined) {
+    if (!Array.isArray(q.competencies)) err("competencies 배열 아님");
+    else {
+      if (q.competencies.length > 3) err("competencies 3개 초과");
+      if (new Set(q.competencies).size !== q.competencies.length) err("competencies 중복");
+      for (const c of q.competencies) if (!COMPETENCIES.includes(c)) err(`허용 외 역량 태그: ${c}`);
+    }
+  } else if (fitRequired === "always") {
+    err("competencies 없음");
+  }
+  if (q.fitTypes !== undefined) {
+    if (!Array.isArray(q.fitTypes) || q.fitTypes.length === 0) err("fitTypes 비어 있음");
+    else {
+      if (new Set(q.fitTypes).size !== q.fitTypes.length) err("fitTypes 중복");
+      for (const t of q.fitTypes) if (!FIT_TYPES.includes(t)) err(`허용 외 면접 유형: ${t}`);
+    }
+  } else if (fitRequired === "always") {
+    err("fitTypes 비어 있음");
+  }
+}
+
+/* ---------- 질문 은행 (공통 80 + 직무군 12×12) ---------- */
+if (!Array.isArray(bank)) errors.push("질문 은행은 배열이어야 합니다");
 bank.forEach((q, i) => {
   const where = q?.id ?? `#${i}`;
   const err = (m) => errors.push(`${where}: ${m}`);
-
   if (typeof q.id !== "string" || !q.id) err("id 없음");
   else if (ids.has(q.id)) err("id 중복");
   else ids.add(q.id);
@@ -60,54 +117,8 @@ bank.forEach((q, i) => {
   if (!scopeOk) err(`scope 오류: ${q.scope}`);
   if (!catOk) err(`category 오류: ${q.category}`);
 
-  if (typeof q.template !== "string") err("template 없음");
-  else {
-    if (q.template.length < 12 || q.template.length > 120) err(`template 길이 ${q.template.length}`);
-    for (const m of q.template.matchAll(/\{([^{}]*)\}/g)) {
-      if (!PLACEHOLDERS.includes(m[1])) err(`허용되지 않은 플레이스홀더 {${m[1]}}`);
-    }
-    const leftover = q.template.replace(/\{[^{}]*\}/g, "");
-    if (/[{}]/.test(leftover)) err("중괄호 불일치");
-    let target = q.template;
-    if (q.conditionCheck !== true && target.trim().startsWith(CONDITION_PREFIX)) {
-      err("업무 조건 확인 문항은 conditionCheck: true 표시가 필요합니다");
-    }
-    if (q.conditionCheck === true) {
-      if (!target.startsWith(CONDITION_PREFIX)) err("conditionCheck 접두사 없음");
-      target = target.replace(CONDITION_PREFIX, "");
-      let matchedPhrase = false;
-      for (const phrase of ALLOWED_CONDITION_PHRASES) {
-        if (target.includes(phrase)) {
-          matchedPhrase = true;
-          target = target.replace(phrase, " ");
-        }
-      }
-      if (!matchedPhrase) err("conditionCheck 허용 문구 없음");
-    }
-    for (const [label, re] of FORBIDDEN) {
-      const m = target.match(re);
-      if (m) err(`금지 질문 패턴(${label}): ${m[0]}`);
-    }
-  }
-
-  if (typeof q.intent !== "string") err("intent 없음");
-  else if (q.intent.length < 5 || q.intent.length > 60) err(`intent 길이 ${q.intent.length}`);
-
-  if (typeof q.starHint !== "string") err("starHint 없음");
-  else if (q.starHint.length < 5 || q.starHint.length > 60) err(`starHint 길이 ${q.starHint.length}`);
-
-  if (!Array.isArray(q.competencies)) err("competencies 배열 아님");
-  else {
-    if (q.competencies.length > 3) err("competencies 3개 초과");
-    if (new Set(q.competencies).size !== q.competencies.length) err("competencies 중복");
-    for (const c of q.competencies) if (!COMPETENCIES.includes(c)) err(`허용 외 역량 태그: ${c}`);
-  }
-
-  if (!Array.isArray(q.fitTypes) || q.fitTypes.length === 0) err("fitTypes 비어 있음");
-  else {
-    if (new Set(q.fitTypes).size !== q.fitTypes.length) err("fitTypes 중복");
-    for (const t of q.fitTypes) if (!FIT_TYPES.includes(t)) err(`허용 외 면접 유형: ${t}`);
-  }
+  checkTemplate(q.template, where, err, { conditionCheck: q.conditionCheck === true });
+  checkTexts(q, err, { fitRequired: "always" });
 
   if (scopeOk && catOk) {
     bump(q.scope);
@@ -120,22 +131,65 @@ if ((counts.common ?? 0) !== 80) errors.push(`공통 문항 ${counts.common ?? 0
 for (const c of CATEGORIES) {
   if ((counts[`common:${c}`] ?? 0) !== 20) errors.push(`공통 ${c} ${counts[`common:${c}`] ?? 0}개 (20 필요)`);
 }
-const familyExpected = { motivation: 1, experience: 2, collaboration: 1, growth: 1 };
+const familyExpected = { motivation: 2, experience: 5, collaboration: 2, growth: 3 };
+const familyTotal = Object.values(familyExpected).reduce((a, b) => a + b, 0);
 for (const f of FAMILIES) {
-  if ((counts[f] ?? 0) !== 5) errors.push(`직무군 ${f} ${counts[f] ?? 0}개 (5 필요)`);
+  if ((counts[f] ?? 0) !== familyTotal) errors.push(`직무군 ${f} ${counts[f] ?? 0}개 (${familyTotal} 필요)`);
   for (const c of CATEGORIES) {
     const got = counts[`${f}:${c}`] ?? 0;
     if (got !== familyExpected[c]) errors.push(`직무군 ${f}:${c} ${got}개 (${familyExpected[c]} 필요)`);
   }
 }
 
+/* ---------- 질문 팩 (특성화고·대입) ---------- */
+let packQuestionCount = 0;
+const packIds = new Set();
+if (!Array.isArray(packs)) {
+  errors.push("질문 팩은 배열이어야 합니다");
+} else {
+  packs.forEach((pack, pi) => {
+    const where = typeof pack?.id === "string" && pack.id ? `pack:${pack.id}` : `pack#${pi}`;
+    const err = (m) => errors.push(`${where}: ${m}`);
+    if (typeof pack?.id !== "string" || !/^[a-z0-9][a-z0-9-]{1,39}$/.test(pack.id)) err("팩 id 형식 오류");
+    else if (packIds.has(pack.id)) err("팩 id 중복");
+    else packIds.add(pack.id);
+    if (pack?.kind !== "vocational" && pack?.kind !== "college") err("kind는 vocational 또는 college");
+    if (typeof pack?.label !== "string" || pack.label.trim().length < 1 || pack.label.length > 30) err("label은 1~30자");
+    if (typeof pack?.description !== "string" || pack.description.length > 80) err("description은 80자 이하");
+    if (!Array.isArray(pack?.keywords) || pack.keywords.some((k) => typeof k !== "string" || k.length > 20)) {
+      err("keywords 형식 오류");
+    } else if (pack.kind === "vocational" && pack.keywords.filter((k) => k.trim()).length === 0) {
+      err("직무형 팩은 keywords가 1개 이상 필요");
+    }
+    if (!Array.isArray(pack?.questions) || pack.questions.length < 1 || pack.questions.length > 30) {
+      err("questions는 1~30개");
+      return;
+    }
+    pack.questions.forEach((q, qi) => {
+      const qwhere = typeof q?.id === "string" && q.id ? q.id : `${where}#q${qi + 1}`;
+      const qerr = (m) => errors.push(`${qwhere}: ${m}`);
+      if (typeof q.id !== "string" || !q.id) qerr("id 없음");
+      else if (ids.has(q.id)) qerr("문항 id 중복");
+      else ids.add(q.id);
+      if (!CATEGORIES.includes(q.category)) qerr(`category 오류: ${q.category}`);
+      checkTemplate(q.template, qwhere, qerr, { conditionCheck: false });
+      checkTexts(q, qerr, { fitRequired: "optional" });
+      packQuestionCount += 1;
+    });
+  });
+}
+
 if (errors.length > 0) {
-  console.error(`질문 은행 검증 실패 (${errors.length}건)`);
+  console.error(`질문 검증 실패 (${errors.length}건)`);
   for (const e of errors) console.error(" - " + e);
   process.exit(1);
 }
 
 const conditionChecks = bank.filter((q) => q.conditionCheck === true).length;
+const vocationalPacks = packs.filter((p) => p.kind === "vocational").length;
+const collegePacks = packs.filter((p) => p.kind === "college").length;
 console.log(
-  `질문 은행 검증 통과: 총 ${bank.length}문항 (공통 80 + 직무군 60), 업무 조건 확인 ${conditionChecks}문항, 금지 패턴 0건`,
+  `질문 검증 통과: 질문 은행 ${bank.length}문항 (공통 80 + 직무군 ${bank.length - 80}) + 질문 팩 ${packQuestionCount}문항 ` +
+    `(특성화고 ${vocationalPacks}팩 · 대입 ${collegePacks}팩) = 총 ${bank.length + packQuestionCount}문항, ` +
+    `업무 조건 확인 ${conditionChecks}문항, 금지 패턴 0건`,
 );

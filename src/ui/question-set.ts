@@ -7,7 +7,9 @@ import {
   FAMILY_LABELS,
   INTERVIEW_TYPE_LABELS,
 } from "../data/keywords";
+import { QUESTION_PACKS } from "../data/packs";
 import {
+  buildPool,
   countByCategory,
   createSessionQuestionFromBank,
   extractPostingKeywords,
@@ -17,7 +19,7 @@ import {
 } from "../domain/generator";
 import {
   QUESTION_BANK,
-  getScopeLabel,
+  getQuestionScopeLabel,
   hasKeywordPlaceholder,
 } from "../domain/questions";
 import { normalizeForDedupe } from "../domain/text";
@@ -25,12 +27,16 @@ import type {
   BankQuestion,
   InterviewConfig,
   QuestionCategory,
+  QuestionPack,
   SessionQuestion,
 } from "../domain/types";
 import { saveDraft } from "../storage/idb";
+import { loadCustomPacks } from "../storage/local";
 import {
+  aiSuggestedBadge,
   categoryBadge,
   icon,
+  packBadge,
   sourceBadge,
   tagChips,
 } from "./common";
@@ -61,6 +67,7 @@ export function renderQuestionSet(): ViewResult {
     ? extractPostingKeywords(config.postingText, 2)
     : [];
   const postingKeyword = postingKeywords[0];
+  const allPacks = (): QuestionPack[] => [...QUESTION_PACKS, ...loadCustomPacks()];
 
   const summarySlot = h("div", { class: "qset-summary" });
   const balanceSlot = h("div", { class: "qset-balance", "aria-label": "분류별 문항 수" });
@@ -78,6 +85,8 @@ export function renderQuestionSet(): ViewResult {
     clear(summarySlot);
     const counts = countByCategory(questions);
     const postingCount = questions.filter((q) => q.source === "posting").length;
+    const packLabels = [...new Set(questions.map((q) => q.packLabel).filter((x): x is string => Boolean(x)))];
+    const aiCount = questions.filter((q) => q.aiSuggested).length;
     summarySlot.append(
       h("p", { class: "qset-line" },
         h("strong", null, `${questions.length}문항`),
@@ -88,10 +97,13 @@ export function renderQuestionSet(): ViewResult {
         " · ",
         config.competencies.length > 0 ? config.competencies.join("·") : "역량 선택 없음",
         config.job.trim() ? h("span", { class: "badge badge-family" }, FAMILY_LABELS[questions[0]?.jobFamily ?? "other"]) : null,
+        config.pairMode ? h("span", { class: "badge badge-optional" }, "짝 면접관 모드") : null,
       ),
       h("p", { class: "qset-line muted small" },
         `답변 ${config.answerSec}초 · 준비 ${config.prepSec}초 · ${counts.motivation}/${counts.experience}/${counts.collaboration}/${counts.growth} 균형`,
         postingCount > 0 ? ` · 공고 키워드 질문 ${postingCount}개` : "",
+        packLabels.length > 0 ? ` · 적용 팩: ${packLabels.join(", ")}` : "",
+        aiCount > 0 ? ` · AI 제안 ${aiCount}개(직접 확인 후 추가)` : "",
       ),
     );
     clear(balanceSlot);
@@ -158,6 +170,7 @@ export function renderQuestionSet(): ViewResult {
       questions.map((x) => x.text),
       0,
       5,
+      allPacks(),
     );
     if (candidates.length === 0) {
       showToast("바꿀 수 있는 다른 질문이 없어요.");
@@ -280,7 +293,8 @@ export function renderQuestionSet(): ViewResult {
     function renderResults(): void {
       clear(resultsEl);
       const term = search.trim().toLowerCase();
-      const matched = QUESTION_BANK.filter((q) => {
+      const pool: BankQuestion[] = buildPool(config, QUESTION_BANK, allPacks());
+      const matched = pool.filter((q) => {
         if (catFilter !== "all" && q.category !== catFilter) return false;
         const kwTemplate = hasKeywordPlaceholder(q.template);
         if (kwTemplate && !postingKeyword) return false;
@@ -316,7 +330,7 @@ export function renderQuestionSet(): ViewResult {
               { class: "bank-row-main" },
               h("div", { class: "bank-row-badges" }, categoryBadge(q.category)),
               h("p", { class: "bank-row-text" }, text),
-              h("p", { class: "bank-row-meta muted small" }, `의도: ${q.intent} · ${getScopeLabel(q.scope)}`),
+              h("p", { class: "bank-row-meta muted small" }, `의도: ${q.intent} · ${getQuestionScopeLabel(q)}`),
             ),
             btn,
           ),
@@ -369,7 +383,15 @@ export function renderQuestionSet(): ViewResult {
           "div",
           { class: "qset-card-head" },
           h("span", { class: "qset-num", "aria-hidden": "true" }, String(i + 1)),
-          h("div", { class: "qset-badges" }, categoryBadge(q.category), sourceBadge(q.source), tagChips(q.tags)),
+          h(
+            "div",
+            { class: "qset-badges" },
+            categoryBadge(q.category),
+            sourceBadge(q.source),
+            packBadge(q),
+            aiSuggestedBadge(q),
+            tagChips(q.tags),
+          ),
           h(
             "div",
             { class: "qset-actions" },
@@ -412,7 +434,7 @@ export function renderQuestionSet(): ViewResult {
     let next = questions;
     for (let attempt = 0; attempt < 8; attempt++) {
       variant += 1;
-      const candidate = generateQuestionSet({ ...config, variant }, QUESTION_BANK, 0);
+      const candidate = generateQuestionSet({ ...config, variant }, QUESTION_BANK, 0, allPacks());
       next = candidate;
       if (signature(candidate) !== currentSig) break;
     }
@@ -436,12 +458,15 @@ export function renderQuestionSet(): ViewResult {
       postingPublicConfirmed: false,
       variant: 0,
     };
-    const session = createSession(sessionConfig, questions);
+    const focusGoals = getState().pendingFocusGoals ?? [];
+    const session = createSession(sessionConfig, questions, focusGoals);
     setState({
       activeSession: session,
       config: { ...sessionConfig },
       questionSet: null,
       questionSetConfig: null,
+      pendingFocusGoals: [],
+      pendingAiQuestions: null,
     });
     try {
       await saveDraft(session);
@@ -456,6 +481,21 @@ export function renderQuestionSet(): ViewResult {
     { type: "button", class: "btn btn-secondary", onclick: regenerate },
     icon("refresh", 18),
     "다른 질문 조합",
+  );
+  const printCardsBtn = h(
+    "button",
+    {
+      type: "button",
+      class: "btn btn-secondary",
+      id: "qset-print-cards-btn",
+      onclick: () => {
+        // 현재 편집 중인 세트를 질문 카드 인쇄 화면에서 바로 불러오도록 표시한다.
+        setState({ cardsAutoLoadSet: true });
+        navigate("/cards");
+      },
+    },
+    icon("print", 18),
+    "이 세트 질문 카드 인쇄",
   );
   const startBtn = h(
     "button",
@@ -483,7 +523,7 @@ export function renderQuestionSet(): ViewResult {
           h("h1", { class: "page-title", tabindex: "-1" }, `질문 세트 (${questions.length}문항)`),
           h("p", { class: "page-sub" }, "마음에 들지 않는 질문은 같은 분류에서 교체하거나, 은행에서 더하거나, 순서를 바꿀 수 있어요."),
         ),
-        h("div", { class: "page-head-actions" }, regenerateBtn),
+        h("div", { class: "page-head-actions" }, printCardsBtn, regenerateBtn),
       ),
     ),
     announceRegion,

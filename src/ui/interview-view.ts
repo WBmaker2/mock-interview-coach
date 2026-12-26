@@ -21,6 +21,20 @@ import {
 } from "../domain/ai-feedback";
 import { heuristicChecks } from "../domain/feedback-heuristics";
 import {
+  CRISIS_LOCAL_NOTE,
+  createConcernFeedback,
+  detectCrisis,
+} from "../domain/safety";
+import {
+  STAR_MEMO_ITEMS,
+  STAR_MEMO_MAX,
+  composeStructuredMemo,
+  emptyStarMemo,
+  parseStructuredMemo,
+  type StarMemoFields,
+  type StarMemoKey,
+} from "../domain/star-memo";
+import {
   advanceTimer,
   finishAnswer,
   prepUsedSec,
@@ -28,7 +42,7 @@ import {
   startAnswerTimer,
   tickTimer,
 } from "../domain/timer";
-import { formatClock, formatShortDate } from "../domain/text";
+import { formatClock, formatShortDate, hasContactInfo } from "../domain/text";
 import type {
   AiFeedback,
   AnswerTimer,
@@ -83,6 +97,7 @@ type LiveRefs = {
   bar: HTMLElement;
   barFill: HTMLElement;
   banner: HTMLElement;
+  marker: HTMLElement;
   overtime: HTMLElement;
   answerBtn: HTMLButtonElement;
   skipBtn: HTMLButtonElement;
@@ -91,6 +106,8 @@ type LiveRefs = {
   recNote: HTMLElement;
   wakeToggle: HTMLInputElement | null;
 };
+
+type InterviewPhase = "live" | "review" | "handoff-interviewer" | "handoff-candidate";
 
 type WakeLockLike = {
   release?: () => Promise<void>;
@@ -134,11 +151,16 @@ export function renderInterview(): ViewResult {
   }
 
   let destroyed = false;
+  const pairMode = session.config.pairMode === true;
   let index = Math.min(
     Math.max(0, session.currentIndex ?? 0),
     session.questions.length - 1,
   );
-  let phase: "live" | "review" = session.runs[index]?.answered ? "review" : "live";
+  let phase: InterviewPhase = session.runs[index]?.answered
+    ? "review"
+    : pairMode
+      ? "handoff-interviewer"
+      : "live";
 
   let viewToken = 0;
   let tickInterval: number | null = null;
@@ -148,6 +170,8 @@ export function renderInterview(): ViewResult {
   let prepUsed = 0;
   let expiredHandled = false;
   let overtime10Announced = false;
+  let announced30 = false;
+  let announced10 = false;
   let finishing = false;
   let lastDigitsText = "";
   let lastLabelText = "";
@@ -193,7 +217,23 @@ export function renderInterview(): ViewResult {
     return shouldSpeak() && getState().settings.ttsAutoRead;
   }
   function recordingEnabled(): boolean {
+    // 짝 면접관 모드의 면접관 화면에는 질문·타이머만 보여 준다 (녹음·메모 없음).
+    if (pairMode) return false;
     return getState().settings.recordingEnabled && isRecordingSupported();
+  }
+
+  function vibrate(pattern: number | number[]): void {
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(pattern);
+      }
+    } catch {
+      // 진동을 지원하지 않으면 조용히 무시한다.
+    }
+  }
+
+  function shouldChime(): boolean {
+    return session.config.chime && getState().settings.chimeEnabled;
   }
   function readQuestion(): void {
     if (!shouldSpeak()) {
@@ -383,15 +423,22 @@ export function renderInterview(): ViewResult {
     refs.answerBtn.hidden = false;
     if (recordingOn) void startRecording();
     if (wakeLockOn) void acquireWakeLock();
+    refs.marker.hidden = true;
     tick();
-    if (auto) refs.answerBtn.focus();
+    if (auto) {
+      if (shouldChime()) vibrate(50);
+      refs.answerBtn.focus();
+    }
   }
 
   function onExpired(): void {
     const refs = liveRefs;
     if (!refs) return;
     refs.banner.textContent = "시간이 끝났어요. 계속 말해도 괜찮아요.";
-    if (session.config.chime && getState().settings.chimeEnabled) playChime();
+    if (shouldChime()) {
+      playChime();
+      vibrate([120, 80, 120]);
+    }
     if (shouldSpeak()) speakText("시간이 끝났습니다");
   }
 
@@ -422,8 +469,22 @@ export function renderInterview(): ViewResult {
       (t.remainingMs / (timer.limitSec * 1000)) * 100,
     );
     const refs = liveRefs;
+    if (!t.expired) {
+      // 30초·10초 남음 표시(한 번만, aria-live로 읽어 줌)
+      if (!announced30 && timer.limitSec > 30 && t.remainingMs <= 30_000) {
+        announced30 = true;
+        refs.marker.textContent = "30초 남았어요";
+        refs.marker.hidden = false;
+      }
+      if (!announced10 && timer.limitSec > 10 && t.remainingMs <= 10_000) {
+        announced10 = true;
+        refs.marker.textContent = "10초 남았어요";
+        refs.marker.hidden = false;
+      }
+    }
     if (t.expired) {
       refs.timerPanel.dataset.phase = "overtime";
+      if (!refs.marker.hidden) refs.marker.hidden = true;
       if (!expiredHandled) {
         expiredHandled = true;
         onExpired();
@@ -456,7 +517,8 @@ export function renderInterview(): ViewResult {
 
   function buildLiveScreen(): { el: HTMLElement; refs: LiveRefs } {
     const q = currentQuestion();
-    const mock = session.config.mockInterviewer;
+    // 짝 면접관 모드의 면접관 화면은 질문·타이머만 크게 보여 준다.
+    const mock = pairMode || session.config.mockInterviewer;
     const recSupported = recordingEnabled();
 
     const ttsBtn = shouldSpeak()
@@ -489,6 +551,12 @@ export function renderInterview(): ViewResult {
       },
       barFill,
     );
+    const marker = h("p", {
+      class: "timer-marker",
+      role: "status",
+      "aria-live": "polite",
+      hidden: true,
+    });
     const overtime = h("p", { class: "overtime-text", hidden: true });
     const timerPanel = h(
       "section",
@@ -501,6 +569,7 @@ export function renderInterview(): ViewResult {
         clockLabel,
       ),
       bar,
+      marker,
       overtime,
     );
 
@@ -544,7 +613,7 @@ export function renderInterview(): ViewResult {
         }
       });
     }
-    if (supportsWakeLock()) {
+    if (!pairMode && supportsWakeLock()) {
       wakeToggle = h("input", { type: "checkbox", id: "wake-toggle", checked: wakeLockOn });
       wakeToggle.addEventListener("change", () => {
         wakeLockOn = Boolean(wakeToggle?.checked);
@@ -567,11 +636,16 @@ export function renderInterview(): ViewResult {
       h("p", { class: "q-starhint" }, h("span", { class: "meta-label" }, "STAR 힌트"), q.starHint),
     );
 
+    const showOptions = !pairMode && Boolean(recToggle || wakeToggle);
     const el = h(
       "section",
       {
-        class: `interview-screen mode-${mock ? "mock" : "solo"}`,
-        "aria-label": mock ? "모의 면접관 모드" : "혼자 연습 모드",
+        class: `interview-screen mode-${mock ? "mock" : "solo"}${pairMode ? " pair-interviewer" : ""}`,
+        "aria-label": pairMode
+          ? "짝 면접관 모드 면접관 화면"
+          : mock
+            ? "모의 면접관 모드"
+            : "혼자 연습 모드",
       },
       h(
         "header",
@@ -579,8 +653,8 @@ export function renderInterview(): ViewResult {
         h(
           "p",
           { class: "iv-progress" },
-          h("strong", null, mock ? "모의 면접관" : "혼자 연습"),
-          " · ",
+          h("strong", null, pairMode ? "짝 면접관" : mock ? "모의 면접관" : "혼자 연습"),
+          pairMode ? " · 면접관 화면 · " : " · ",
           INTERVIEW_TYPE_LABELS[session.config.interviewType],
           " · ",
           h("span", null, `${index + 1} / ${session.questions.length}`),
@@ -591,25 +665,32 @@ export function renderInterview(): ViewResult {
       timerPanel,
       h("div", { class: "iv-controls" }, skipBtn, answerBtn),
       h(
-        "div",
-        { class: "iv-options" },
-        recToggle
-          ? h(
-              "label",
-              { class: "check-label", for: "record-toggle" },
-              recToggle,
-              h("span", null, "녹음하며 연습 ", h("small", { class: "muted" }, "(기기에만 임시 저장)")),
-            )
-          : null,
-        wakeToggle
-          ? h(
-              "label",
-              { class: "check-label", for: "wake-toggle" },
-              wakeToggle,
-              h("span", null, "화면 켜짐 유지 ", h("small", { class: "muted" }, "(지원 시)")),
-            )
-          : null,
+        "p",
+        { class: "iv-shortcut-hint" },
+        "키보드: Enter — 준비 건너뛰기 / 답변 마치기",
       ),
+      showOptions
+        ? h(
+            "div",
+            { class: "iv-options" },
+            recToggle
+              ? h(
+                  "label",
+                  { class: "check-label", for: "record-toggle" },
+                  recToggle,
+                  h("span", null, "녹음하며 연습 ", h("small", { class: "muted" }, "(기기에만 임시 저장)")),
+                )
+              : null,
+            wakeToggle
+              ? h(
+                  "label",
+                  { class: "check-label", for: "wake-toggle" },
+                  wakeToggle,
+                  h("span", null, "화면 켜짐 유지 ", h("small", { class: "muted" }, "(지원 시)")),
+                )
+              : null,
+          )
+        : null,
       recNote,
       recStatus,
     );
@@ -621,6 +702,7 @@ export function renderInterview(): ViewResult {
       bar,
       barFill,
       banner,
+      marker,
       overtime,
       answerBtn,
       skipBtn,
@@ -634,7 +716,87 @@ export function renderInterview(): ViewResult {
 
   function mount(screenEl: HTMLElement): void {
     clear(root);
+    delete root.dataset.handoff;
     root.append(screenEl);
+  }
+
+  /** 짝 면접관 모드: 면접관/지원자에게 기기를 건네는 인계 화면 */
+  function renderHandoff(kind: "interviewer" | "candidate"): void {
+    phase = kind === "interviewer" ? "handoff-interviewer" : "handoff-candidate";
+    viewToken += 1;
+    reviewCleanup?.();
+    reviewCleanup = null;
+    releaseAi();
+    liveRefs = null;
+    timer = null;
+    root.dataset.handoff = kind;
+    const isInterviewer = kind === "interviewer";
+    const titleId = "handoff-title";
+    const actionBtn = h(
+      "button",
+      {
+        type: "button",
+        id: isInterviewer ? "pair-start-btn" : "pair-review-start-btn",
+        class: "btn btn-primary btn-large btn-pulse",
+      },
+      isInterviewer ? "질문 시작" : "지원자 작성 시작",
+      icon("arrow-right", 18),
+    );
+    actionBtn.addEventListener("click", () => {
+      if (isInterviewer) startLive();
+      else renderReview();
+    });
+    const screen = h(
+      "section",
+      {
+        class: `handoff-screen handoff-${kind}`,
+        "aria-labelledby": titleId,
+        "data-handoff": kind,
+      },
+      h(
+        "header",
+        { class: "iv-top" },
+        h(
+          "p",
+          { class: "iv-progress" },
+          h("strong", null, "짝 면접관 모드"),
+          " · ",
+          h("span", null, `${index + 1} / ${session.questions.length}`),
+        ),
+      ),
+      h(
+        "article",
+        { class: "handoff-card card" },
+        h(
+          "div",
+          { class: "q-meta" },
+          h("span", { class: "badge badge-optional" }, isInterviewer ? "면접관 화면" : "지원자 화면"),
+          h("span", { class: "q-count" }, `질문 ${index + 1} / ${session.questions.length}`),
+        ),
+        h(
+          "h1",
+          { id: titleId, class: "handoff-title", tabindex: "-1" },
+          isInterviewer ? "면접관에게 기기를 건네주세요" : "지원자에게 기기를 건네주세요",
+        ),
+        h(
+          "p",
+          { class: "handoff-desc" },
+          isInterviewer
+            ? "질문을 소리 내어 읽어 주고, 준비 시간 뒤 타이머가 흐르면 답변이 끝날 때 '답변 마치기'를 눌러 주세요. 면접관 화면에는 질문·타이머만 있고 평가표는 없어요."
+            : "이제 답변 메모·STAR 자기점검·자기 리뷰는 지원자가 직접 작성해요. 면접관은 잠시 자리를 비켜 주세요.",
+        ),
+        h(
+          "p",
+          { class: "hint" },
+          isInterviewer
+            ? "지원자에게 화면을 보여 주지 않도록 해 주세요. 답변 정리는 다음 화면에서 지원자가 직접 해요."
+            : "질문·답변 시간은 이미 기록돼 있어요. 작성이 끝나면 '다음 질문'으로 넘어가요.",
+        ),
+        h("div", { class: "handoff-actions" }, actionBtn),
+      ),
+    );
+    mount(screen);
+    focusSoon(screen.querySelector<HTMLElement>(".handoff-title"));
   }
 
   function startLive(): void {
@@ -650,6 +812,8 @@ export function renderInterview(): ViewResult {
     finishing = false;
     expiredHandled = false;
     overtime10Announced = false;
+    announced30 = false;
+    announced10 = false;
     setRecording(null);
 
     const now = Date.now();
@@ -704,8 +868,13 @@ export function renderInterview(): ViewResult {
     releaseWakeLock();
     cancelSpeech();
     finishing = false;
-    phase = "review";
     liveRefs = null;
+    if (pairMode) {
+      // 면접관이 답변을 마치면 지원자에게 기기를 건넨다.
+      renderHandoff("candidate");
+      return;
+    }
+    phase = "review";
     renderReview();
     focusSoon(root.querySelector<HTMLElement>(".question-recap h1"));
   }
@@ -769,6 +938,133 @@ export function renderInterview(): ViewResult {
     const updateMemoCount = () => {
       memoCount.textContent = `${memoInput.value.length} / 1,000자`;
     };
+
+    /* 개인정보·위기 단어 안내 (메모 입력 중 실시간, 소프트 경고) */
+    const memoPiiWarn = h(
+      "p",
+      { class: "memo-warning", id: "memo-pii-warning", role: "status", "aria-live": "polite", hidden: true },
+      "메모에 연락처(이메일·전화번호)로 보이는 내용이 있어요. AI로 보내기 전에 지워 보는 게 좋아요.",
+    );
+    const memoCrisisWarn = h(
+      "p",
+      { class: "memo-warning memo-crisis", id: "memo-crisis-warning", role: "status", "aria-live": "polite", hidden: true },
+      CRISIS_LOCAL_NOTE,
+    );
+    /**
+     * 위기 단서가 메모에 있으면 AI 요청을 보내지 않고 로컬에서 'concern'으로 기록한다.
+     * (학생이 메모를 고쳐 위기 표현이 사라지면 로컬 concern 표시도 함께 해제한다.)
+     */
+    function syncLocalCrisisFeedback(): void {
+      const crisis = detectCrisis(run.answerMemo);
+      if (crisis) {
+        // 이전에 받은 일반 AI 피드백이 있어도 위기 표현이 보이면 concern으로 덮어쓴다.
+        if (run.aiFeedback?.safety !== "concern") {
+          run.aiFeedback = createConcernFeedback("local-safety");
+        }
+      } else if (run.aiFeedback?.model === "local-safety") {
+        run.aiFeedback = null;
+      }
+    }
+    function refreshMemoWarnings(): void {
+      memoPiiWarn.hidden = !hasContactInfo(run.answerMemo);
+      memoCrisisWarn.hidden = !detectCrisis(run.answerMemo);
+    }
+
+    /* STAR 구조화 메모 (선택): 4칸으로 나눠 쓰면 하나의 답변 메모로 자동 결합된다. */
+    let starFields: StarMemoFields = emptyStarMemo();
+    const starMemoFieldEls: Partial<Record<StarMemoKey, HTMLTextAreaElement>> = {};
+    const starMemoPanel = h("div", { class: "star-memo-panel", id: "star-memo-panel", hidden: true });
+    const starModeToggle = h("input", { type: "checkbox", id: "memo-star-mode" });
+    const starModeLabel = h(
+      "label",
+      { class: "check-label memo-star-toggle", for: "memo-star-mode" },
+      starModeToggle,
+      h("span", null, "STAR 4칸으로 나눠 쓰기", h("span", { class: "legend-extra" }, " (선택)")),
+    );
+    function syncStarFieldEls(): void {
+      for (const item of STAR_MEMO_ITEMS) {
+        const el = starMemoFieldEls[item.key];
+        if (el) el.value = starFields[item.key];
+      }
+    }
+    function applyStarFieldsToMemo(): void {
+      const combined = composeStructuredMemo(starFields, STAR_MEMO_MAX);
+      run.answerMemo = combined;
+      memoInput.value = combined;
+      updateMemoCount();
+      refreshHeuristics();
+      refreshMemoWarnings();
+      syncLocalCrisisFeedback();
+      renderAiSection();
+      touch();
+    }
+    function setStarMode(on: boolean): void {
+      starModeToggle.checked = on;
+      memoInput.hidden = on;
+      starMemoPanel.hidden = !on;
+      if (on) {
+        starFields = parseStructuredMemo(run.answerMemo);
+        syncStarFieldEls();
+        // 기존 메모가 있으면 4칸으로 나눈 결과를 반영한다(내용은 유지).
+        if (run.answerMemo.trim()) applyStarFieldsToMemo();
+      } else {
+        memoInput.value = run.answerMemo;
+        memoInput.focus();
+      }
+    }
+    starModeToggle.addEventListener("change", () => setStarMode(starModeToggle.checked));
+    const toSingleMemoBtn = h(
+      "button",
+      { type: "button", class: "btn btn-small btn-secondary", id: "star-memo-to-single" },
+      "한 칸 메모로 합치기",
+    );
+    toSingleMemoBtn.addEventListener("click", () => setStarMode(false));
+    starMemoPanel.append(
+      h(
+        "fieldset",
+        { class: "star-memo-fieldset" },
+        h(
+          "legend",
+          null,
+          "STAR 4칸 메모 ",
+          h("span", { class: "legend-extra" }, "(칸에 쓰면 자동으로 하나의 답변 메모로 합쳐져요 · 합쳐서 1,000자까지)"),
+        ),
+        h(
+          "div",
+          { class: "star-memo-grid" },
+          STAR_MEMO_ITEMS.map((item) => {
+            const id = `star-memo-${item.key}`;
+            const field = h("textarea", {
+              id,
+              class: "textarea star-memo-input",
+              rows: "2",
+              placeholder: item.placeholder,
+              "aria-label": `${item.label}(${item.key.toUpperCase()}) 메모`,
+            });
+            starMemoFieldEls[item.key] = field;
+            field.addEventListener("input", () => {
+              starFields[item.key] = field.value;
+              applyStarFieldsToMemo();
+            });
+            return h(
+              "div",
+              { class: "star-memo-field" },
+              h(
+                "label",
+                { class: "label", for: id },
+                h("span", { class: "star-item-key", "aria-hidden": "true" }, item.key.toUpperCase()),
+                " ",
+                item.label,
+                " ",
+                h("small", { class: "muted" }, `· ${item.desc}`),
+              ),
+              field,
+            );
+          }),
+        ),
+      ),
+      h("div", { class: "star-memo-actions" }, toSingleMemoBtn),
+    );
 
     const heuristicList = h("ul", { class: "heuristic-list" });
     const heuristicEmpty = h(
@@ -987,8 +1283,9 @@ export function renderInterview(): ViewResult {
         ),
       );
 
-      // 안전 우려: 위기 안내만 표시하고 목표 담기를 막는다.
+      // 안전 우려: 위기 안내만 표시하고 목표 담기를 막는다. (로컬 감지로 AI 요청 자체를 보내지 않은 경우 포함)
       if (run.aiFeedback?.safety === "concern") {
+        const local = run.aiFeedback.model === "local-safety";
         aiSection.append(
           header,
           h(
@@ -998,7 +1295,17 @@ export function renderInterview(): ViewResult {
             h(
               "div",
               null,
-              h("p", null, h("strong", null, "힘든 이야기가 나와서 피드백을 멈췄어요.")),
+              h(
+                "p",
+                null,
+                h(
+                  "strong",
+                  null,
+                  local
+                    ? "힘든 이야기가 나와서 AI로 보내지 않았어요."
+                    : "힘든 이야기가 나와서 피드백을 멈췄어요.",
+                ),
+              ),
               h(
                 "p",
                 null,
@@ -1117,15 +1424,27 @@ export function renderInterview(): ViewResult {
 
     async function askAi(): Promise<void> {
       if (aiLoading) return;
+      // 위기 단서가 있으면 동의 모달도 띄우지 않고 AI로 보내지 않는다.
+      if (detectCrisis(run.answerMemo)) {
+        run.aiFeedback = createConcernFeedback("local-safety");
+        touch(true);
+        renderAiSection();
+        focusSoon(aiSection.querySelector<HTMLElement>(".ai-title"));
+        return;
+      }
       const avail = aiAvailability();
       if (!avail.enabled) {
         showToast(avail.reason ?? "지금은 AI 피드백을 사용할 수 없어요.");
         return;
       }
+      const piiNote = hasContactInfo(run.answerMemo)
+        ? "\n\n메모에 연락처(이메일·전화번호)로 보이는 내용이 있어요. 개인정보가 맞다면 지운 뒤 다시 시도해 주세요."
+        : "";
       const ok = await openConfirm({
         title: "AI 피드백을 받을까요?",
         message:
-          "현재 질문·직업·역량·답변 메모·STAR 체크가 Google Gemini로 전송돼요. 녹음은 전송하지 않아요. 이름·학교·연락처 같은 개인정보는 메모에 쓰지 마세요.",
+          "현재 질문·직업·역량·답변 메모·STAR 체크가 Google Gemini로 전송돼요. 녹음은 전송하지 않아요. 이름·학교·연락처 같은 개인정보는 메모에 쓰지 마세요." +
+          piiNote,
         confirmLabel: "동의하고 받기",
         cancelLabel: "취소",
       });
@@ -1193,6 +1512,8 @@ export function renderInterview(): ViewResult {
       run.answerMemo = memoInput.value.slice(0, 1000);
       updateMemoCount();
       refreshHeuristics();
+      refreshMemoWarnings();
+      syncLocalCrisisFeedback();
       renderAiSection();
       touch();
     });
@@ -1223,6 +1544,9 @@ export function renderInterview(): ViewResult {
       if (nextRun.answered) {
         renderReview();
         focusSoon(root.querySelector<HTMLElement>(".question-recap h1"));
+      } else if (pairMode) {
+        autoReadDoneFor = null;
+        renderHandoff("interviewer");
       } else {
         autoReadDoneFor = null;
         startLive();
@@ -1288,7 +1612,8 @@ export function renderInterview(): ViewResult {
       session.updatedAt = Date.now();
       persistDraft(session, true);
       autoReadDoneFor = null;
-      startLive();
+      if (pairMode) renderHandoff("interviewer");
+      else startLive();
     }
 
     /* 리뷰 화면 조립 */
@@ -1343,6 +1668,26 @@ export function renderInterview(): ViewResult {
           icon("arrow-right", 18),
         );
 
+    const focusGoals = (session.focusGoals ?? []).filter((g) => g.text);
+    const focusStrip =
+      focusGoals.length > 0
+        ? h(
+            "div",
+            { class: "focus-goals-strip", role: "group", "aria-label": "이번 연습에서 확인할 목표" },
+            h(
+              "p",
+              { class: "focus-goals-strip-title" },
+              icon("target", 16),
+              "이번 연습에서 확인할 목표",
+            ),
+            h(
+              "ul",
+              null,
+              focusGoals.map((g) => h("li", null, g.text)),
+            ),
+          )
+        : null;
+
     const screen = h(
       "section",
       { class: "review-screen", "aria-label": "답변 메모와 자기점검" },
@@ -1353,7 +1698,7 @@ export function renderInterview(): ViewResult {
           "p",
           { class: "iv-progress" },
           h("strong", null, "답변 정리"),
-          " · ",
+          pairMode ? " · 지원자 화면 · " : " · ",
           h("span", null, `질문 ${index + 1} / ${total}`),
         ),
         h(
@@ -1363,6 +1708,7 @@ export function renderInterview(): ViewResult {
           "이 질문 다시 하기",
         ),
       ),
+      focusStrip,
       h(
         "article",
         { class: "question-recap card" },
@@ -1386,7 +1732,11 @@ export function renderInterview(): ViewResult {
           h("label", { class: "label", for: "answer-memo" }, "답변 메모 ", h("span", { class: "legend-extra" }, "(말한 내용의 핵심만 메모해도 좋아요)")),
           memoCount,
         ),
+        h("div", { class: "memo-mode-row" }, starModeLabel),
         memoInput,
+        starMemoPanel,
+        memoPiiWarn,
+        memoCrisisWarn,
         h(
           "p",
           { id: "memo-hint", class: "hint" },
@@ -1426,6 +1776,8 @@ export function renderInterview(): ViewResult {
     updateMemoCount();
     updateSelfCount();
     refreshHeuristics();
+    refreshMemoWarnings();
+    syncLocalCrisisFeedback();
     renderRecordingArea();
     renderAiSection();
 
@@ -1512,6 +1864,22 @@ export function renderInterview(): ViewResult {
       }
     }
   };
+  // 키보드 단축키: Enter — 준비 건너뛰기 / 답변 마치기 (버튼·입력칸에 포커스가 없을 때만)
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key !== "Enter" || e.defaultPrevented || e.isComposing) return;
+    if (destroyed || phase !== "live" || !timer || !liveRefs) return;
+    if (document.body.classList.contains("modal-open")) return;
+    const target = e.target as HTMLElement | null;
+    if (target && target.closest("button, a, input, select, textarea, summary, [role='button']")) return;
+    if (timer.phase === "prep") {
+      e.preventDefault();
+      skipPreparation();
+    } else if (timer.phase === "answering" && !finishing) {
+      e.preventDefault();
+      void finishCurrentAnswer();
+    }
+  };
+  document.addEventListener("keydown", onKeyDown);
   window.addEventListener("beforeunload", onBeforeUnload);
   document.addEventListener("visibilitychange", onVisibility);
 
@@ -1519,6 +1887,8 @@ export function renderInterview(): ViewResult {
   if (phase === "review") {
     renderReview();
     focusSoon(root.querySelector<HTMLElement>(".question-recap h1"));
+  } else if (phase === "handoff-interviewer") {
+    renderHandoff("interviewer");
   } else {
     startLive();
   }
@@ -1530,6 +1900,7 @@ export function renderInterview(): ViewResult {
       destroyed = true;
       window.removeEventListener("beforeunload", onBeforeUnload);
       document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("keydown", onKeyDown);
       if (wasDestroyed) return;
       cleanupLive();
       reviewCleanup?.();

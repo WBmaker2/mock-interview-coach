@@ -56,15 +56,22 @@ test.describe("AI 코치 피드백 (BYOK Gemini, 모킹)", () => {
     await expect(page.locator(".ai-reason")).toContainText("답변 메모를 먼저 적어 주세요");
     await page.locator("#answer-memo").fill(LONG_MEMO);
 
-    // 설정에서 키 저장(기본: 이 탭에만)
+    // 설정 화면에서 AI 키 팝업을 열어 키 저장(기본: 이 탭에만)
     await page.evaluate(() => {
       location.hash = "#/settings";
     });
     await expect(page.locator("h1.page-title")).toHaveText("설정");
-    await page.locator("#settings-api-key").fill("AIza-test-key-1234567890");
-    await page.getByRole("button", { name: "키 저장", exact: true }).click();
-    await expect(page.locator(".key-state")).toContainText("AIza…7890");
-    await expect(page.locator(".key-state")).toContainText("이 탭에만 저장됨");
+    await page.locator("#settings-open-key-modal").click();
+    const keyDialog = page.getByRole("dialog");
+    await expect(keyDialog).toBeVisible();
+    await expect(keyDialog.locator("#apikey-create-link")).toHaveAttribute(
+      "href",
+      "https://aistudio.google.com/apikey",
+    );
+    await keyDialog.locator("#apikey-input").fill("AIza-test-key-1234567890");
+    await keyDialog.locator("#apikey-save").click();
+    await expect(keyDialog.locator("#apikey-status")).toContainText("AIza…7890");
+    await expect(keyDialog.locator("#apikey-status")).toContainText("이 탭에만 저장됨");
     const stored = await page.evaluate(() => ({
       session: sessionStorage.getItem("mock-interview-coach:v1:apiKey"),
       local: localStorage.getItem("mock-interview-coach:v1:apiKey"),
@@ -73,6 +80,9 @@ test.describe("AI 코치 피드백 (BYOK Gemini, 모킹)", () => {
     expect(stored.local).toBeNull();
     // 키 원문이 화면에 노출되지 않는다
     expect(await page.locator("body").innerText()).not.toContain("AIza-test-key-1234567890");
+    await page.keyboard.press("Escape");
+    await expect(keyDialog).toBeHidden();
+    await expect(page.locator("#settings-key-state")).toContainText("이 탭에만 저장됨");
 
     // 연습으로 복귀해도 메모가 유지된다
     await page.evaluate(() => {
@@ -521,20 +531,21 @@ test.describe("질문 카드 인쇄·수업 가이드·업데이트 내역", () 
     // 질문 은행에서 분류 필터 후 카드 인쇄로 이동
     await page.goto(`${BASE}/#/bank`);
     await expect(page.locator("h1.page-title")).toHaveText("질문 은행");
-    await expect(page.locator(".bank-count")).toHaveText("140문항 중 140문항");
-    await expect(page.locator(".bank-card")).toHaveCount(140);
+    await expect(page.locator(".bank-count")).toHaveText("전체 261문항 중 261문항");
+    await expect(page.locator(".bank-card")).toHaveCount(261);
     await page.locator("#bank-search").fill("갈등");
-    await expect(page.locator(".bank-count")).not.toHaveText("140문항 중 140문항");
+    await expect(page.locator(".bank-count")).not.toHaveText("전체 261문항 중 261문항");
     await page.locator("#bank-search").fill("");
     await page.locator("#bank-category").selectOption("experience");
-    // 공통 20 + 직무군 12×2 = 44문항
-    await expect(page.locator(".bank-count")).toHaveText("140문항 중 44문항");
+    // 공통 20 + 직무군 12×5=60 + 팩(특성화고 10·대입 6)=60+? → 경험 60문항(공통 20+직무군 24? 아님)
+    // 공통 20 + 직무군 12×5=60(직무군만) + 질문 팩(특성화고 5×2 + 대입 3×2 = 16) = 96
+    await expect(page.locator(".bank-count")).toHaveText("전체 261문항 중 96문항");
     await page.locator("#bank-family").selectOption("healthcare");
-    await expect(page.locator(".bank-count")).toHaveText("140문항 중 2문항");
+    await expect(page.locator(".bank-count")).toHaveText("전체 261문항 중 5문항");
     await page.getByRole("button", { name: /이 목록으로 질문 카드 인쇄/ }).click();
     await expect(page.locator("h1.page-title")).toHaveText("질문 카드 인쇄");
-    await expect(page.locator(".pick-count")).toContainText("2장 선택됨");
-    await expect(page.locator(".print-card")).toHaveCount(2);
+    await expect(page.locator(".pick-count")).toContainText("5장 선택됨");
+    await expect(page.locator(".print-card")).toHaveCount(5);
     const card0 = page.locator(".print-card").first();
     await expect(card0).toContainText("의도");
     await expect(card0).toContainText("STAR 힌트");
@@ -584,15 +595,33 @@ test.describe("질문 카드 인쇄·수업 가이드·업데이트 내역", () 
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveAttribute("aria-modal", "true");
-    await expect(dialog.locator(".modal-title")).toHaveText("수업 가이드 · 30분 면접 연습");
+    await expect(dialog.locator(".modal-title")).toHaveText("수업 가이드 · 면접 연습 진행");
     await expect(dialog.locator(".guide-step")).toHaveCount(4);
     await expect(dialog).toContainText("질문 만들기");
     await expect(dialog).toContainText("0~5분");
     await expect(dialog).toContainText("모의 면접");
     await expect(dialog).toContainText("STAR 점검");
     await expect(dialog).toContainText("짝 피드백");
+    await expect(dialog).toContainText("관찰 포인트 (점수 아님)");
+    await expect(dialog).toContainText("구조:");
+    await expect(dialog).toContainText("구체성:");
+    await expect(dialog).toContainText("경청:");
+    await expect(dialog).toContainText("점수·등급·순위는 매기지 않고");
     await expect(dialog).toContainText("선생님께");
     await expect(dialog).toContainText("교사는 학생 기록·녹음을 원격에서 볼 수 없습니다");
+    // 50분 블록
+    await dialog.locator(".guide-tab[data-mode='50']").click();
+    await expect(dialog.locator(".guide-step")).toHaveCount(5);
+    await expect(dialog).toContainText("50분 블록 · 총 50분 흐름");
+    await expect(dialog).toContainText("모의 면접 (2라운드)");
+    // 2차시 연속 수업
+    await dialog.locator(".guide-tab[data-mode='double']").click();
+    await expect(dialog.locator(".guide-step")).toHaveCount(6);
+    await expect(dialog).toContainText("2차시 연속 수업 · 총 2차시(100분) 흐름");
+    await expect(dialog).toContainText("지난 목표 이어받기");
+    // 30분으로 되돌리기
+    await dialog.locator(".guide-tab[data-mode='30']").click();
+    await expect(dialog.locator(".guide-step")).toHaveCount(4);
     // 포커스는 모달 안에 있고 Tab으로 빠져나가지 않는다
     expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
     for (let i = 0; i < 12; i++) {
@@ -659,31 +688,42 @@ test.describe("설정", () => {
     await page.locator("#set-reduced-motion").uncheck();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 
-    // AI 키: 기기에 저장 체크 → localStorage에 저장, 연결 테스트 성공
-    await page.locator("#settings-api-key").fill("AIza-good-key-12345678");
-    await page.locator("#settings-remember-key").check();
-    await page.getByRole("button", { name: "키 저장", exact: true }).click();
-    await expect(page.locator(".key-state")).toContainText("AIza…5678");
-    await expect(page.locator(".key-state")).toContainText("이 기기에 저장됨");
+    // AI 키: 설정의 버튼으로 팝업을 열어 기기에 저장 체크 → localStorage에 저장, 연결 테스트 성공
+    await page.locator("#settings-open-key-modal").click();
+    const keyDialog = page.getByRole("dialog");
+    await expect(keyDialog).toBeVisible();
+    await expect(keyDialog.locator("#apikey-create-link")).toHaveAttribute(
+      "href",
+      "https://aistudio.google.com/apikey",
+    );
+    await keyDialog.locator("#apikey-input").fill("AIza-good-key-12345678");
+    await keyDialog.locator("#apikey-remember").check();
+    await keyDialog.locator("#apikey-save").click();
+    await expect(keyDialog.locator("#apikey-status")).toContainText("AIza…5678");
+    await expect(keyDialog.locator("#apikey-status")).toContainText("이 기기에 저장됨");
     const stored = await page.evaluate(() => ({
       local: localStorage.getItem("mock-interview-coach:v1:apiKey"),
       session: sessionStorage.getItem("mock-interview-coach:v1:apiKey"),
     }));
     expect(stored.local).toBe("AIza-good-key-12345678");
     expect(stored.session).toBeNull();
-    await page.getByRole("button", { name: "연결 테스트" }).click();
-    await expect(page.locator(".test-result")).toContainText("연결 성공");
-    await expect(page.locator(".test-result")).toContainText("gemini-2.5-flash");
+    await keyDialog.locator("#apikey-test").click();
+    await expect(keyDialog.locator("#apikey-test-result")).toContainText("연결 성공");
+    await expect(keyDialog.locator("#apikey-test-result")).toContainText("gemini-2.5-flash");
 
-    // 잘못된 키로 테스트하면 키 오류 안내
-    await page.locator("#settings-api-key").fill("AIza-bad-key-00000000");
-    await page.getByRole("button", { name: "연결 테스트" }).click();
-    await expect(page.locator(".test-result")).toContainText("API 키가 맞지 않거나 이 모델을 쓸 수 없어요");
+    // 잘못된 키를 입력해 테스트하면 키 오류 안내 (저장된 키는 그대로)
+    await keyDialog.locator("#apikey-input").fill("AIza-bad-key-00000000");
+    await keyDialog.locator("#apikey-test").click();
+    await expect(keyDialog.locator("#apikey-test-result")).toContainText("API 키가 맞지 않거나 이 모델을 쓸 수 없어요");
+    expect(await page.evaluate(() => localStorage.getItem("mock-interview-coach:v1:apiKey"))).toBe("AIza-good-key-12345678");
 
     // 키 삭제
-    await page.getByRole("button", { name: "키 삭제" }).click();
-    await expect(page.locator(".key-state")).toContainText("저장된 키 없음");
+    await keyDialog.locator("#apikey-delete").click();
+    await expect(keyDialog.locator("#apikey-status")).toContainText("저장된 키 없음");
     expect(await page.evaluate(() => localStorage.getItem("mock-interview-coach:v1:apiKey"))).toBeNull();
+    await page.keyboard.press("Escape");
+    await expect(keyDialog).toBeHidden();
+    await expect(page.locator("#settings-key-state")).toContainText("저장된 키 없음");
 
     // 읽기·소리 설정
     await page.locator("#set-chime").uncheck();

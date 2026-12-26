@@ -38,6 +38,33 @@ export type BankQuestion = {
   competencies: CompetencyTag[];
   fitTypes: InterviewType[];
   conditionCheck?: boolean;
+  /** 질문 팩(특성화고·대입·사용자 팩)에서 온 문항이면 팩 ID */
+  packId?: string;
+  packKind?: "vocational" | "college";
+  packLabel?: string;
+  packCustom?: boolean;
+};
+
+/** 질문 팩 정의 (특성화고 직무 팩·대입 전형 팩·교사 제작 팩) */
+export type PackQuestion = {
+  id: string;
+  category: QuestionCategory;
+  template: string;
+  intent: string;
+  starHint: string;
+  competencies?: CompetencyTag[];
+  fitTypes?: InterviewType[];
+};
+
+export type QuestionPack = {
+  id: string;
+  kind: "vocational" | "college";
+  label: string;
+  description: string;
+  keywords: string[];
+  questions: PackQuestion[];
+  /** 교사가 가져온 사용자 질문 팩이면 true */
+  custom?: boolean;
 };
 
 export type AnswerSec = 30 | 45 | 60 | 90 | 120 | 180;
@@ -57,6 +84,8 @@ export type InterviewConfig = {
   tts: boolean;
   chime: boolean;
   variant: number;
+  /** 짝 면접관 모드: 면접관 화면(질문·타이머만)과 지원자 화면을 한 기기에서 번갈아 사용 */
+  pairMode?: boolean;
 };
 
 export type SessionQuestion = {
@@ -69,6 +98,11 @@ export type SessionQuestion = {
   starHint: string; // ≤ 60자
   tags: CompetencyTag[]; // 0~3개
   jobFamily: JobFamily;
+  /** 질문 팩에서 온 문항 표시 */
+  packId?: string | null;
+  packLabel?: string | null;
+  /** AI 맞춤 질문 제안으로 추가된 문항 표시 */
+  aiSuggested?: boolean;
 };
 
 export type StarChecks = { s: boolean; t: boolean; a: boolean; r: boolean };
@@ -98,6 +132,24 @@ export type QuestionRun = {
 
 export type NextGoal = { text: string; fromAi: boolean };
 
+/** 지난 연습에서 이어받은 목표 + 학생의 자기체크(했어요/더 연습할래요) */
+export type FocusGoal = {
+  text: string;
+  fromAi: boolean;
+  selfCheck: "done" | "more" | null;
+};
+
+/** 세션 전체 AI 코칭 요약 (점수·등급 없음) */
+export type SessionSummary = {
+  summary: string; // ≤ 300자
+  patterns: string[]; // 1~3개, 각 ≤ 100자
+  nextPlan: string[]; // 1~3개, 각 ≤ 100자
+  safety: null | "concern";
+  model: string;
+  promptVersion: 1;
+  createdAt: number;
+};
+
 export type PracticeSession = {
   id: string;
   createdAt: number;
@@ -110,6 +162,10 @@ export type PracticeSession = {
   contentVersion: 1;
   /** 진행 중 초안에서 마지막으로 보고 있던 질문 인덱스(복구용, 선택) */
   currentIndex?: number;
+  /** 지난 연습에서 이어받아 이번 연습에서 확인할 목표 (선택) */
+  focusGoals?: FocusGoal[];
+  /** 세션 전체 AI 요약 (선택) */
+  aiSummary?: SessionSummary | null;
 };
 
 export type AnswerTimerPhase = "prep" | "answering" | "done";
@@ -179,5 +235,7 @@ export type ReportModel = {
   completed: boolean;
   questions: ReportQuestion[];
   nextGoals: NextGoal[];
+  focusGoals: FocusGoal[];
+  aiSummary: SessionSummary | null;
   disclaimer: string;
 };

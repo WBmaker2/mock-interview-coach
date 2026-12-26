@@ -37,6 +37,11 @@ const ICONS: Record<string, IconDef> = {
   play: { paths: ["M5 3l14 9-14 9V3z"] },
   history: { paths: ["M12 7v5l3 2"], circles: [[12, 12, 10]] },
   sparkle: { paths: ["M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"] },
+  key: { paths: ["M11.4 11.6L21 2", "M17 6l3 3", "M15 8l2 2"], circles: [[7.5, 15.5, 5.5]] },
+  external: { paths: ["M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", "M15 3h6v6", "M10 14L21 3"] },
+  download: { paths: ["M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", "M7 10l5 5 5-5", "M12 15V3"] },
+  upload: { paths: ["M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", "M17 8l-5-5-5 5", "M12 3v12"] },
+  swap: { paths: ["M7 16l-4-4 4-4", "M3 12h18", "M17 8l4 4-4 4"] },
 };
 
 export function icon(name: string, size = 20, className = "icon"): SVGSVGElement {

@@ -1,7 +1,14 @@
-/** Gemini API 키 저장 — 기본 sessionStorage, "이 기기에 키 저장" 체크 시에만 localStorage */
+/**
+ * Gemini API 키 저장.
+ * - 기본: sessionStorage(이 탭에서만, 탭을 닫으면 삭제)
+ * - "이 기기에 키 저장" 체크: localStorage
+ * - "공용 PC — 키를 저장하지 않음" 체크(memoryOnly): 저장소에 아무것도 쓰지 않고 메모리에서만 사용
+ */
 export const API_KEY_STORAGE_KEY = "mock-interview-coach:v1:apiKey";
 
-export type ApiKeyState = { key: string; persisted: boolean };
+export type ApiKeyState = { key: string; persisted: boolean; memoryOnly: boolean };
+
+let memoryKey = "";
 
 function safeGet(storage: Storage | undefined): string {
   try {
@@ -37,18 +44,31 @@ function localStore(): Storage | undefined {
 }
 
 export function loadApiKey(): ApiKeyState {
+  if (memoryKey) return { key: memoryKey, persisted: false, memoryOnly: true };
   const local = safeGet(localStore());
-  if (local) return { key: local, persisted: true };
+  if (local) return { key: local, persisted: true, memoryOnly: false };
   const session = safeGet(sessionStore());
-  return { key: session, persisted: false };
+  return { key: session, persisted: false, memoryOnly: false };
 }
 
-export function saveApiKey(key: string, remember: boolean): void {
+export function saveApiKey(
+  key: string,
+  remember: boolean,
+  options: { memoryOnly?: boolean } = {},
+): void {
   const clean = key.trim();
   if (!clean) {
     clearApiKey();
     return;
   }
+  if (options.memoryOnly) {
+    // 공용 PC 모드: 기기·탭 저장소에 쓰지 않고 메모리에만 둔다.
+    memoryKey = clean;
+    safeSet(localStore(), null);
+    safeSet(sessionStore(), null);
+    return;
+  }
+  memoryKey = "";
   if (remember) {
     safeSet(localStore(), clean);
     safeSet(sessionStore(), null);
@@ -59,6 +79,7 @@ export function saveApiKey(key: string, remember: boolean): void {
 }
 
 export function clearApiKey(): void {
+  memoryKey = "";
   safeSet(sessionStore(), null);
   safeSet(localStore(), null);
 }

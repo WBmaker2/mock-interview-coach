@@ -243,13 +243,17 @@ describe("requestAiFeedback (Gemini, 모킹)", () => {
     expect(fb.model).toBe("gemini-2.5-flash");
   });
 
-  it("HTTP 오류를 한국어 안내로 매핑한다", async () => {
-    for (const status of [400, 401, 403, 404]) {
+  it("HTTP 오류를 한국어 안내로 매핑한다 (404는 모델 오류로 구분)", async () => {
+    for (const status of [400, 401, 403]) {
       const fetchImpl = vi.fn(async () => geminiResponse("{}", status));
       await expect(
         requestAiFeedback({ apiKey: "k", payload, fetchImpl: fetchImpl as unknown as typeof fetch }),
       ).rejects.toMatchObject({ code: "auth", message: AI_ERROR_MESSAGES.auth });
     }
+    const notFound = vi.fn(async () => geminiResponse("{}", 404));
+    await expect(
+      requestAiFeedback({ apiKey: "k", payload, fetchImpl: notFound as unknown as typeof fetch }),
+    ).rejects.toMatchObject({ code: "model", message: AI_ERROR_MESSAGES.model });
     const rate = vi.fn(async () => geminiResponse("{}", 429));
     await expect(
       requestAiFeedback({ apiKey: "k", payload, fetchImpl: rate as unknown as typeof fetch }),

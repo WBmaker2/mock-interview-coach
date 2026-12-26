@@ -1,5 +1,15 @@
 import { navigate } from "../app/router";
 import { getState, setState } from "../app/store";
+import { loadApiKey } from "../ai/api-key";
+import {
+  AI_ERROR_MESSAGES,
+  AiError,
+  requestQuestionSuggestions,
+} from "../ai/gemini";
+import {
+  buildQuestionSuggestionPayload,
+} from "../ai/prompt";
+import { AiFeedbackValidationError } from "../domain/ai-feedback";
 import {
   COMPETENCY_TAGS,
   INTERVIEW_TYPES,
@@ -8,24 +18,40 @@ import {
   INTERVIEW_TYPE_SUGGESTED_COMPETENCIES,
   JOB_SUGGESTIONS,
 } from "../data/keywords";
-import { generateQuestionSet } from "../domain/generator";
+import { QUESTION_PACKS } from "../data/packs";
+import { isForbiddenQuestion } from "../data/forbidden-questions";
+import {
+  createSessionQuestionFromBank,
+  generateQuestionSet,
+} from "../domain/generator";
 import { QUESTION_BANK } from "../domain/questions";
 import {
+  formatShortDate,
   hasContactInfo,
+  normalizeForDedupe,
   sanitizeJob,
 } from "../domain/text";
 import type {
   AnswerSec,
+  BankQuestion,
   CompetencyTag,
   InterviewConfig,
   InterviewType,
+  NextGoal,
   PrepSec,
+  QuestionCategory,
   QuestionCount,
+  SessionQuestion,
 } from "../domain/types";
-import { saveLastConfig } from "../storage/local";
+import {
+  listCompletedSessions,
+} from "../storage/idb";
+import { loadCustomPacks, saveLastConfig } from "../storage/local";
 import { isSpeechSupported } from "../media/speech";
+import { openApiKeyModal } from "./api-key-modal";
+import { categoryBadge, icon } from "./common";
 import { h, showToast } from "./dom";
-import { icon } from "./icon";
+import { openConfirm } from "./modal";
 import type { ViewResult } from "./view-types";
 
 const ANSWER_SEC_OPTIONS: AnswerSec[] = [30, 45, 60, 90, 120, 180];
@@ -53,6 +79,27 @@ export function renderSetup(): ViewResult {
   let mockInterviewer = initial.mockInterviewer;
   let tts = initial.tts && speechSupported;
   let chime = initial.chime;
+  let pairMode = initial.pairMode === true;
+
+  // 지난 연습 목표 이어받기 (비동기 로드)
+  let selectedFocusGoals: NextGoal[] = [];
+  const focusGoalsSlot = h("div", { class: "focus-goals-slot" });
+
+  // AI 맞춤 질문 제안 (선택)
+  type EditableCandidate = {
+    checked: boolean;
+    text: string;
+    intent: string;
+    starHint: string;
+    category: QuestionCategory;
+  };
+  let aiCandidates: EditableCandidate[] = [];
+  let aiPendingQuestions: SessionQuestion[] = [];
+  let aiPendingAddedMessage: string | null = null;
+  let aiDroppedCount = 0;
+  let aiLoading = false;
+  let aiError: string | null = null;
+  let aiCrisis = false;
 
   /* ---------- 면접 유형 ---------- */
   const typeRadios = new Map<InterviewType, HTMLInputElement>();
@@ -224,11 +271,398 @@ export function renderSetup(): ViewResult {
       postingInput.removeAttribute("aria-invalid");
     }
     if (postingText.trim() && postingConfirmed) confirmError.hidden = true;
+    // 공고 내용이 바뀌면 이전 AI 후보·추가 선택은 버린다.
+    aiCandidates = [];
+    aiPendingQuestions = [];
+    aiPendingAddedMessage = null;
+    aiDroppedCount = 0;
+    aiError = null;
+    aiCrisis = false;
+    renderAiSuggestSection();
   });
   confirmInput.addEventListener("change", () => {
     postingConfirmed = confirmInput.checked;
     if (postingConfirmed) confirmError.hidden = true;
+    renderAiSuggestSection();
   });
+
+  /* ---------- 지난 연습 목표 이어받기 ---------- */
+  function renderFocusGoalsCard(goals: NextGoal[], createdAt: number): void {
+    const boxes: { goal: NextGoal; input: HTMLInputElement }[] = [];
+    const card = h(
+      "section",
+      { class: "form-section focus-goals-card", "aria-labelledby": "focus-goals-title" },
+      h(
+        "h2",
+        { id: "focus-goals-title", class: "form-section-title" },
+        "지난 연습 목표 이어받기 ",
+        h("span", { class: "legend-extra" }, `(${formatShortDate(createdAt)} 연습에서)`),
+      ),
+      h(
+        "p",
+        { class: "hint" },
+        "이번 연습에서 확인하고 싶은 목표를 골라 두면, 리포트에서 '했어요 / 더 연습할래요'로 스스로 점검할 수 있어요.",
+      ),
+      h(
+        "div",
+        { class: "chip-row focus-goal-options" },
+        goals.map((goal, idx) => {
+          const id = `focus-goal-${idx}`;
+          const input = h("input", { type: "checkbox", id, checked: true });
+          input.addEventListener("change", () => {
+            selectedFocusGoals = boxes
+              .filter((b) => b.input.checked)
+              .map((b) => ({ text: b.goal.text, fromAi: b.goal.fromAi }));
+          });
+          boxes.push({ goal, input });
+          return h(
+            "label",
+            { class: "chip chip-check focus-goal-chip", for: id },
+            input,
+            h(
+              "span",
+              null,
+              goal.text,
+              goal.fromAi ? [" ", h("span", { class: "badge badge-ai" }, "AI 제안")] : null,
+            ),
+          );
+        }),
+      ),
+    );
+    focusGoalsSlot.replaceChildren(card);
+  }
+
+  async function loadFocusGoals(): Promise<void> {
+    let latest: { nextGoals: NextGoal[]; createdAt: number } | undefined;
+    try {
+      const done = await listCompletedSessions();
+      const first = done[0];
+      if (first) latest = { nextGoals: first.nextGoals ?? [], createdAt: first.createdAt };
+    } catch {
+      return;
+    }
+    if (!latest) return;
+    const goals = latest.nextGoals.filter((g) => g.text).slice(0, 3);
+    if (goals.length === 0) return;
+    selectedFocusGoals = goals.map((g) => ({ text: g.text, fromAi: g.fromAi }));
+    renderFocusGoalsCard(goals, latest.createdAt);
+  }
+  void loadFocusGoals();
+
+  /* ---------- AI 맞춤 질문 제안 (선택) ---------- */
+  const aiSuggestBtn = h(
+    "button",
+    { type: "button", class: "btn btn-secondary btn-small", id: "ai-suggest-btn" },
+    "AI에게 맞춤 질문 후보 2개 제안받기 (선택)",
+  );
+  const aiSuggestReason = h("p", { class: "hint ai-suggest-reason", id: "ai-suggest-reason" });
+  const aiSuggestStatus = h("div", {
+    class: "ai-suggest-status",
+    id: "ai-suggest-status",
+    role: "status",
+    "aria-live": "polite",
+    hidden: true,
+  });
+  const aiSuggestError = h("p", {
+    class: "field-error",
+    id: "ai-suggest-error",
+    role: "alert",
+    hidden: true,
+  });
+  const aiCandidatesSlot = h("div", { class: "ai-candidates", id: "ai-candidates" });
+  const aiSuggestSection = h(
+    "div",
+    { class: "ai-suggest-box" },
+    h(
+      "div",
+      { class: "ai-suggest-head" },
+      h(
+        "div",
+        null,
+        h("strong", null, "AI 맞춤 질문 제안 ", h("span", { class: "badge badge-optional" }, "선택")),
+        h(
+          "p",
+          { class: "hint" },
+          "공개 공고의 요구 역량을 바탕으로 질문 후보를 2개까지 제안받아요. 제안은 참고용이며, 학생이 확인·편집해 고른 질문만 세트에 더해져요.",
+        ),
+      ),
+      aiSuggestBtn,
+    ),
+    aiSuggestReason,
+    aiSuggestStatus,
+    aiSuggestError,
+    aiCandidatesSlot,
+  );
+
+  function aiSuggestAvailability(): { enabled: boolean; reason: string | null } {
+    if (!postingText.trim()) {
+      return { enabled: false, reason: "공개 공고를 붙여넣고 확인에 체크하면 AI가 맞춤 질문 후보를 제안할 수 있어요." };
+    }
+    if (hasContactInfo(postingText)) {
+      return { enabled: false, reason: "공고에서 이름·연락처를 지우면 사용할 수 있어요." };
+    }
+    if (!postingConfirmed) {
+      return { enabled: false, reason: "'공개된 공고만 붙여넣었고 개인정보를 지웠어요'에 체크하면 사용할 수 있어요." };
+    }
+    if (!loadApiKey().key) {
+      return { enabled: false, reason: "AI 키를 설정하면 사용할 수 있어요." };
+    }
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return { enabled: false, reason: "오프라인 상태예요. 연결되면 사용할 수 있어요." };
+    }
+    return { enabled: true, reason: null };
+  }
+
+  function updateAiAddButton(): void {
+    const btn = aiCandidatesSlot.querySelector<HTMLButtonElement>("#ai-add-selected-btn");
+    const note = aiCandidatesSlot.querySelector<HTMLElement>("#ai-candidates-note");
+    const selectedCount = aiCandidates.filter((c) => c.checked).length;
+    if (btn) btn.disabled = selectedCount === 0 || aiLoading;
+    if (note) {
+      note.textContent =
+        aiPendingAddedMessage ??
+        (selectedCount === 0
+          ? "추가할 후보를 체크해 주세요."
+          : `${selectedCount}개 후보를 세트에 더해요. 세트 미리보기에서 다시 편집할 수 있어요.`);
+    }
+  }
+
+  function addSelectedAiCandidates(): void {
+    const chosen = aiCandidates.filter((c) => c.checked);
+    if (chosen.length === 0) return;
+    const problems: string[] = [];
+    for (const cand of chosen) {
+      const text = cand.text.trim();
+      if (text.length < 12 || text.length > 120) problems.push("질문은 12~120자로 적어 주세요.");
+      else if (/[{}]/.test(text)) problems.push("질문에 중괄호는 쓸 수 없어요.");
+      else if (isForbiddenQuestion(text)) {
+        problems.push("지원자 개인 정보나 차별 소지가 있는 표현이 있어 추가할 수 없어요. 질문을 고쳐 주세요.");
+      }
+    }
+    if (problems.length > 0) {
+      aiError = problems[0];
+      aiSuggestError.hidden = false;
+      aiSuggestError.textContent = aiError;
+      return;
+    }
+    aiError = null;
+    aiSuggestError.hidden = true;
+    const now = Date.now();
+    const snapshotJob = sanitizeJob(job);
+    const snapshotType = interviewType;
+    const snapshotConfig: InterviewConfig = {
+      interviewType: snapshotType,
+      job: snapshotJob,
+      postingText: "",
+      postingPublicConfirmed: false,
+      competencies: [],
+      answerSec,
+      prepSec,
+      questionCount,
+      mockInterviewer,
+      tts: tts && speechSupported,
+      chime,
+      variant: 0,
+      pairMode,
+    };
+    aiPendingQuestions = chosen.map((cand, i) => {
+      const proto: BankQuestion = {
+        id: `ai-${now}-${i}`,
+        scope: "common",
+        category: cand.category,
+        template: cand.text.trim(),
+        intent: cand.intent,
+        starHint: cand.starHint,
+        competencies: [],
+        fitTypes: [snapshotType],
+      };
+      return createSessionQuestionFromBank(proto, snapshotConfig, {
+        source: "custom",
+        suffix: `${now.toString(36)}${i}`,
+        aiSuggested: true,
+      });
+    });
+    aiPendingAddedMessage = `세트에 ${aiPendingQuestions.length}개를 더했어요. '질문 세트 만들기'를 누르면 미리보기에서 확인할 수 있어요.`;
+    renderAiSuggestSection();
+    showToast(`AI 질문 후보 ${aiPendingQuestions.length}개를 세트에 더했어요.`);
+  }
+
+  function renderAiCandidates(): void {
+    aiCandidatesSlot.replaceChildren();
+    if (aiCandidates.length === 0) return;
+    const list = h("div", { class: "ai-candidate-list" });
+    aiCandidates.forEach((cand, idx) => {
+      const checkId = `ai-cand-check-${idx}`;
+      const inputId = `ai-cand-text-${idx}`;
+      const checkbox = h("input", { type: "checkbox", id: checkId, checked: cand.checked });
+      checkbox.addEventListener("change", () => {
+        cand.checked = checkbox.checked;
+        aiPendingQuestions = [];
+        aiPendingAddedMessage = null;
+        updateAiAddButton();
+      });
+      const textInput = h("input", {
+        id: inputId,
+        type: "text",
+        class: "input",
+        maxlength: "120",
+        value: cand.text,
+        "aria-label": `AI 질문 후보 ${idx + 1} 수정`,
+      });
+      textInput.addEventListener("input", () => {
+        cand.text = textInput.value;
+        aiPendingQuestions = [];
+        aiPendingAddedMessage = null;
+        updateAiAddButton();
+      });
+      list.append(
+        h(
+          "div",
+          { class: "ai-candidate" },
+          h(
+            "div",
+            { class: "ai-candidate-head" },
+            checkbox,
+            h("label", { for: checkId, class: "ai-candidate-check" }, `후보 ${idx + 1} 세트에 추가`),
+            categoryBadge(cand.category),
+          ),
+          h("label", { class: "label", for: inputId }, "질문 (직접 고칠 수 있어요)"),
+          textInput,
+          h(
+            "p",
+            { class: "ai-candidate-meta" },
+            h("span", { class: "meta-label" }, "의도"),
+            cand.intent,
+            " · ",
+            h("span", { class: "meta-label" }, "STAR 힌트"),
+            cand.starHint,
+          ),
+        ),
+      );
+    });
+    const addBtn = h(
+      "button",
+      { type: "button", class: "btn btn-primary btn-small", id: "ai-add-selected-btn" },
+      "선택한 질문 세트에 더하기",
+    );
+    addBtn.addEventListener("click", () => addSelectedAiCandidates());
+    const note = h("p", { class: "hint", id: "ai-candidates-note" });
+    aiCandidatesSlot.append(
+      h(
+        "div",
+        { class: "ai-candidates-head" },
+        h("strong", null, "AI가 제안한 질문 후보"),
+        aiDroppedCount > 0
+          ? h("span", { class: "badge badge-optional" }, `부적절한 표현이 있어 ${aiDroppedCount}개 제외`)
+          : null,
+      ),
+      list,
+      h("div", { class: "ai-candidates-actions" }, addBtn, note),
+    );
+    updateAiAddButton();
+  }
+
+  function renderAiSuggestSection(): void {
+    const avail = aiSuggestAvailability();
+    aiSuggestBtn.disabled = !avail.enabled || aiLoading;
+    aiSuggestBtn.replaceChildren(
+      icon("sparkle", 16),
+      aiLoading ? "AI가 질문 후보를 만들고 있어요…" : "AI에게 맞춤 질문 후보 2개 제안받기 (선택)",
+    );
+    aiSuggestReason.replaceChildren();
+    if (!avail.enabled && avail.reason) {
+      aiSuggestReason.append(avail.reason + " ");
+      if (avail.reason.includes("AI 키")) {
+        const keyBtn = h(
+          "button",
+          { type: "button", class: "link-btn inline-link-btn", id: "ai-suggest-open-key" },
+          "AI 키 설정",
+        );
+        keyBtn.addEventListener("click", () => openApiKeyModal({ onClose: () => renderAiSuggestSection() }));
+        aiSuggestReason.append(keyBtn);
+      }
+    }
+    aiSuggestStatus.hidden = !(aiLoading || aiCrisis);
+    if (aiLoading) {
+      aiSuggestStatus.textContent = "AI가 공개 공고를 바탕으로 질문 후보를 만들고 있어요… (최대 20초)";
+    } else if (aiCrisis) {
+      aiSuggestStatus.textContent =
+        "힘든 이야기가 나와서 질문 제안을 멈췄어요. 가까운 어른·선생님과 이야기해 주세요.";
+    }
+    aiSuggestError.hidden = !aiError;
+    aiSuggestError.textContent = aiError ?? "";
+    renderAiCandidates();
+  }
+
+  async function requestAiSuggestions(): Promise<void> {
+    if (aiLoading) return;
+    const avail = aiSuggestAvailability();
+    if (!avail.enabled) {
+      showToast(avail.reason ?? "지금은 AI 질문 제안을 사용할 수 없어요.");
+      return;
+    }
+    const ok = await openConfirm({
+      title: "AI 맞춤 질문을 제안받을까요?",
+      message:
+        "붙여넣은 공개 공고 내용과 직업·면접 유형이 Google Gemini로 전송돼요. 이름·연락처 등 개인정보가 없는지 확인해 주세요. AI가 제안한 질문은 학생이 확인·편집해 선택한 것만 세트에 들어가요.",
+      confirmLabel: "동의하고 제안받기",
+      cancelLabel: "취소",
+    });
+    if (!ok) return;
+    const apiKey = loadApiKey().key;
+    if (!apiKey) {
+      renderAiSuggestSection();
+      return;
+    }
+    aiLoading = true;
+    aiError = null;
+    aiCrisis = false;
+    aiCandidates = [];
+    aiPendingQuestions = [];
+    aiPendingAddedMessage = null;
+    aiDroppedCount = 0;
+    renderAiSuggestSection();
+    try {
+      const result = await requestQuestionSuggestions({
+        apiKey,
+        model: getState().settings.geminiModel,
+        payload: buildQuestionSuggestionPayload({
+          interviewType,
+          job: sanitizeJob(job),
+          postingText: postingText.trim(),
+        }),
+      });
+      aiLoading = false;
+      if (result.safety === "concern") {
+        aiCrisis = true;
+        renderAiSuggestSection();
+        return;
+      }
+      aiDroppedCount = result.dropped;
+      aiCandidates = result.questions.map((q) => ({
+        checked: false,
+        text: q.text,
+        intent: q.intent,
+        starHint: q.starHint,
+        category: q.category,
+      }));
+      if (aiCandidates.length === 0) {
+        aiError = "쓸 수 있는 질문 후보가 없어요. 공고 내용을 조금 더 구체적으로 붙여넣고 다시 시도해 보세요.";
+      }
+      renderAiSuggestSection();
+    } catch (err) {
+      aiLoading = false;
+      aiError =
+        err instanceof AiError
+          ? err.message
+          : err instanceof AiFeedbackValidationError
+            ? "AI 질문 제안을 정리하지 못했어요. 잠시 후 다시 시도해 주세요."
+            : AI_ERROR_MESSAGES.unavailable;
+      renderAiSuggestSection();
+    }
+  }
+  aiSuggestBtn.addEventListener("click", () => void requestAiSuggestions());
+  renderAiSuggestSection();
 
   /* ---------- 진행 설정 ---------- */
   function makeSelect<T extends number>(
@@ -315,6 +749,17 @@ export function renderSetup(): ViewResult {
     makeToggle("chime-enabled", chime, "타이머 종료 차임", (v) => {
       chime = v;
     }),
+    makeToggle(
+      "pair-mode",
+      pairMode,
+      "짝 면접관 모드 (면접관·지원자 화면을 번갈아 사용)",
+      (v) => {
+        pairMode = v;
+      },
+      {
+        note: "면접관 화면은 질문·타이머만 보여 주고 녹음·메모·평가표는 없어요. 답변 정리는 지원자에게 기기를 건넨 뒤 진행해요.",
+      },
+    ),
   );
 
   /* ---------- 오류·제출 ---------- */
@@ -330,6 +775,7 @@ export function renderSetup(): ViewResult {
   const form = h(
     "form",
     { class: "setup-form", novalidate: true },
+    focusGoalsSlot,
     h(
       "section",
       { class: "form-section" },
@@ -379,6 +825,7 @@ export function renderSetup(): ViewResult {
           h("span", null, "공개된 공고만 붙여넣었고 개인정보를 지웠어요"),
         ),
         confirmError,
+        aiSuggestSection,
       ),
     ),
     h(
@@ -432,15 +879,33 @@ export function renderSetup(): ViewResult {
       tts: tts && speechSupported,
       chime,
       variant: 0,
+      pairMode,
     };
-    const set = generateQuestionSet(config, QUESTION_BANK, 0);
+    // 교사가 가져온 사용자 질문 팩도 같은 규칙으로 후보에 포함한다.
+    const packs = [...QUESTION_PACKS, ...loadCustomPacks()];
+    const baseSet = generateQuestionSet(config, QUESTION_BANK, 0, packs);
+    // AI 맞춤 질문 제안은 학생이 확인·선택한 문항만 세트 끝에 더한다 (중복 문장 제외).
+    const usedTexts = new Set(baseSet.map((q) => normalizeForDedupe(q.text)));
+    const extraQuestions: SessionQuestion[] = [];
+    for (const q of aiPendingQuestions) {
+      const norm = normalizeForDedupe(q.text);
+      if (usedTexts.has(norm)) continue;
+      usedTexts.add(norm);
+      extraQuestions.push(q);
+    }
+    const set = [...baseSet, ...extraQuestions];
     saveLastConfig(config);
     setState({
       config: { ...config, postingText: "", postingPublicConfirmed: false },
       questionSet: set,
       questionSetConfig: config,
+      pendingFocusGoals: selectedFocusGoals.slice(0, 3),
+      pendingAiQuestions: extraQuestions.length > 0 ? extraQuestions : null,
     });
     if (usePosting) showToast("공개 공고의 키워드를 질문에 반영했어요.");
+    if (extraQuestions.length > 0) {
+      showToast(`AI 질문 후보 ${extraQuestions.length}개를 세트에 더했어요. 미리보기에서 확인해 주세요.`);
+    }
     navigate("/questions");
   });
 

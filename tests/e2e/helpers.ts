@@ -1,10 +1,12 @@
 import { expect, type Page } from "@playwright/test";
 
-export const BASE = "http://127.0.0.1:4325";
+// GitHub Actions처럼 base 경로가 붙는 빌드에서는 E2E_BASE_PATH=/mock-interview-coach 로 실행한다.
+export const BASE = `http://127.0.0.1:4325${process.env.E2E_BASE_PATH ?? ""}`;
 
 export type MockOptions = {
   speech?: boolean;
   chime?: boolean;
+  vibrate?: boolean;
   recorder?: "ok" | "unsupported" | "denied";
 };
 
@@ -85,6 +87,18 @@ export async function installMocks(page: Page, opts: MockOptions = {}): Promise<
       Object.defineProperty(w, "AudioContext", { value: FakeAudioContext, configurable: true, writable: true });
       Object.defineProperty(w, "webkitAudioContext", { value: FakeAudioContext, configurable: true, writable: true });
     }
+    if (o.vibrate) {
+      w.__vibrations = [];
+      const vibrate = (pattern: number | number[]): boolean => {
+        (w.__vibrations as unknown[]).push(pattern);
+        return true;
+      };
+      try {
+        Object.defineProperty(navigator, "vibrate", { value: vibrate, configurable: true, writable: true });
+      } catch {
+        // 무시
+      }
+    }
     if (o.recorder === "unsupported") {
       Object.defineProperty(w, "MediaRecorder", { value: undefined, configurable: true, writable: true });
     } else if (o.recorder === "ok" || o.recorder === "denied") {
@@ -147,6 +161,7 @@ export type SetupOptions = {
   mockInterviewer?: boolean;
   tts?: boolean;
   chime?: boolean;
+  pairMode?: boolean;
 };
 
 /** 설정 화면으로 이동해 값을 채우고 질문 세트를 만든다. */
@@ -169,6 +184,7 @@ export async function gotoSetupAndGenerate(page: Page, opts: SetupOptions = {}):
   if (opts.mockInterviewer === false) await page.locator("#mock-interviewer").uncheck();
   if (opts.tts === false) await page.locator("#tts-enabled").uncheck();
   if (opts.chime === false) await page.locator("#chime-enabled").uncheck();
+  if (opts.pairMode) await page.locator("#pair-mode").check();
   if (opts.posting) {
     await page.locator("#posting-input").fill(opts.posting);
     await page.locator("#posting-confirm").check();
@@ -180,7 +196,8 @@ export async function gotoSetupAndGenerate(page: Page, opts: SetupOptions = {}):
 /** 질문 세트 미리보기에서 연습을 시작한다. */
 export async function startPracticeFromPreview(page: Page): Promise<void> {
   await page.getByRole("button", { name: /이 세트로 연습 시작/ }).click();
-  await expect(page.locator(".interview-screen")).toBeVisible();
+  // 짝 면접관 모드에서는 면접관 인계 화면이 먼저 나온다.
+  await expect(page.locator(".interview-screen, .handoff-interviewer")).toBeVisible();
 }
 
 /** 준비 시간이 있으면 건너뛰고 답변 단계로 간다. */
@@ -225,13 +242,18 @@ export async function askAiAndConsent(page: Page): Promise<void> {
   await dialog.getByRole("button", { name: "동의하고 받기" }).click();
 }
 
-/** 설정에서 API 키를 저장한다. */
+/** 설정 화면에서 AI 키 팝업을 열어 API 키를 저장하고 닫는다. */
 export async function saveApiKeyInSettings(page: Page, key: string, remember = false): Promise<void> {
   await page.goto(`${BASE}/#/settings`);
-  await page.locator("#settings-api-key").fill(key);
-  if (remember) await page.locator("#settings-remember-key").check();
-  await page.getByRole("button", { name: "키 저장", exact: true }).click();
-  await expect(page.locator(".key-state")).toContainText("저장된 키");
+  await page.locator("#settings-open-key-modal").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await dialog.locator("#apikey-input").fill(key);
+  if (remember) await dialog.locator("#apikey-remember").check();
+  await dialog.locator("#apikey-save").click();
+  await expect(dialog.locator("#apikey-status")).toContainText("저장된 키");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
 }
 
 /** Gemini 모킹 응답을 만든다. */

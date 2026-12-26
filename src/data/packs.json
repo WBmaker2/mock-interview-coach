@@ -1,0 +1,407 @@
+[
+  {
+    "id": "welding",
+    "kind": "vocational",
+    "label": "용접",
+    "description": "용접·금속 가공 직무를 준비하는 학생을 위한 질문 팩",
+    "keywords": ["용접", "용접공", "용접사", "금속"],
+    "questions": [
+      {
+        "id": "welding-mot-01",
+        "category": "motivation",
+        "template": "{직무군} 분야에서 용접 작업의 품질과 안전이 왜 중요하다고 생각하나요?",
+        "intent": "용접 품질과 안전 의식",
+        "starHint": "품질과 안전을 지킨 경험을 말해 보세요",
+        "competencies": ["책임감", "전문성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "welding-exp-01",
+        "category": "experience",
+        "template": "용접이나 금속 가공 실습에서 이음새를 깔끔하게 만들기 위해 노력한 경험이 있나요?",
+        "intent": "용접 실습과 정밀성",
+        "starHint": "어떤 자세와 방법으로 연습했는지 말해 보세요",
+        "competencies": ["성실성", "전문성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "welding-exp-02",
+        "category": "experience",
+        "template": "용접기나 공구를 안전하게 점검하고 사용한 경험이 있나요?",
+        "intent": "장비 점검과 안전 수칙",
+        "starHint": "점검 순서와 결과를 말해 보세요",
+        "competencies": ["책임감", "성실성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "welding-col-01",
+        "category": "collaboration",
+        "template": "현장에서 함께 작업하는 동료와 신호를 맞춰야 할 때 무엇이 중요할까요?",
+        "intent": "현장 소통과 협업",
+        "starHint": "확인과 신호의 경험을 말해 보세요",
+        "competencies": ["소통", "협업"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "welding-gro-01",
+        "category": "growth",
+        "template": "용접 기술을 더 높이기 위해 어떤 자격증이나 연습 계획을 세웠나요?",
+        "intent": "기술 성장과 자격 계획",
+        "starHint": "구체적인 자격과 연습 계획을 말해 보세요",
+        "competencies": ["전문성", "도전정신"],
+        "fitTypes": ["career", "parttime", "custom"]
+      }
+    ]
+  },
+  {
+    "id": "cooking",
+    "kind": "vocational",
+    "label": "조리",
+    "description": "조리·외식·제과제빵 직무를 준비하는 학생을 위한 질문 팩",
+    "keywords": ["조리", "요리", "주방", "셰프", "제과", "제빵"],
+    "questions": [
+      {
+        "id": "cooking-mot-01",
+        "category": "motivation",
+        "template": "{직무군} 분야에서 음식의 맛과 위생 중 무엇이 더 중요하다고 생각하며, 왜인가요?",
+        "intent": "조리 가치관과 위생 의식",
+        "starHint": "두 가지를 함께 지킨 경험을 말해 보세요",
+        "competencies": ["책임감", "전문성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "cooking-exp-01",
+        "category": "experience",
+        "template": "레시피대로 음식을 만들며 계량과 순서를 지킨 경험이 있나요?",
+        "intent": "기본기와 정확성",
+        "starHint": "지킨 순서와 결과를 말해 보세요",
+        "competencies": ["성실성", "전문성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "cooking-exp-02",
+        "category": "experience",
+        "template": "주방에서 위생 관리를 철저히 실천한 경험이 있나요?",
+        "intent": "위생 의식과 습관",
+        "starHint": "실천한 기준과 방법을 말해 보세요",
+        "competencies": ["책임감", "성실성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "cooking-col-01",
+        "category": "collaboration",
+        "template": "바쁜 주방에서 동료와 역할을 나눌 때 무엇이 중요할까요?",
+        "intent": "주방 협업과 의사소통",
+        "starHint": "역할 분담과 소통 경험을 말해 보세요",
+        "competencies": ["협업", "소통"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "cooking-gro-01",
+        "category": "growth",
+        "template": "조리 실력과 함께 갖추고 싶은 서비스 태도는 무엇인가요?",
+        "intent": "성장 목표와 서비스 마인드",
+        "starHint": "고객 관점의 태도를 구체적으로 말해 보세요",
+        "competencies": ["배려", "전문성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      }
+    ]
+  },
+  {
+    "id": "beauty",
+    "kind": "vocational",
+    "label": "미용",
+    "description": "미용·헤어·네일·피부 직무를 준비하는 학생을 위한 질문 팩",
+    "keywords": ["미용", "헤어", "네일", "피부", "뷰티", "이용사"],
+    "questions": [
+      {
+        "id": "beauty-mot-01",
+        "category": "motivation",
+        "template": "{직무군} 분야에서 손님이 원하는 스타일을 정확히 파악하는 것이 왜 중요할까요?",
+        "intent": "고객 이해와 소통",
+        "starHint": "손님 요청을 확인한 경험을 말해 보세요",
+        "competencies": ["소통", "배려"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "beauty-exp-01",
+        "category": "experience",
+        "template": "미용 실습에서 도구를 위생적으로 관리한 경험이 있나요?",
+        "intent": "위생 관리와 책임감",
+        "starHint": "관리 방법과 이유를 말해 보세요",
+        "competencies": ["책임감", "성실성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "beauty-exp-02",
+        "category": "experience",
+        "template": "손님에게 어울리는 스타일을 제안해 만족시킨 경험이 있나요?",
+        "intent": "제안 능력과 배려",
+        "starHint": "어떤 제안을 했고 반응이 어땠는지 말해 보세요",
+        "competencies": ["배려", "창의성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "beauty-col-01",
+        "category": "collaboration",
+        "template": "바쁜 시간에 여러 손님을 응대할 때 어떻게 우선순위를 정하겠습니까?",
+        "intent": "응대 순서와 침착함",
+        "starHint": "순서를 정한 방법을 말해 보세요",
+        "competencies": ["문제해결", "소통"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "beauty-gro-01",
+        "category": "growth",
+        "template": "미용 기술과 상담 능력을 함께 키우려면 어떤 노력이 필요할까요?",
+        "intent": "성장 계획과 전문성",
+        "starHint": "배우고 싶은 기술과 연습 계획을 말해 보세요",
+        "competencies": ["전문성", "성실성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      }
+    ]
+  },
+  {
+    "id": "electrical",
+    "kind": "vocational",
+    "label": "전기",
+    "description": "전기·내선·배전 직무를 준비하는 학생을 위한 질문 팩",
+    "keywords": ["전기", "전기공", "전기 기사", "내선", "배전"],
+    "questions": [
+      {
+        "id": "electrical-mot-01",
+        "category": "motivation",
+        "template": "{직무군} 분야에서 전기 안전이 왜 중요하다고 생각하나요?",
+        "intent": "전기 안전 의식",
+        "starHint": "안전 수칙을 지킨 경험을 말해 보세요",
+        "competencies": ["책임감", "전문성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "electrical-exp-01",
+        "category": "experience",
+        "template": "전기 회로나 배선을 직접 연결해 본 실습 경험이 있나요?",
+        "intent": "전기 실습과 이해력",
+        "starHint": "회로 구성과 결과를 말해 보세요",
+        "competencies": ["전문성", "문제해결"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "electrical-exp-02",
+        "category": "experience",
+        "template": "작업 전에 전원을 차단하고 점검한 경험이 있나요?",
+        "intent": "점검 습관과 안전 수칙",
+        "starHint": "점검 순서와 이유를 말해 보세요",
+        "competencies": ["책임감", "성실성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "electrical-col-01",
+        "category": "collaboration",
+        "template": "작업 중 이상 상황이 생겼을 때 동료에게 어떻게 알리겠습니까?",
+        "intent": "보고와 현장 소통",
+        "starHint": "즉시 보고의 중요성을 경험으로 말해 보세요",
+        "competencies": ["소통", "책임감"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "electrical-gro-01",
+        "category": "growth",
+        "template": "전기 설비의 안전과 효율을 높이기 위해 어떤 공부를 계속하고 싶나요?",
+        "intent": "성장 계획과 전문성",
+        "starHint": "배우고 싶은 자격이나 기술을 말해 보세요",
+        "competencies": ["전문성", "도전정신"],
+        "fitTypes": ["career", "parttime", "custom"]
+      }
+    ]
+  },
+  {
+    "id": "auto",
+    "kind": "vocational",
+    "label": "자동차 정비",
+    "description": "자동차 정비·차량 점검 직무를 준비하는 학생을 위한 질문 팩",
+    "keywords": ["자동차", "정비", "카센터", "차량"],
+    "questions": [
+      {
+        "id": "auto-mot-01",
+        "category": "motivation",
+        "template": "{직무군} 분야에서 자동차 정비가 운전자의 안전과 어떻게 이어진다고 생각하나요?",
+        "intent": "안전과 직업 사명감",
+        "starHint": "안전과 연결해 나의 생각을 말해 보세요",
+        "competencies": ["책임감", "전문성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "auto-exp-01",
+        "category": "experience",
+        "template": "자전거나 자동차 등 탈것의 고장을 찾아 고쳐 본 경험이 있나요?",
+        "intent": "고장 진단과 문제해결",
+        "starHint": "증상과 원인, 수리 결과를 말해 보세요",
+        "competencies": ["문제해결", "성실성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "auto-exp-02",
+        "category": "experience",
+        "template": "정비 매뉴얼이나 절차를 차근차근 따라 해 본 경험이 있나요?",
+        "intent": "절차 이해와 정확성",
+        "starHint": "순서를 지킨 방법과 결과를 말해 보세요",
+        "competencies": ["성실성", "전문성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "auto-col-01",
+        "category": "collaboration",
+        "template": "정비가 끝난 차량을 손님에게 인계할 때 무엇을 꼭 확인해야 할까요?",
+        "intent": "인계 확인과 소통",
+        "starHint": "확인 사항을 설명하는 방법을 말해 보세요",
+        "competencies": ["소통", "책임감"],
+        "fitTypes": ["career", "parttime", "custom"]
+      },
+      {
+        "id": "auto-gro-01",
+        "category": "growth",
+        "template": "자동차 정비 기술이 빠르게 변하는데, 어떻게 꾸준히 배우고 싶나요?",
+        "intent": "기술 변화 대응과 성장",
+        "starHint": "새 기술을 배우는 계획을 말해 보세요",
+        "competencies": ["도전정신", "성실성"],
+        "fitTypes": ["career", "parttime", "custom"]
+      }
+    ]
+  },
+  {
+    "id": "college-record",
+    "kind": "college",
+    "label": "대입 · 학생부 기반",
+    "description": "학교생활기록부 활동과 배움을 확인하는 대입 면접 질문 팩",
+    "keywords": [],
+    "questions": [
+      {
+        "id": "college-record-mot-01",
+        "category": "motivation",
+        "template": "고등학교 생활 중 가장 의미 있었던 활동과 그 이유를 말해 주세요.",
+        "intent": "학생부 활동의 의미와 배움",
+        "starHint": "활동의 계기와 배운 점을 구체적으로 말해 보세요",
+        "competencies": ["성실성", "도전정신"],
+        "fitTypes": ["college"]
+      },
+      {
+        "id": "college-record-exp-01",
+        "category": "experience",
+        "template": "교과 수업에서 배운 내용을 심화 탐구해 본 경험이 있나요?",
+        "intent": "학업 태도와 탐구심",
+        "starHint": "궁금증이 생긴 계기와 탐구 과정을 말해 보세요",
+        "competencies": ["전문성", "성실성"],
+        "fitTypes": ["college"]
+      },
+      {
+        "id": "college-record-exp-02",
+        "category": "experience",
+        "template": "학교 활동에서 어려움을 극복하고 성장한 경험을 말해 주세요.",
+        "intent": "성장 과정과 회복탄력성",
+        "starHint": "어려움의 원인과 바꾼 행동을 말해 보세요",
+        "competencies": ["도전정신", "책임감"],
+        "fitTypes": ["college"]
+      },
+      {
+        "id": "college-record-gro-01",
+        "category": "growth",
+        "template": "지원한 전공과 고등학교 활동이 어떻게 연결되는지 말해 주세요.",
+        "intent": "전공 적합성과 진로 계획",
+        "starHint": "활동에서 얻은 역량과 전공을 연결해 보세요",
+        "competencies": ["전문성", "도전정신"],
+        "fitTypes": ["college"]
+      }
+    ]
+  },
+  {
+    "id": "college-situation",
+    "kind": "college",
+    "label": "대입 · 상황 면접",
+    "description": "주어진 상황에서의 판단과 행동을 묻는 대입 상황 면접 질문 팩",
+    "keywords": [],
+    "questions": [
+      {
+        "id": "college-situation-mot-01",
+        "category": "motivation",
+        "template": "친구가 시험 공부를 위해 여러분의 노트를 보여 달라고 할 때 어떻게 하겠습니까?",
+        "intent": "상황 판단과 배려",
+        "starHint": "규칙과 우정 사이에서 나의 기준을 말해 보세요",
+        "competencies": ["배려", "책임감"],
+        "fitTypes": ["college"]
+      },
+      {
+        "id": "college-situation-exp-01",
+        "category": "experience",
+        "template": "모둠 과제에서 발표를 맡은 친구가 갑자기 참여하지 못하게 되었습니다. 어떻게 하겠습니까?",
+        "intent": "문제 해결과 책임감",
+        "starHint": "우선순위와 대안을 구체적으로 말해 보세요",
+        "competencies": ["문제해결", "책임감"],
+        "fitTypes": ["college"]
+      },
+      {
+        "id": "college-situation-exp-02",
+        "category": "experience",
+        "template": "수업 시간에 내 생각과 다른 친구의 주장에 반대 의견을 말해야 할 때 어떻게 하겠습니까?",
+        "intent": "근거 중심 소통과 존중",
+        "starHint": "어떤 말투와 근거로 전달할지 말해 보세요",
+        "competencies": ["소통", "전문성"],
+        "fitTypes": ["college"]
+      },
+      {
+        "id": "college-situation-gro-01",
+        "category": "growth",
+        "template": "지원한 전공 분야에서 최근 사회적으로 논의되는 문제를 하나 골라 나의 생각을 말해 주세요.",
+        "intent": "전공 관심과 비판적 사고",
+        "starHint": "문제의 원인과 해결 방향을 균형 있게 말해 보세요",
+        "competencies": ["전문성", "문제해결"],
+        "fitTypes": ["college"]
+      }
+    ]
+  },
+  {
+    "id": "college-depth",
+    "kind": "college",
+    "label": "대입 · 전공 심층",
+    "description": "전공에 대한 관심과 학업 계획을 깊이 묻는 대입 전공 심층 질문 팩",
+    "keywords": [],
+    "questions": [
+      {
+        "id": "college-depth-mot-01",
+        "category": "motivation",
+        "template": "지원한 전공을 선택한 결정적인 계기와 앞으로의 학업 계획을 말해 주세요.",
+        "intent": "전공 동기와 학업 계획",
+        "starHint": "계기와 구체적인 계획을 연결해 말해 보세요",
+        "competencies": ["도전정신", "전문성"],
+        "fitTypes": ["college"]
+      },
+      {
+        "id": "college-depth-exp-01",
+        "category": "experience",
+        "template": "전공과 관련된 책이나 자료를 읽고 인상 깊었던 내용을 말해 주세요.",
+        "intent": "전공 독서와 이해도",
+        "starHint": "핵심 내용과 나의 생각을 구분해 말해 보세요",
+        "competencies": ["전문성", "성실성"],
+        "fitTypes": ["college"]
+      },
+      {
+        "id": "college-depth-exp-02",
+        "category": "experience",
+        "template": "전공 분야의 어떤 문제를 해결하는 데 기여하고 싶나요?",
+        "intent": "문제의식과 목표 의식",
+        "starHint": "문제를 고른 이유와 준비 계획을 말해 보세요",
+        "competencies": ["문제해결", "도전정신"],
+        "fitTypes": ["college"]
+      },
+      {
+        "id": "college-depth-gro-01",
+        "category": "growth",
+        "template": "대학 입학 후 어려움이 예상될 때 어떻게 극복할 계획인가요?",
+        "intent": "학업 태도와 대처 계획",
+        "starHint": "구체적인 도움 요청과 학습 방법을 말해 보세요",
+        "competencies": ["성실성", "문제해결"],
+        "fitTypes": ["college"]
+      }
+    ]
+  }
+]

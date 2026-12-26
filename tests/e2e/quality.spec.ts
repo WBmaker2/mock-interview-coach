@@ -21,10 +21,14 @@ test.describe("오프라인·PWA", () => {
 
     // 오프라인에서도 AI 버튼이 비활성(키는 있지만 오프라인)임을 확인하기 위해 키를 기기에 저장해 둔다
     await page.goto(`${BASE}/#/settings`);
-    await page.locator("#settings-api-key").fill("AIza-offline-test-key-0001");
-    await page.locator("#settings-remember-key").check();
-    await page.getByRole("button", { name: "키 저장", exact: true }).click();
-    await expect(page.locator(".key-state")).toContainText("이 기기에 저장됨");
+    await page.locator("#settings-open-key-modal").click();
+    const keyDialog = page.getByRole("dialog");
+    await keyDialog.locator("#apikey-input").fill("AIza-offline-test-key-0001");
+    await keyDialog.locator("#apikey-remember").check();
+    await keyDialog.locator("#apikey-save").click();
+    await expect(keyDialog.locator("#apikey-status")).toContainText("이 기기에 저장됨");
+    await page.keyboard.press("Escape");
+    await expect(keyDialog).toBeHidden();
     await page.goto(`${BASE}/#/home`);
     await expect(page.locator("h1.hero-title")).toHaveText("모의 면접 코치");
 
@@ -80,11 +84,11 @@ test.describe("오프라인·PWA", () => {
     await page.evaluate(() => {
       location.hash = "#/bank";
     });
-    await expect(page.locator(".bank-card")).toHaveCount(140);
+    await expect(page.locator(".bank-card")).toHaveCount(261);
     await page.evaluate(() => {
       location.hash = "#/cards";
     });
-    await expect(page.locator(".pick-count")).toContainText("목록 140문항");
+    await expect(page.locator(".pick-count")).toContainText("목록 261문항");
 
     // 허용 외 외부 요청 0건 (Gemini 포함)
     const external = requests.filter(

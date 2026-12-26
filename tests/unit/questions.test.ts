@@ -18,29 +18,32 @@ import {
   isForbiddenQuestion,
 } from "../../src/data/forbidden-questions";
 import {
+  ALL_BANK_QUESTIONS,
   QUESTION_BANK,
   checkPlaceholders,
   getBankQuestion,
   validateQuestionBank,
+  validateQuestionPacks,
 } from "../../src/domain/questions";
+import { QUESTION_PACKS, packQuestionsAsBank } from "../../src/data/packs";
 import type { BankQuestion } from "../../src/domain/types";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
 
 describe("질문 은행 데이터", () => {
-  it("공통 80 + 직무군 60 = 140문항이고 검증 오류가 없다", () => {
-    expect(QUESTION_BANK).toHaveLength(140);
+  it("공통 80 + 직무군 12×12=144 → 224문항이고 검증 오류가 없다", () => {
+    expect(QUESTION_BANK).toHaveLength(224);
     expect(QUESTION_BANK.filter((q) => q.scope === "common")).toHaveLength(80);
     for (const family of JOB_FAMILIES) {
-      expect(QUESTION_BANK.filter((q) => q.scope === family)).toHaveLength(5);
+      expect(QUESTION_BANK.filter((q) => q.scope === family)).toHaveLength(12);
     }
     expect(validateQuestionBank(QUESTION_BANK)).toEqual([]);
   });
 
   it("모든 문항 ID가 고유하고 길이·태그·플레이스홀더 규칙을 지킨다", () => {
     const ids = QUESTION_BANK.map((q) => q.id);
-    expect(new Set(ids).size).toBe(140);
+    expect(new Set(ids).size).toBe(224);
     for (const q of QUESTION_BANK) {
       expect(q.template.length).toBeGreaterThanOrEqual(12);
       expect(q.template.length).toBeLessThanOrEqual(120);
@@ -55,17 +58,54 @@ describe("질문 은행 데이터", () => {
     }
   });
 
-  it("공통 문항은 분류별 20문항, 직무군 문항은 1/2/1/1 구성이다", () => {
+  it("공통 문항은 분류별 20문항, 직무군 문항은 2/5/2/3 구성이다", () => {
     const count = (filter: (q: BankQuestion) => boolean) => QUESTION_BANK.filter(filter).length;
     for (const cat of ["motivation", "experience", "collaboration", "growth"] as const) {
       expect(count((q) => q.scope === "common" && q.category === cat)).toBe(20);
     }
     for (const family of JOB_FAMILIES) {
-      expect(count((q) => q.scope === family && q.category === "motivation")).toBe(1);
-      expect(count((q) => q.scope === family && q.category === "experience")).toBe(2);
-      expect(count((q) => q.scope === family && q.category === "collaboration")).toBe(1);
-      expect(count((q) => q.scope === family && q.category === "growth")).toBe(1);
+      expect(count((q) => q.scope === family && q.category === "motivation")).toBe(2);
+      expect(count((q) => q.scope === family && q.category === "experience")).toBe(5);
+      expect(count((q) => q.scope === family && q.category === "collaboration")).toBe(2);
+      expect(count((q) => q.scope === family && q.category === "growth")).toBe(3);
     }
+  });
+
+  it("질문 팩 8개(특성화고 5·대입 3) 37문항이 검증을 통과하고 전체 261문항이 된다", () => {
+    expect(QUESTION_PACKS).toHaveLength(8);
+    expect(QUESTION_PACKS.filter((p) => p.kind === "vocational")).toHaveLength(5);
+    expect(QUESTION_PACKS.filter((p) => p.kind === "college")).toHaveLength(3);
+    expect(packQuestionsAsBank(QUESTION_PACKS)).toHaveLength(37);
+    expect(validateQuestionPacks(QUESTION_PACKS)).toEqual([]);
+    expect(ALL_BANK_QUESTIONS).toHaveLength(261);
+    const allIds = ALL_BANK_QUESTIONS.map((q) => q.id);
+    expect(new Set(allIds).size).toBe(261);
+    expect(getBankQuestion("welding-exp-01")?.packId).toBe("welding");
+    expect(getBankQuestion("college-record-mot-01")?.packKind).toBe("college");
+    // 특성화고 5팩은 각각 5문항, 대입 3팩은 각각 4문항
+    for (const pack of QUESTION_PACKS) {
+      expect(validateQuestionPacks([pack])).toEqual([]);
+      expect(pack.questions).toHaveLength(pack.kind === "vocational" ? 5 : 4);
+    }
+  });
+
+  it("질문 팩 검증은 금지 질문·길이·중복 id·직무형 keywords 누락을 잡아낸다", () => {
+    const base = JSON.parse(JSON.stringify(QUESTION_PACKS[0]));
+    expect(validateQuestionPacks([{ ...base, id: "OTHER ID" }]).length).toBeGreaterThan(0);
+    expect(validateQuestionPacks([{ ...base, kind: "weird" }]).length).toBeGreaterThan(0);
+    expect(validateQuestionPacks([{ ...base, keywords: [] }]).length).toBeGreaterThan(0);
+    expect(validateQuestionPacks([{ ...base, label: "" }]).length).toBeGreaterThan(0);
+    expect(
+      validateQuestionPacks([{ ...base, questions: [{ ...base.questions[0], template: "몇 살이고 결혼할 계획이 있나요?" }] }]).length,
+    ).toBeGreaterThan(0);
+    expect(
+      validateQuestionPacks([{ ...base, questions: [{ ...base.questions[0], template: "짧음" }] }]).length,
+    ).toBeGreaterThan(0);
+    expect(
+      validateQuestionPacks([
+        { ...base, questions: [{ ...base.questions[0], id: "dup-q" }, { ...base.questions[1], id: "dup-q" }] },
+      ]).length,
+    ).toBeGreaterThan(0);
   });
 
   it("금지 질문 패턴에 걸리는 문항이 없다", () => {
@@ -194,17 +234,25 @@ describe("키워드 사전", () => {
 });
 
 describe("validate:questions 스크립트", () => {
-  it("npm run validate:questions가 통과한다", () => {
+  it("npm run validate:questions가 통과한다 (은행 224 + 팩 37 = 261문항)", () => {
     const out = execFileSync(process.execPath, [join(root, "scripts", "validate-questions.mjs")], {
       encoding: "utf8",
     });
-    expect(out).toContain("140문항");
+    expect(out).toContain("질문 은행 224문항");
+    expect(out).toContain("질문 팩 37문항");
+    expect(out).toContain("총 261문항");
+    expect(out).toContain("금지 패턴 0건");
   });
 
-  it("questions.json은 스크립트가 읽는 파일과 같은 140문항이다", () => {
+  it("questions.json과 packs.json은 검증된 데이터와 같은 문항 수다", () => {
     const raw = JSON.parse(
       readFileSync(join(root, "src", "data", "questions.json"), "utf8"),
     ) as BankQuestion[];
-    expect(raw).toHaveLength(140);
+    expect(raw).toHaveLength(224);
+    const rawPacks = JSON.parse(
+      readFileSync(join(root, "src", "data", "packs.json"), "utf8"),
+    ) as { questions: unknown[] }[];
+    expect(rawPacks).toHaveLength(8);
+    expect(rawPacks.reduce((n, p) => n + p.questions.length, 0)).toBe(37);
   });
 });

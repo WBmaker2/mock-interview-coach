@@ -1,3 +1,4 @@
+import { migrateSession } from "../domain/migrations";
 import type { PracticeSession, RecordingMeta } from "../domain/types";
 
 export const DB_NAME = "mock-interview-coach";
@@ -81,9 +82,13 @@ function sortByCreatedDesc(sessions: PracticeSession[]): PracticeSession[] {
 
 export async function listAllSessions(): Promise<PracticeSession[]> {
   const all = await run([SESSION_STORE], "readonly", (tx) =>
-    reqToPromise(tx.objectStore(SESSION_STORE).getAll() as IDBRequest<PracticeSession[]>),
+    reqToPromise(tx.objectStore(SESSION_STORE).getAll() as IDBRequest<unknown[]>),
   );
-  return sortByCreatedDesc(all);
+  // 읽기 경로에서 항상 마이그레이션 계층을 통과시켜 새 선택 필드 기본값을 보장한다.
+  const migrated = all
+    .map((raw) => migrateSession(raw))
+    .filter((s): s is PracticeSession => s !== null);
+  return sortByCreatedDesc(migrated);
 }
 
 export async function listCompletedSessions(): Promise<PracticeSession[]> {
@@ -95,9 +100,11 @@ export async function listDrafts(): Promise<PracticeSession[]> {
 }
 
 export async function getSession(id: string): Promise<PracticeSession | undefined> {
-  return run([SESSION_STORE], "readonly", (tx) =>
-    reqToPromise(tx.objectStore(SESSION_STORE).get(id) as IDBRequest<PracticeSession | undefined>),
+  const raw = await run([SESSION_STORE], "readonly", (tx) =>
+    reqToPromise(tx.objectStore(SESSION_STORE).get(id) as IDBRequest<unknown>),
   );
+  if (raw === undefined) return undefined;
+  return migrateSession(raw) ?? undefined;
 }
 
 export async function putSession(session: PracticeSession): Promise<void> {

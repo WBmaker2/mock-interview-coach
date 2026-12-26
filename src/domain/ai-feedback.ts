@@ -1,4 +1,5 @@
-import type { AiFeedback } from "./types";
+import { checkForbiddenQuestion } from "../data/forbidden-questions";
+import type { AiFeedback, QuestionCategory, SessionSummary } from "./types";
 
 export class AiFeedbackValidationError extends Error {
   code: "json" | "invalid" | "forbidden";
@@ -145,4 +146,144 @@ export function parseAiFeedback(raw: unknown, model = "unknown"): AiFeedback {
     promptVersion: 1,
     createdAt: Date.now(),
   };
+}
+
+/**
+ * 세션 전체 AI 요약 응답 검증.
+ * schema: { summary (≤300자), patterns (1~3개·각 ≤100자), nextPlan (1~3개·각 ≤100자), safety }
+ */
+export function parseSessionSummary(raw: unknown, model = "unknown"): SessionSummary {
+  const data = parseMaybeString(raw);
+  if (!isRecord(data)) {
+    throw new AiFeedbackValidationError("invalid", "AI 요약 응답이 객체가 아니에요.");
+  }
+  if (!("safety" in data)) {
+    throw new AiFeedbackValidationError("invalid", "safety 필드가 없어요.");
+  }
+  const safety = data.safety;
+  if (safety !== null && safety !== "concern") {
+    throw new AiFeedbackValidationError("invalid", "safety 값이 올바르지 않아요.");
+  }
+  if (safety === "concern") {
+    return {
+      summary: "",
+      patterns: [],
+      nextPlan: [],
+      safety: "concern",
+      model,
+      promptVersion: 1,
+      createdAt: Date.now(),
+    };
+  }
+  if (typeof data.summary !== "string") {
+    throw new AiFeedbackValidationError("invalid", "summary가 문자열이 아니에요.");
+  }
+  const summary = data.summary.trim();
+  if (summary.length < 1 || summary.length > 300) {
+    throw new AiFeedbackValidationError("invalid", "summary는 1~300자여야 해요.");
+  }
+  if (containsForbiddenFeedback(summary)) {
+    throw new AiFeedbackValidationError("forbidden", "허용되지 않는 평가 표현이 있어요.");
+  }
+  const patternsRaw = validateStringArray(data.patterns, "patterns", 1, 3, 100);
+  const nextPlanRaw = validateStringArray(data.nextPlan, "nextPlan", 1, 3, 100);
+  const patterns = patternsRaw.filter((s) => !containsForbiddenFeedback(s));
+  const nextPlan = nextPlanRaw.filter((s) => !containsForbiddenFeedback(s));
+  if (patterns.length < 1 || nextPlan.length < 1) {
+    throw new AiFeedbackValidationError("forbidden", "허용되지 않는 평가 표현이 있어요.");
+  }
+  return {
+    summary,
+    patterns,
+    nextPlan,
+    safety: null,
+    model,
+    promptVersion: 1,
+    createdAt: Date.now(),
+  };
+}
+
+export type AiQuestionSuggestion = {
+  text: string;
+  intent: string;
+  starHint: string;
+  category: QuestionCategory;
+};
+
+export type AiQuestionSuggestionsResult = {
+  questions: AiQuestionSuggestion[];
+  safety: null | "concern";
+  /** 금지 패턴 등으로 제외된 후보 수 */
+  dropped: number;
+  model: string;
+  promptVersion: 1;
+  createdAt: number;
+};
+
+const QUESTION_CATEGORIES: QuestionCategory[] = ["motivation", "experience", "collaboration", "growth"];
+
+/**
+ * AI 맞춤 질문 제안 응답 검증.
+ * 길이·분류 스키마를 먼저 검사하고, 금지 질문 패턴(나이·결혼·종교·가족 등)이나
+ * 평가 표현이 든 후보는 세트에 넣지 않고 버린다. (학생 확인·편집 후에만 반영)
+ */
+export function parseAiQuestionSuggestions(raw: unknown, model = "unknown"): AiQuestionSuggestionsResult {
+  const data = parseMaybeString(raw);
+  if (!isRecord(data)) {
+    throw new AiFeedbackValidationError("invalid", "AI 질문 제안 응답이 객체가 아니에요.");
+  }
+  if (!("safety" in data)) {
+    throw new AiFeedbackValidationError("invalid", "safety 필드가 없어요.");
+  }
+  const safety = data.safety;
+  if (safety !== null && safety !== "concern") {
+    throw new AiFeedbackValidationError("invalid", "safety 값이 올바르지 않아요.");
+  }
+  const base = { model, promptVersion: 1 as const, createdAt: Date.now() };
+  if (safety === "concern") {
+    return { questions: [], safety: "concern", dropped: 0, ...base };
+  }
+  if (!Array.isArray(data.questions) || data.questions.length < 1 || data.questions.length > 2) {
+    throw new AiFeedbackValidationError("invalid", "questions는 1~2개여야 해요.");
+  }
+  const parsed: AiQuestionSuggestion[] = [];
+  for (const item of data.questions) {
+    if (!isRecord(item)) {
+      throw new AiFeedbackValidationError("invalid", "질문 후보 형식이 올바르지 않아요.");
+    }
+    const text = typeof item.text === "string" ? item.text.trim() : "";
+    const intent = typeof item.intent === "string" ? item.intent.trim() : "";
+    const starHint = typeof item.starHint === "string" ? item.starHint.trim() : "";
+    const category = item.category as QuestionCategory;
+    if (text.length < 12 || text.length > 120) {
+      throw new AiFeedbackValidationError("invalid", "질문 후보는 12~120자여야 해요.");
+    }
+    if (intent.length < 5 || intent.length > 60) {
+      throw new AiFeedbackValidationError("invalid", "질문 의도는 5~60자여야 해요.");
+    }
+    if (starHint.length < 5 || starHint.length > 60) {
+      throw new AiFeedbackValidationError("invalid", "STAR 힌트는 5~60자여야 해요.");
+    }
+    if (!QUESTION_CATEGORIES.includes(category)) {
+      throw new AiFeedbackValidationError("invalid", "질문 분류가 올바르지 않아요.");
+    }
+    parsed.push({ text, intent, starHint, category });
+  }
+  const seen = new Set<string>();
+  const kept: AiQuestionSuggestion[] = [];
+  let dropped = 0;
+  for (const q of parsed) {
+    const forbidden =
+      !checkForbiddenQuestion(q.text).ok ||
+      /[{}]/.test(q.text) ||
+      containsForbiddenFeedback(q.text) ||
+      seen.has(q.text.replace(/\s+/g, ""));
+    if (forbidden) {
+      dropped += 1;
+      continue;
+    }
+    seen.add(q.text.replace(/\s+/g, ""));
+    kept.push(q);
+  }
+  return { questions: kept, safety: null, dropped, ...base };
 }

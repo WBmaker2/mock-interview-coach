@@ -5,12 +5,14 @@ import {
 } from "../data/keywords";
 import { excerptText, formatDateLabel, formatDuration } from "./text";
 import type {
+  FocusGoal,
   InterviewType,
   PracticeSession,
   QuestionRun,
   ReportModel,
   ReportQuestion,
   SessionQuestion,
+  SessionSummary,
   StarChecks,
 } from "./types";
 
@@ -64,6 +66,35 @@ export function normalizeGoals(
   return out;
 }
 
+/** 지난 연습에서 이어받은 목표 정리: 최대 3개, 각 100자, 자기체크 값 검증 */
+export function normalizeFocusGoals(raw: unknown): FocusGoal[] {
+  if (!Array.isArray(raw)) return [];
+  const out: FocusGoal[] = [];
+  const seen = new Set<string>();
+  for (const item of raw) {
+    if (typeof item !== "object" || item === null) continue;
+    const rec = item as Record<string, unknown>;
+    const text = String(rec.text ?? "").replace(/\s+/g, " ").trim().slice(0, MAX_GOAL_LEN);
+    if (!text || seen.has(text)) continue;
+    seen.add(text);
+    const selfCheck = rec.selfCheck === "done" || rec.selfCheck === "more" ? rec.selfCheck : null;
+    out.push({ text, fromAi: Boolean(rec.fromAi), selfCheck });
+    if (out.length >= MAX_GOALS) break;
+  }
+  return out;
+}
+
+function normalizeSummary(raw: SessionSummary | null | undefined): SessionSummary | null {
+  if (!raw || typeof raw !== "object") return null;
+  if (raw.safety === "concern") return raw;
+  if (raw.safety !== null) return null;
+  if (typeof raw.summary !== "string" || !raw.summary.trim()) return null;
+  const patterns = Array.isArray(raw.patterns) ? raw.patterns.filter((p) => typeof p === "string" && p.trim()) : [];
+  const nextPlan = Array.isArray(raw.nextPlan) ? raw.nextPlan.filter((p) => typeof p === "string" && p.trim()) : [];
+  if (patterns.length === 0 || nextPlan.length === 0) return null;
+  return raw;
+}
+
 /** 연습 리포트 모델 만들기 (점수·등급·백분율 없음) */
 export function buildReport(session: PracticeSession): ReportModel {
   const runByQuestion = new Map<string, QuestionRun>();
@@ -115,6 +146,8 @@ export function buildReport(session: PracticeSession): ReportModel {
     completed: session.completed,
     questions,
     nextGoals: normalizeGoals(session.nextGoals ?? []),
+    focusGoals: normalizeFocusGoals(session.focusGoals ?? []),
+    aiSummary: normalizeSummary(session.aiSummary),
     disclaimer: DISCLAIMER,
   };
 }

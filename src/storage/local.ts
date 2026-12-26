@@ -3,6 +3,7 @@ import {
   COMPETENCY_TAGS,
   INTERVIEW_TYPES,
 } from "../data/keywords";
+import { validateQuestionPacks } from "../domain/questions";
 import { sanitizeJob } from "../domain/text";
 import type {
   AnswerSec,
@@ -11,11 +12,13 @@ import type {
   InterviewType,
   PrepSec,
   QuestionCount,
+  QuestionPack,
   Settings,
 } from "../domain/types";
 
 export const SETTINGS_KEY = "mock-interview-coach:v1:settings";
 export const LAST_CONFIG_KEY = "mock-interview-coach:v1:lastConfig";
+export const CUSTOM_PACKS_KEY = "mock-interview-coach:v1:customPacks";
 
 export const DEFAULT_SETTINGS: Settings = {
   ttsEnabled: true,
@@ -101,6 +104,7 @@ export function defaultConfig(): InterviewConfig {
     tts: true,
     chime: true,
     variant: 0,
+    pairMode: false,
   };
 }
 
@@ -137,6 +141,7 @@ export function loadLastConfig(): Partial<LastConfig> | null {
     if (typeof p.mockInterviewer === "boolean") out.mockInterviewer = p.mockInterviewer;
     if (typeof p.tts === "boolean") out.tts = p.tts;
     if (typeof p.chime === "boolean") out.chime = p.chime;
+    if (typeof p.pairMode === "boolean") out.pairMode = p.pairMode;
     return out;
   } catch {
     return null;
@@ -156,9 +161,37 @@ export function saveLastConfig(config: InterviewConfig): void {
     mockInterviewer: config.mockInterviewer,
     tts: config.tts,
     chime: config.chime,
+    pairMode: config.pairMode === true,
   };
   try {
     store.setItem(LAST_CONFIG_KEY, JSON.stringify(data));
+  } catch {
+    // 무시
+  }
+}
+
+/** 교사가 가져온 사용자 질문 팩 불러오기 (검증을 통과한 팩만) */
+export function loadCustomPacks(): QuestionPack[] {
+  const store = getLocalStorage();
+  if (!storageAvailable(store)) return [];
+  try {
+    const raw = store.getItem(CUSTOM_PACKS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .map((p) => ({ ...(p as QuestionPack), custom: true }))
+      .filter((p) => validateQuestionPacks([p], { custom: true }).length === 0);
+  } catch {
+    return [];
+  }
+}
+
+export function saveCustomPacks(packs: QuestionPack[]): void {
+  const store = getLocalStorage();
+  if (!storageAvailable(store)) return;
+  try {
+    store.setItem(CUSTOM_PACKS_KEY, JSON.stringify(packs.map((p) => ({ ...p, custom: true }))));
   } catch {
     // 무시
   }
@@ -170,6 +203,7 @@ export function clearLocalAppData(): void {
   try {
     store.removeItem(SETTINGS_KEY);
     store.removeItem(LAST_CONFIG_KEY);
+    store.removeItem(CUSTOM_PACKS_KEY);
   } catch {
     // 무시
   }

@@ -5,6 +5,8 @@ import {
   FAMILY_LABELS,
   JOB_FAMILIES,
 } from "../data/keywords";
+import { QUESTION_PACKS, packQuestionsAsBank } from "../data/packs";
+import { questionTextForBank } from "../domain/generator";
 import {
   QUESTION_BANK,
   isJobFamily,
@@ -19,10 +21,12 @@ import type {
   SessionQuestion,
 } from "../domain/types";
 import { listCompletedSessions } from "../storage/idb";
+import { loadCustomPacks } from "../storage/local";
 import { categoryBadge, icon } from "./common";
 import { h, showToast } from "./dom";
-import { bankQuestionText } from "./question-bank";
 import type { ViewResult } from "./view-types";
+
+type CardSize = "a5" | "a4" | "box";
 
 type CardItem = {
   key: string;
@@ -31,40 +35,51 @@ type CardItem = {
   starHint: string;
   category: QuestionCategory;
   tags: CompetencyTag[];
+  scope: BankQuestion["scope"];
+  packId: string | null;
+  packLabel: string | null;
 };
 
-function bankToCardItem(q: BankQuestion): CardItem {
-  return {
+function neutralText(q: BankQuestion): string {
+  return questionTextForBank(q, { job: "", competencies: [] });
+}
+
+function buildBankItems(): CardItem[] {
+  const packs = [...QUESTION_PACKS, ...loadCustomPacks()];
+  const all: BankQuestion[] = [...QUESTION_BANK, ...packQuestionsAsBank(packs)];
+  return all.map((q) => ({
     key: q.id,
-    text: bankQuestionText(q),
+    text: neutralText(q),
     intent: q.intent,
     starHint: q.starHint,
     category: q.category,
     tags: q.competencies,
-  };
+    scope: q.scope,
+    packId: q.packId ?? null,
+    packLabel: q.packLabel ?? null,
+  }));
 }
-
-const BANK_ITEMS: CardItem[] = QUESTION_BANK.map(bankToCardItem);
-const BANK_SCOPE = new Map<string, BankQuestion["scope"]>(
-  QUESTION_BANK.map((q) => [q.id, q.scope]),
-);
 
 export function renderQuestionCardsPrint(): ViewResult {
   const initial = getState();
   const initialIds = initial.cardsInitialIds;
-  if (initialIds !== null) setState({ cardsInitialIds: null });
+  const autoLoadSet = initial.cardsAutoLoadSet;
+  if (initialIds !== null || autoLoadSet) {
+    setState({ cardsInitialIds: null, cardsAutoLoadSet: false });
+  }
+
+  const bankItems = buildBankItems();
+  const bankById = new Map(bankItems.map((item) => [item.key, item]));
 
   let mode: "bank" | "set" = "bank";
-  const selected = new Set<string>(
-    (initialIds ?? []).filter((id) => BANK_SCOPE.has(id)),
-  );
+  const selected = new Set<string>((initialIds ?? []).filter((id) => bankById.has(id)));
   let setItems: CardItem[] | null = null;
   let setLabel = "";
 
   let category: QuestionCategory | "all" = "all";
-  let family: JobFamily | "all" | "common" = "all";
+  let family: JobFamily | "all" | "common" | "packs" = "all";
   let search = "";
-  let size: "a5" | "a4" = "a5";
+  let size: CardSize = "a5";
   let includeMemo = false;
 
   const previewWrap = h("div", { class: "cards-preview print-area" });
@@ -93,12 +108,14 @@ export function renderQuestionCardsPrint(): ViewResult {
     h("option", { value: "all" }, "직무군 전체"),
     h("option", { value: "common" }, "공통 문항"),
     JOB_FAMILIES.map((f) => h("option", { value: f }, FAMILY_LABELS[f])),
+    h("option", { value: "packs" }, "질문 팩 (특성화고·대입·사용자)"),
   );
   const sizeSelect = h(
     "select",
     { id: "card-size", class: "select" },
     h("option", { value: "a5" }, "A5 카드 · A4에 2장"),
     h("option", { value: "a4" }, "A4 카드 · A4에 1장"),
+    h("option", { value: "box" }, "질문 뽑기 카드 상자 · A4에 8장"),
   );
   const memoCheckbox = h("input", { type: "checkbox", id: "card-memo" });
 
@@ -129,11 +146,11 @@ export function renderQuestionCardsPrint(): ViewResult {
 
   function filteredBank(): CardItem[] {
     const term = search.trim().toLowerCase();
-    return BANK_ITEMS.filter((item) => {
-      const scope = BANK_SCOPE.get(item.key);
+    return bankItems.filter((item) => {
       if (category !== "all" && item.category !== category) return false;
-      if (family === "common" && scope !== "common") return false;
-      if (family !== "all" && family !== "common" && scope !== family) return false;
+      if (family === "common" && (item.scope !== "common" || item.packId)) return false;
+      if (family === "packs" && !item.packId) return false;
+      if (family !== "all" && family !== "common" && family !== "packs" && item.scope !== family) return false;
       if (!term) return true;
       return item.text.toLowerCase().includes(term) || item.intent.toLowerCase().includes(term);
     });
@@ -141,10 +158,11 @@ export function renderQuestionCardsPrint(): ViewResult {
 
   function selectedItems(): CardItem[] {
     if (mode === "set") return setItems ?? [];
-    return BANK_ITEMS.filter((item) => selected.has(item.key));
+    return bankItems.filter((item) => selected.has(item.key));
   }
 
   function buildCard(item: CardItem, num: number): HTMLElement {
+    const isBox = size === "box";
     return h(
       "article",
       { class: `print-card card-${size}` },
@@ -157,9 +175,16 @@ export function renderQuestionCardsPrint(): ViewResult {
       h("p", { class: "print-card-num" }, `Q${num}`),
       h("h3", { class: "print-card-q" }, item.text),
       h("p", { class: "print-card-meta" }, h("strong", null, "의도 "), item.intent),
-      h("p", { class: "print-card-meta" }, h("strong", null, "STAR 힌트 "), item.starHint),
-      item.tags.length > 0 ? h("p", { class: "print-card-tags" }, item.tags.join(" · ")) : null,
-      includeMemo
+      isBox
+        ? null
+        : h("p", { class: "print-card-meta" }, h("strong", null, "STAR 힌트 "), item.starHint),
+      !isBox && item.tags.length > 0
+        ? h("p", { class: "print-card-tags" }, item.tags.join(" · "))
+        : null,
+      isBox
+        ? h("p", { class: "print-card-fold" }, "반으로 접어 뽑기 상자에 넣으세요")
+        : null,
+      includeMemo && !isBox
         ? h(
             "div",
             { class: "print-card-memo" },
@@ -174,14 +199,20 @@ export function renderQuestionCardsPrint(): ViewResult {
     );
   }
 
+  function sizeLabel(): string {
+    if (size === "a5") return "A5 카드 2장/A4";
+    if (size === "a4") return "A4 카드 1장/A4";
+    return "질문 뽑기 카드 상자 · A4에 8장";
+  }
+
   function renderPreview(): void {
     const items = selectedItems();
     previewWrap.replaceChildren();
     previewWrap.dataset.size = size;
     previewTitle.textContent =
       mode === "set" && setLabel
-        ? `미리보기 · ${setLabel} ${items.length}장${size === "a5" ? " (A5 카드 2장/A4)" : " (A4 카드 1장/A4)"}`
-        : `미리보기 · ${items.length}장${size === "a5" ? " (A5 카드 2장/A4)" : " (A4 카드 1장/A4)"}`;
+        ? `미리보기 · ${setLabel} ${items.length}장 (${sizeLabel()})`
+        : `미리보기 · ${items.length}장 (${sizeLabel()})`;
     if (items.length === 0) {
       previewWrap.append(
         h(
@@ -212,14 +243,20 @@ export function renderQuestionCardsPrint(): ViewResult {
         updatePickToolbar();
         renderPreview();
       });
-      const scope = BANK_SCOPE.get(item.key);
+      const scopeLabel = item.packLabel ?? (item.scope === "common" ? "공통" : FAMILY_LABELS[item.scope]);
       pickList.append(
         h(
           "label",
           { class: "pick-item", for: id },
           checkbox,
-          h("span", { class: "pick-item-body" }, categoryBadge(item.category), h("span", { class: "pick-item-text" }, item.text)),
-          h("span", { class: "pick-item-scope muted small" }, scope === "common" ? "공통" : scope ? FAMILY_LABELS[scope] : ""),
+          h(
+            "span",
+            { class: "pick-item-body" },
+            categoryBadge(item.category),
+            item.packLabel ? h("span", { class: "badge badge-pack" }, "팩") : null,
+            h("span", { class: "pick-item-text" }, item.text),
+          ),
+          h("span", { class: "pick-item-scope muted small" }, scopeLabel),
         ),
       );
     }
@@ -253,7 +290,8 @@ export function renderQuestionCardsPrint(): ViewResult {
     if (setItems && setItems.length > 0) {
       setInfo.textContent = `${setLabel || "불러온 질문 세트"} · ${setItems.length}문항을 불러왔어요.`;
     } else {
-      setInfo.textContent = "미리보기 중인 질문 세트, 진행 중인 연습, 최근 연습 기록에서 질문을 가져와 카드로 인쇄할 수 있어요.";
+      setInfo.textContent =
+        "미리보기 중인 질문 세트, 진행 중인 연습, 최근 연습 기록에서 질문을 가져와 카드로 인쇄할 수 있어요.";
     }
   }
 
@@ -279,7 +317,9 @@ export function renderQuestionCardsPrint(): ViewResult {
       }
     }
     if (!questions || questions.length === 0) {
-      showToast("불러올 질문 세트가 없어요. 먼저 면접 설정에서 질문 세트를 만들거나 연습을 저장해 주세요.");
+      showToast(
+        "불러올 질문 세트가 없어요. 먼저 면접 설정에서 질문 세트를 만들거나 연습을 저장해 주세요.",
+      );
       return;
     }
     setItems = questions.map((q, i) => ({
@@ -289,6 +329,9 @@ export function renderQuestionCardsPrint(): ViewResult {
       starHint: q.starHint,
       category: q.category,
       tags: q.tags,
+      scope: "common",
+      packId: q.packId ?? null,
+      packLabel: q.packLabel ?? null,
     }));
     setLabel = label;
     mode = "set";
@@ -309,12 +352,12 @@ export function renderQuestionCardsPrint(): ViewResult {
   });
   familySelect.addEventListener("change", () => {
     const v = familySelect.value;
-    if (v === "all" || v === "common") family = v;
+    if (v === "all" || v === "common" || v === "packs") family = v;
     else if (isJobFamily(v)) family = v;
     renderPickList();
   });
   sizeSelect.addEventListener("change", () => {
-    size = sizeSelect.value === "a4" ? "a4" : "a5";
+    size = sizeSelect.value === "a4" ? "a4" : sizeSelect.value === "box" ? "box" : "a5";
     renderPreview();
   });
   memoCheckbox.addEventListener("change", () => {
@@ -363,9 +406,14 @@ export function renderQuestionCardsPrint(): ViewResult {
       { class: "filter-grid" },
       h("div", { class: "field field-grow" }, h("label", { class: "label", for: "card-search" }, "검색"), searchInput),
       h("div", { class: "field" }, h("label", { class: "label", for: "card-category" }, "분류"), categorySelect),
-      h("div", { class: "field" }, h("label", { class: "label", for: "card-family" }, "직무군"), familySelect),
+      h("div", { class: "field" }, h("label", { class: "label", for: "card-family" }, "직무군·팩"), familySelect),
     ),
-    h("div", { class: "pick-toolbar" }, pickCount, h("div", { class: "pick-toolbar-actions" }, selectFilteredBtn, clearFilteredBtn)),
+    h(
+      "div",
+      { class: "pick-toolbar" },
+      pickCount,
+      h("div", { class: "pick-toolbar-actions" }, selectFilteredBtn, clearFilteredBtn),
+    ),
     pickList,
   );
 
@@ -395,7 +443,7 @@ export function renderQuestionCardsPrint(): ViewResult {
           h(
             "p",
             { class: "page-sub" },
-            "질문·면접관 의도·STAR 힌트가 담긴 카드를 인쇄해 짝 면접이나 프로젝터 수업에 써 보세요. 카드에는 학생 답변 예시가 들어가지 않아요.",
+            "질문·면접관 의도·STAR 힌트가 담긴 카드를 인쇄해 짝 면접이나 프로젝터 수업에 써 보세요. '질문 뽑기 카드 상자'를 고르면 A4 한 장에 8장 접이식 카드가 놓여요.",
           ),
         ),
         h("div", { class: "page-head-actions" }, printBtn),
@@ -421,7 +469,7 @@ export function renderQuestionCardsPrint(): ViewResult {
           "label",
           { class: "check-label", for: "card-memo" },
           memoCheckbox,
-          h("span", null, "답변 메모 칸 포함 ", h("small", { class: "muted" }, "(기본 끔)")),
+          h("span", null, "답변 메모 칸 포함 ", h("small", { class: "muted" }, "(기본 끔 · 상자 카드에는 들어가지 않아요)")),
         ),
       ),
     ),
@@ -430,12 +478,19 @@ export function renderQuestionCardsPrint(): ViewResult {
     h(
       "div",
       { class: "cards-footer no-print" },
-      h("p", { class: "hint" }, "인쇄 대화 상자에서 용지를 A4로, 여백은 '기본'으로 두면 카드가 A4 한 장에 2장(A5) 또는 1장(A4)씩 놓여요."),
+      h(
+        "p",
+        { class: "hint" },
+        "인쇄 대화 상자에서 용지를 A4로, 여백은 '기본'으로 두면 카드가 A4 한 장에 2장(A5)·1장(A4)·8장(질문 뽑기 카드 상자)씩 놓여요.",
+      ),
       printBtnBottom,
     ),
   );
 
   renderAll();
+  if (autoLoadSet) {
+    void loadFromSet();
+  }
 
   return { el };
 }

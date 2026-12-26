@@ -42,6 +42,14 @@ jobs:
       - name: Check build budget
         run: npm run check:budget
 
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E tests
+        run: npm run test:e2e:fast
+        env:
+          E2E_BASE_PATH: /mock-interview-coach
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

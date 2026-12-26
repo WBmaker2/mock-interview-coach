@@ -1,5 +1,6 @@
 import "./styles/main.css";
 import "./styles/print.css";
+import "./styles/v2.css";
 import { registerSW } from "virtual:pwa-register";
 import { currentRoute, parseHash, type Route } from "./app/router";
 import { getState, initStore, setState } from "./app/store";
@@ -18,6 +19,7 @@ import { renderQuestionCardsPrint } from "./ui/question-cards-print";
 import { renderSettings } from "./ui/settings";
 import { openClassGuide } from "./ui/guide";
 import { openUpdatelog } from "./ui/updatelog";
+import { openApiKeyModal, refreshApiKeyIndicator } from "./ui/api-key-modal";
 import { closeAllModals } from "./ui/modal";
 import { h, showToast } from "./ui/dom";
 import { icon } from "./ui/icon";
@@ -26,6 +28,20 @@ import type { ViewResult } from "./ui/view-types";
 let currentView: ViewResult | null = null;
 let currentViewRoute: string | null = null;
 let routeSeq = 0;
+let pendingUpdate: (() => void) | null = null;
+
+/** 새 서비스 워커가 준비되면 사용자가 확인할 때만 새로고침하도록 배너를 띄운다. */
+function showUpdateBanner(applyUpdate: () => void): void {
+  pendingUpdate = applyUpdate;
+  const banner = document.getElementById("update-banner");
+  if (!banner) return;
+  banner.hidden = false;
+  banner.dataset.ready = "true";
+}
+function hideUpdateBanner(): void {
+  const banner = document.getElementById("update-banner");
+  if (banner) banner.hidden = true;
+}
 
 function buildShell(): void {
   const app = document.getElementById("app");
@@ -48,6 +64,19 @@ function buildShell(): void {
           icon("help", 16),
           "수업 가이드",
         ),
+        h(
+          "button",
+          {
+            type: "button",
+            class: "nav-link nav-btn nav-key-btn",
+            id: "nav-api-key",
+            "aria-label": "AI 키 설정",
+            onclick: () => openApiKeyModal({ onClose: () => refreshApiKeyIndicator() }),
+          },
+          icon("key", 16),
+          "AI 키",
+          h("span", { class: "nav-key-badge", "data-state": "off" }, "없음"),
+        ),
       ),
     ),
   );
@@ -66,6 +95,35 @@ function buildShell(): void {
       ),
     ),
   );
+  const reloadBtn = h(
+    "button",
+    { type: "button", class: "btn btn-small btn-primary", id: "update-reload-btn" },
+    "새로고침",
+  );
+  reloadBtn.addEventListener("click", () => {
+    hideUpdateBanner();
+    const apply = pendingUpdate;
+    pendingUpdate = null;
+    apply?.();
+  });
+  const dismissBtn = h(
+    "button",
+    { type: "button", class: "btn btn-small btn-ghost", id: "update-dismiss-btn" },
+    "나중에",
+  );
+  dismissBtn.addEventListener("click", () => hideUpdateBanner());
+  const updateBanner = h(
+    "div",
+    {
+      id: "update-banner",
+      class: "update-banner",
+      role: "status",
+      "aria-live": "polite",
+      hidden: true,
+    },
+    h("span", { class: "update-banner-text" }, "새 버전이 준비됐어요. 연습 기록은 그대로예요."),
+    h("div", { class: "update-banner-actions" }, dismissBtn, reloadBtn),
+  );
   const toastRegion = h("div", {
     id: "toast-region",
     class: "toast-region",
@@ -73,7 +131,7 @@ function buildShell(): void {
     "aria-live": "polite",
   });
 
-  app.replaceChildren(header, main, footer, toastRegion);
+  app.replaceChildren(header, main, footer, updateBanner, toastRegion);
 }
 
 function updateNav(route: Route): void {
@@ -189,6 +247,7 @@ async function startupMaintenance(): Promise<void> {
 function boot(): void {
   initStore();
   buildShell();
+  refreshApiKeyIndicator();
   // 해시 라우팅을 쓰므로 건너뛰기 링크는 해시를 바꾸지 않고 본문으로 포커스만 옮긴다.
   const skipLink = document.getElementById("skip-link");
   skipLink?.addEventListener("click", (e) => {
@@ -207,7 +266,19 @@ function boot(): void {
   void startupMaintenance();
   if (import.meta.env.PROD) {
     try {
-      registerSW({ immediate: true });
+      // 새 버전은 사용자가 배너에서 '새로고침'을 눌러야 활성화한다(연습 도중 자동 새로고침 방지).
+      let applyUpdate: ((reloadPage?: boolean) => Promise<void>) | null = null;
+      applyUpdate = registerSW({
+        immediate: true,
+        onNeedRefresh() {
+          showUpdateBanner(() => {
+            void applyUpdate?.(true);
+          });
+        },
+        onOfflineReady() {
+          showToast("오프라인에서도 사용할 수 있도록 준비됐어요.");
+        },
+      });
     } catch {
       // 서비스 워커를 등록하지 못해도 앱은 정상 동작한다.
     }
