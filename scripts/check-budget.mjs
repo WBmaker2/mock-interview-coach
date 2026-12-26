@@ -26,14 +26,20 @@ walk(dist);
 const entryRefs = new Set();
 for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
   const ref = m[1];
-  if (/\.(js|css)$/.test(ref)) entryRefs.add(ref.replace(/^\//, ""));
+  if (/\.(js|css)$/.test(ref)) entryRefs.add(ref);
 }
 
 let gzipBytes = gzipSync(Buffer.from(html)).length;
 let rawBytes = Buffer.byteLength(html);
 const missing = [];
 for (const ref of entryRefs) {
-  const candidates = assetFiles.filter((f) => f.endsWith(ref));
+  // base 경로("/mock-interview-coach/" 등)가 붙어 있어도 파일 이름으로 찾는다.
+  const normalized = ref.split("?")[0].replace(/\\/g, "/");
+  const suffix = normalized.split("/").slice(-2).join("/");
+  const candidates = assetFiles.filter((f) => {
+    const rel = f.replace(/\\/g, "/");
+    return rel.endsWith("/" + suffix) || rel.endsWith("/" + normalized.replace(/^\/+/, ""));
+  });
   if (candidates.length === 0) {
     missing.push(ref);
     continue;
