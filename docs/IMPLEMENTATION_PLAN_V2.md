@@ -153,7 +153,7 @@ type SessionSummary = {
 | AI 모델·오류 | 모델 프리셋(Flash/Flash-Lite/Pro/직접 입력), 404는 모델 오류로 별도 안내 |
 | 사용자 질문 팩 | 양식 내려받기 → 가져오기(검증) → 질문 은행 필터·세트 추가·카드 인쇄·세트 생성 반영 → 내보내기·삭제 |
 | 테스트 | 단위 **190개(12개 파일)**, E2E **30개(4개 파일)**, E2E는 일반 빌드와 `/mock-interview-coach/` base 빌드에서 모두 통과 |
-| 빌드 예산 | 첫 화면 gzip **93.5KB** (한도 150KB), CSP 포함, 외부 CDN 없음 |
+| 빌드 예산 | 첫 화면 gzip **약 95KB** (일반 빌드 94.9KB·base 빌드 93.5KB, 한도 150KB), CSP 포함, 외부 CDN 없음 |
 | CI | 배포 워크플로에 Playwright Chromium 설치·E2E 실행 추가(`E2E_BASE_PATH=/mock-interview-coach`) |
 
 ### 사람이 해야 할 일 (변경 없음)

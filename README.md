@@ -53,7 +53,7 @@
 - TTS: Web Speech API(기기 음성, 선택) / 차임: Web Audio API 오실레이터 / 진동: Vibration API(지원 시)
 - 녹음: MediaRecorder + IndexedDB Blob(기기 전용) / 저장: IndexedDB + Web Storage
 - AI: Google Gemini `generateContent` 직접 호출(BYOK), 응답 JSON 검증
-- PWA: vite-plugin-pwa(Workbox, prompt 업데이트) / 테스트: Vitest + Playwright
+- PWA: vite-plugin-pwa(Workbox, prompt 업데이트) / 테스트: Vitest + Playwright / 첫 화면 gzip 약 95KB(한도 150KB)
 
 ## 실행 방법
 
