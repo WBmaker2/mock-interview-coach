@@ -110,7 +110,7 @@ export function renderHome(): ViewResult {
   const facts = h(
     "ul",
     { class: "fact-row", "aria-label": "앱 주요 특징" },
-    h("li", null, icon("book", 18), h("span", null, h("strong", null, "140문항"), " 질문 은행")),
+    h("li", null, icon("book", 18), h("span", null, h("strong", null, "261문항"), " 질문 은행")),
     h("li", null, icon("shield", 18), h("span", null, h("strong", null, "오프라인"), "에서도 전체 동작")),
     h("li", null, icon("lock", 18), h("span", null, h("strong", null, "기기에만"), " 저장")),
     h("li", null, icon("sparkle", 18), h("span", null, h("strong", null, "AI 피드백"), "은 선택")),
