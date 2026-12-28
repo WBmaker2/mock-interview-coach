@@ -1,5 +1,10 @@
+import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+
+const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
+  version: string;
+};
 
 const CSP =
   "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'";
@@ -23,6 +28,9 @@ function cspMetaPlugin(): Plugin {
 
 export default defineConfig({
   base: process.env.GITHUB_ACTIONS ? "/mock-interview-coach/" : "/",
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+  },
   plugins: [
     cspMetaPlugin(),
     VitePWA({

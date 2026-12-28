@@ -23,6 +23,8 @@ import { openApiKeyModal, refreshApiKeyIndicator } from "./ui/api-key-modal";
 import { closeAllModals } from "./ui/modal";
 import { h, showToast } from "./ui/dom";
 import { icon } from "./ui/icon";
+import { createRouteErrorView } from "./ui/route-error-view";
+import { clearRecoverableSettings } from "./storage/local";
 import type { ViewResult } from "./ui/view-types";
 
 let currentView: ViewResult | null = null;
@@ -197,15 +199,33 @@ async function renderRoute(route: Route): Promise<void> {
         view = renderHome();
     }
   } catch (err) {
-    console.error(err);
+    console.error("[route-error]", err);
     view = {
-      el: h(
-        "div",
-        { class: "empty-page" },
-        h("h1", { class: "page-title" }, "화면을 불러오지 못했어요"),
-        h("p", { class: "page-sub" }, "새로고침하거나 홈으로 돌아가 다시 시도해 주세요."),
-        h("a", { class: "btn btn-primary", href: "#/home" }, "홈으로 가기"),
-      ),
+      el: createRouteErrorView({
+        route,
+        error: err,
+        appVersion: __APP_VERSION__,
+        onReload: () => window.location.reload(),
+        onResetSettings: () => {
+          // 화면 설정과 최근 입력값만 되돌린다 (연습 기록·녹음·API 키는 유지).
+          clearRecoverableSettings();
+          initStore();
+          setState({
+            questionSet: null,
+            questionSetConfig: null,
+            activeSession: null,
+            cardsInitialIds: null,
+            cardsAutoLoadSet: false,
+            pendingFocusGoals: [],
+            pendingAiQuestions: null,
+          });
+          refreshApiKeyIndicator();
+          showToast("저장된 설정을 초기화했어요. 연습 기록은 그대로예요.");
+          queueMicrotask(() => {
+            void renderRoute(currentRoute());
+          });
+        },
+      }),
     };
   }
   currentView = view;

@@ -29,7 +29,13 @@ export function parseHash(hash: string): Route {
   if ((ROUTE_NAMES as string[]).includes(first)) {
     const name = first as RouteName;
     if (name === "report" && second) {
-      return { name, param: decodeURIComponent(second) };
+      let param = second;
+      try {
+        param = decodeURIComponent(second);
+      } catch {
+        // 잘못된 퍼센트 인코딩이 있어도 화면 오류로 번지지 않게 원문을 그대로 쓴다.
+      }
+      return { name, param };
     }
     return { name };
   }

@@ -208,3 +208,18 @@ export function clearLocalAppData(): void {
     // 무시
   }
 }
+
+/**
+ * 화면 오류 복구용: 화면 설정과 최근 입력값만 지운다.
+ * 연습 기록(IndexedDB)·녹음·API 키·가져온 질문 팩은 그대로 둔다.
+ */
+export function clearRecoverableSettings(): void {
+  const store = getLocalStorage();
+  if (!storageAvailable(store)) return;
+  try {
+    store.removeItem(SETTINGS_KEY);
+    store.removeItem(LAST_CONFIG_KEY);
+  } catch {
+    // 무시
+  }
+}

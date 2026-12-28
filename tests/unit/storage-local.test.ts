@@ -5,6 +5,7 @@ import {
   LAST_CONFIG_KEY,
   SETTINGS_KEY,
   clearLocalAppData,
+  clearRecoverableSettings,
   defaultConfig,
   loadCustomPacks,
   loadLastConfig,
@@ -215,6 +216,18 @@ describe("사용자 질문 팩 저장", () => {
     clearLocalAppData();
     expect(local.getItem(CUSTOM_PACKS_KEY)).toBeNull();
     expect(loadCustomPacks()).toEqual([]);
+  });
+
+  it("clearRecoverableSettings는 화면 설정과 최근 설정만 지우고 질문 팩·API 키는 남긴다", () => {
+    saveSettings(DEFAULT_SETTINGS);
+    saveLastConfig(defaultConfig());
+    saveCustomPacks([pack]);
+    saveApiKey("AIza-recovery-key-123456", true);
+    clearRecoverableSettings();
+    expect(local.getItem(SETTINGS_KEY)).toBeNull();
+    expect(local.getItem(LAST_CONFIG_KEY)).toBeNull();
+    expect(loadCustomPacks()).toHaveLength(1);
+    expect(local.getItem(API_KEY_STORAGE_KEY)).toBe("AIza-recovery-key-123456");
   });
 });
 

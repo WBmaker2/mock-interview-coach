@@ -104,7 +104,7 @@ export function normalizeGoalsSafe(v: unknown): NextGoal[] {
   return normalizeGoals(items);
 }
 
-function normalizeConfig(v: unknown): InterviewConfig {
+export function normalizeInterviewConfig(v: unknown): InterviewConfig {
   const c = isRecord(v) ? v : {};
   const type = (INTERVIEW_TYPES as string[]).includes(String(c.interviewType))
     ? (c.interviewType as InterviewType)
@@ -227,7 +227,7 @@ export function migrateSession(raw: unknown): PracticeSession | null {
     id: raw.id.trim().slice(0, 120),
     createdAt: raw.createdAt,
     updatedAt: num(raw.updatedAt, raw.createdAt),
-    config: normalizeConfig(raw.config),
+    config: normalizeInterviewConfig(raw.config),
     questions,
     runs,
     nextGoals: normalizeGoalsSafe(raw.nextGoals),

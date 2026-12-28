@@ -934,3 +934,131 @@
     font-size: 7.5pt !important;
   }
 }
+
+/* ---------- 화면 오류 안내 ---------- */
+.route-error-page {
+  max-width: 720px;
+  margin: 2rem auto 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.route-error-lead {
+  margin: 0;
+}
+
+.route-error-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.route-error-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+.route-error-heading .icon {
+  color: var(--primary);
+  flex: none;
+}
+
+.route-error-cause {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.route-error-steps {
+  margin: 0;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+
+.route-error-steps li::marker {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.route-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+}
+
+.route-error-reset-note {
+  margin: 0;
+}
+
+.route-error-copy-status {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ok);
+}
+
+.route-error-copy-status[data-state="warn"] {
+  color: var(--accent-ink);
+}
+
+.route-error-details {
+  background: var(--surface-2);
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
+}
+
+.route-error-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.route-error-pre {
+  margin: 0.6rem 0 0;
+  padding: 0.75rem;
+  background: var(--bg);
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  max-height: 260px;
+  overflow: auto;
+  user-select: text;
+}
+
+.route-error-copy-buffer {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .route-error-page {
+    margin: 1.25rem auto 2rem;
+  }
+
+  .route-error-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

@@ -1,11 +1,16 @@
 /** 기기에 설치된 한국어 음성으로 질문을 읽어 주는 TTS 래퍼 (서버 TTS 없음, 선택 기능) */
 
 export function isSpeechSupported(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    "speechSynthesis" in window &&
-    typeof SpeechSynthesisUtterance !== "undefined"
-  );
+  try {
+    return (
+      typeof window !== "undefined" &&
+      "speechSynthesis" in window &&
+      typeof SpeechSynthesisUtterance !== "undefined"
+    );
+  } catch {
+    // 일부 앱 내 브라우저·제한 환경에서는 속성 접근 자체가 막혀 있을 수 있다.
+    return false;
+  }
 }
 
 export function pickKoreanVoice(): SpeechSynthesisVoice | null {

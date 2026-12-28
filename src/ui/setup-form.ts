@@ -25,6 +25,7 @@ import {
   generateQuestionSet,
 } from "../domain/generator";
 import { QUESTION_BANK } from "../domain/questions";
+import { normalizeInterviewConfig } from "../domain/migrations";
 import {
   formatShortDate,
   hasContactInfo,
@@ -64,7 +65,8 @@ function fieldError(id: string): HTMLElement {
 
 export function renderSetup(): ViewResult {
   const speechSupported = isSpeechSupported();
-  const initial = getState().config;
+  // 저장된 최근 설정이 손상되었거나 이전 버전과 달라도 화면은 항상 기본값으로 열린다.
+  const initial = normalizeInterviewConfig(getState().config);
 
   let interviewType: InterviewType = initial.interviewType;
   let job: string = initial.job;
