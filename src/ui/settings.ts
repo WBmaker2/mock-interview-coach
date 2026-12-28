@@ -457,7 +457,7 @@ export function renderSettings(): ViewResult {
     h(
       "p",
       { class: "hint" },
-      "Google AI Studio에서 발급받은 Gemini API 키를 넣어 쓰는 방식(BYOK)이에요. 키가 없거나 오프라인이어도 질문·타이머·STAR 점검·리포트는 모두 동작해요. 키 입력·연결 테스트·공용 PC 모드는 상단 'AI 키' 버튼이나 아래 버튼으로 여는 팝업에서 할 수 있어요.",
+      "Google AI Studio에서 발급받은 Gemini API 키를 넣어 쓰는 방식(BYOK)이에요. 키가 없거나 오프라인이어도 질문·타이머·STAR 점검·리포트는 모두 동작해요. 키 입력·연결 테스트·공용 PC 모드는 상단 'API 키' 버튼이나 아래 버튼으로 여는 팝업에서 할 수 있어요.",
     ),
     keyStateInfo,
     h("div", { class: "settings-actions" }, openKeyBtn),

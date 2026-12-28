@@ -43,7 +43,7 @@ test.describe("상단 AI 키 버튼·오버레이 팝업", () => {
     await page.goto(`${BASE}/#/home`);
     const navKey = page.locator("#nav-api-key");
     await expect(navKey).toBeVisible();
-    await expect(navKey).toContainText("AI 키");
+    await expect(navKey).toContainText("API 키");
     await expect(navKey.locator(".nav-key-badge")).toHaveText("없음");
 
     // 팝업 열기

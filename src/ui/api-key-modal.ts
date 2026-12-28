@@ -9,7 +9,7 @@ import { openModal, type ModalHandle } from "./modal";
 /** Google AI Studio API 키 발급 페이지 */
 export const API_KEY_CREATE_URL = "https://aistudio.google.com/apikey";
 
-/** 헤더의 AI 키 버튼 배지(설정됨/없음/공용 PC)를 최신 상태로 갱신한다. */
+/** 헤더의 API 키 버튼 배지(설정됨/없음/공용 PC)를 최신 상태로 갱신한다. */
 export function refreshApiKeyIndicator(): void {
   const btn = document.getElementById("nav-api-key");
   if (!btn) return;
@@ -21,7 +21,7 @@ export function refreshApiKeyIndicator(): void {
   }
   btn.setAttribute(
     "aria-label",
-    state.key ? "AI 키 설정 (키 설정됨)" : "AI 키 설정 (키 없음)",
+    state.key ? "API 키 설정 (키 설정됨)" : "API 키 설정 (키 없음)",
   );
 }
 

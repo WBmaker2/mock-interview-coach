@@ -1,7 +1,7 @@
 {
   "name": "mock-interview-coach",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.1.2",
   "type": "module",
   "description": "관심 직업·면접 유형·공개 공고를 바탕으로 예상 질문 세트를 만들고, 60초 답변 타이머·STAR 자기점검·선택적 AI 피드백으로 면접 연습을 정리하는 코치 앱",
   "engines": {

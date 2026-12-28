@@ -126,7 +126,7 @@ export function renderHome(): ViewResult {
       icon("users", 20),
       h("span", null, "수업 가이드 (30분)"),
     ),
-    h("a", { class: "quick-link", href: "#/settings" }, icon("settings", 20), h("span", null, "설정·AI 키")),
+    h("a", { class: "quick-link", href: "#/settings" }, icon("settings", 20), h("span", null, "설정·API 키")),
   );
 
   const el = h(
